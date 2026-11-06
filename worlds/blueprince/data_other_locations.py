@@ -423,148 +423,163 @@ standard_item_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: BATTERY_PACK,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ATTIC,
-                ARCHIVES,
-                COURTYARD,
-                LABORATORY,
-                MAIL_ROOM,
-                PATIO,
-                STOREROOM,
-                WINE_CELLAR,
-                WORKSHOP,
-                CLOCK_TOWER,
-                TOOLSHED,
-                HOVEL,
-            ]], 
-            MechanariumDoorRule(3)
-        ) | Or(
-            *[CanReachItemLocation(item) for item in [
-                SPARE_ROOM,
-                GARAGE,
-                UTILITY_CLOSET,
-                KITCHEN,
-            ]],
-            options=rare_logic_filter
-        ) | Or(
-            DarkRoomRule(),
-            CarTrunkRule(),
-            options=complex_logic_filter
-        ) | Or(
-            AdvancedExperimentRule(),
-            TradingPostRule(BATTERY_PACK),
-            UpgradedRoomRule(PATIO, SPARE_PATIO),
-            options=extreme_logic_filter
-        ),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ATTIC,
+                    ARCHIVES,
+                    COURTYARD,
+                    LABORATORY,
+                    MAIL_ROOM,
+                    PATIO,
+                    STOREROOM,
+                    WINE_CELLAR,
+                    WORKSHOP,
+                    CLOCK_TOWER,
+                    TOOLSHED,
+                    HOVEL,
+                ]], 
+                MechanariumDoorRule(3)
+            ), 
+            rare_children=Or(
+                *[CanReachItemLocation(item) for item in [
+                    SPARE_ROOM,
+                    GARAGE,
+                    UTILITY_CLOSET,
+                    KITCHEN,
+                ]]
+            ),
+            complex_children=Or(
+                DarkRoomRule(),
+                CarTrunkRule()
+            ),
+            extreme_children=Or(
+                AdvancedExperimentRule(),
+                TradingPostRule(BATTERY_PACK),
+                UpgradedRoomRule(PATIO, SPARE_PATIO)
+            )),
         
     },
     "First Pickup - BROKEN LEVER": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: BROKEN_LEVER,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                AQUARIUM,
-                ATTIC,
-                CLOISTER,
-                DRAFTING_STUDIO,
-                LABORATORY,
-                LOCKER_ROOM,
-                OBSERVATORY,
-                PATIO,
-                SAUNA,
-                SECURITY,
-                STOREROOM,
-                WEIGHT_ROOM,
-                WINE_CELLAR,
-                WORKSHOP,
-                SECRET_GARDEN,
-                CONSERVATORY,
-            ]]
-        ) | Or(
-            *[CanReachRegion(region) for region in [
-                SPARE_ROOM,
-                BILLIARD_ROOM,
-                GARAGE,
-                UTILITY_CLOSET,
-                KITCHEN,
-            ]],
-            DigSpotRule(),
-            options=rare_logic_filter
-        ) | DarkRoomRule() | AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, SPARE_GREENROOM) | And(ShelteredRule(), CanReachRegion(FURNACE)),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    AQUARIUM,
+                    ATTIC,
+                    CLOISTER,
+                    DRAFTING_STUDIO,
+                    LABORATORY,
+                    LOCKER_ROOM,
+                    OBSERVATORY,
+                    PATIO,
+                    SAUNA,
+                    SECURITY,
+                    STOREROOM,
+                    WEIGHT_ROOM,
+                    WINE_CELLAR,
+                    WORKSHOP,
+                    SECRET_GARDEN,
+                    CONSERVATORY,
+                ]]
+            ), 
+            rare_children=Or(
+                *[CanReachRegion(region) for region in [
+                    SPARE_ROOM,
+                    BILLIARD_ROOM,
+                    GARAGE,
+                    UTILITY_CLOSET,
+                    KITCHEN,
+                ]],
+                DigSpotRule()
+            ),
+            other_children= DarkRoomRule() | AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, SPARE_GREENROOM) | And(ShelteredRule(), CanReachRegion(FURNACE))
+        ),
     },
     "First Pickup - COIN PURSE": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 4, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: COIN_PURSE,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                CLOSET,
-                WALK_IN_CLOSET,
-                PARLOR,
-                ATTIC,
-                WORKSHOP,
-                DINING_ROOM,
-                BEDROOM,
-                # MAIL_ROOM, # Packages # Freight Shipping would be problematic
-            ]]
-        ) | Or(
-            *[CanReachRegion(region) for region in [
-                GALLERY,
-                BALLROOM,
-                DRAWING_ROOM,
-            ]],
-            options=rare_logic_filter
-        ) | LavatoryRule() | AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    CLOSET,
+                    WALK_IN_CLOSET,
+                    PARLOR,
+                    ATTIC,
+                    WORKSHOP,
+                    DINING_ROOM,
+                    BEDROOM,
+                    # MAIL_ROOM, # Packages # Freight Shipping would be problematic
+                ]]
+            ),
+            rare_children=Or(
+                *[CanReachRegion(region) for region in [
+                    GALLERY,
+                    BALLROOM,
+                    DRAWING_ROOM,
+                ]]
+            ),
+            other_children= LavatoryRule() | AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM)
+        ),
         
     },
     "First Pickup - COMPASS": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 5, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: COMPASS,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                AQUARIUM,
-                ATTIC,
-                CLOISTER,
-                CLOSET,
-                DRAFTING_STUDIO,
-                OBSERVATORY,
-                TERRACE,
-                WALK_IN_CLOSET,
-                WORKSHOP,
-                THRONE_ROOM,
-                # MAIL_ROOM, # Packages # Freight Shipping would be problematic
-            ]]
-        ) | Or(
-            CanReachRegion(DEN), CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
-            options=rare_logic_filter
-        ) | TrunkRule() | AdvancedExperimentRule() | CommissaryRule(COMPASS, 6) |
-        UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_TERRACE),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    AQUARIUM,
+                    ATTIC,
+                    CLOISTER,
+                    CLOSET,
+                    DRAFTING_STUDIO,
+                    OBSERVATORY,
+                    TERRACE,
+                    WALK_IN_CLOSET,
+                    WORKSHOP,
+                    THRONE_ROOM,
+                    # MAIL_ROOM, # Packages # Freight Shipping would be problematic
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(DEN), 
+                CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)])
+            ),
+            other_children= TrunkRule() | AdvancedExperimentRule() | CommissaryRule(COMPASS, 6) |
+                UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_TERRACE)
+        ),
         
     },
     "First Pickup - COUPON BOOK": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 6, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ATTIC,
-                CONFERENCE_ROOM,
-                DINING_ROOM,
-                LIBRARY,
-                MAIL_ROOM,
-                NOOK,
-                OFFICE,
-                VAULT,
-                WALK_IN_CLOSET,
-                MORNING_ROOM,
-                # MAIL_ROOM, # Packages # Freight Shipping would be problematic, but was redundant anyway
-            ]]
-        ) | Or(
-            CanReachRegion(DEN), CanReachRegion(PANTRY),
-            options=rare_logic_filter
-        ) | AdvancedExperimentRule(),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ATTIC,
+                    CONFERENCE_ROOM,
+                    DINING_ROOM,
+                    LIBRARY,
+                    MAIL_ROOM,
+                    NOOK,
+                    OFFICE,
+                    VAULT,
+                    WALK_IN_CLOSET,
+                    MORNING_ROOM,
+                    # MAIL_ROOM, # Packages # Freight Shipping would be problematic, but was redundant anyway
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(DEN), 
+                CanReachRegion(PANTRY)
+            ),
+            other_children= AdvancedExperimentRule()
+        ),
         
     },
     "First Pickup - GEAR WRENCH": {
@@ -601,109 +616,125 @@ standard_item_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 9, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: LOCK_PICK_KIT,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ARCHIVES,
-                ATTIC,
-                RUMPUS_ROOM,
-                SECURITY,
-                VAULT,
-                WALK_IN_CLOSET,
-                WINE_CELLAR,
-                WORKSHOP,
-                CLOSED_EXHIBIT,
-                LOCKSMITH,
-                MAIL_ROOM, # Packages
-            ]]
-        ) | CanReachRegion(GARAGE, options=rare_logic_filter) |
-        TrunkRule() | CarTrunkRule() | DarkRoomRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) |
-        AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, "Servant's Spare Quarters") | UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ARCHIVES,
+                    ATTIC,
+                    RUMPUS_ROOM,
+                    SECURITY,
+                    VAULT,
+                    WALK_IN_CLOSET,
+                    WINE_CELLAR,
+                    WORKSHOP,
+                    CLOSED_EXHIBIT,
+                    LOCKSMITH,
+                    MAIL_ROOM, # Packages
+                ]]
+            ),
+            rare_children=CanReachRegion(GARAGE),
+            other_children= TrunkRule() | CarTrunkRule() | DarkRoomRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) |
+                AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, "Servant's Spare Quarters") | UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM)
+        ),
         
     },
     "First Pickup - LUCKY RABBIT'S FOOT": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 10, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: LUCKY_RABBITS_FOOT,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                CLOSET,
-                WALK_IN_CLOSET,
-                RUMPUS_ROOM,
-                NURSERY,
-                MORNING_ROOM,
-                THRONE_ROOM,
-                LOST_AND_FOUND,
-            ]]
-        ) | Or(
-            CanReachRegion(GALLERY), CanReachRegion(DEN), CanReachRegion(BALLROOM),
-            options=rare_logic_filter
-        ) | LavatoryRule() | AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    CLOSET,
+                    WALK_IN_CLOSET,
+                    RUMPUS_ROOM,
+                    NURSERY,
+                    MORNING_ROOM,
+                    THRONE_ROOM,
+                    LOST_AND_FOUND,
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(GALLERY), 
+                CanReachRegion(DEN), 
+                CanReachRegion(BALLROOM)
+            ),
+            other_children= LavatoryRule() | AdvancedExperimentRule() | UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS)
+        ),
         
     },
     "First Pickup - MAGNIFYING GLASS": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 11, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: MAGNIFYING_GLASS,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ARCHIVES,
-                ATTIC,
-                BOUDOIR,
-                CHAPEL,
-                COURTYARD,
-                DRAFTING_STUDIO,
-                GUEST_BEDROOM,
-                HER_LADYSHIPS_CHAMBER,
-                LABORATORY,
-                LIBRARY,
-                MAIL_ROOM,
-                NOOK,
-                OBSERVATORY,
-                OFFICE,
-                PARLOR,
-                STUDY,
-                WORKSHOP,
-                CLASSROOM_1,
-                CLASSROOM_2,
-                CLASSROOM_3,
-                CLASSROOM_4,
-                CLASSROOM_5,
-                CLASSROOM_6,
-                CLASSROOM_7,
-                CLASSROOM_8,
-                CLASSROOM_EXAM,
-                CONSERVATORY,
-            ]]
-        ) | Or(
-            CanReachRegion(DEN), CanReachRegion(DRAWING_ROOM),
-            options=rare_logic_filter
-        ) | CarTrunkRule() | AdvancedExperimentRule() | CommissaryRule(MAGNIFYING_GLASS, 4) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ARCHIVES,
+                    ATTIC,
+                    BOUDOIR,
+                    CHAPEL,
+                    COURTYARD,
+                    DRAFTING_STUDIO,
+                    GUEST_BEDROOM,
+                    HER_LADYSHIPS_CHAMBER,
+                    LABORATORY,
+                    LIBRARY,
+                    MAIL_ROOM,
+                    NOOK,
+                    OBSERVATORY,
+                    OFFICE,
+                    PARLOR,
+                    STUDY,
+                    WORKSHOP,
+                    CLASSROOM_1,
+                    CLASSROOM_2,
+                    CLASSROOM_3,
+                    CLASSROOM_4,
+                    CLASSROOM_5,
+                    CLASSROOM_6,
+                    CLASSROOM_7,
+                    CLASSROOM_8,
+                    CLASSROOM_EXAM,
+                    CONSERVATORY,
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(DEN), 
+                CanReachRegion(DRAWING_ROOM),
+            ),
+            other_children= CarTrunkRule() | AdvancedExperimentRule() | CommissaryRule(MAGNIFYING_GLASS, 4) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER)
+        ),
         
     },
     "First Pickup - METAL DETECTOR": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 12, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: METAL_DETECTOR,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ARCHIVES,
-                ATTIC,
-                CLOSET,
-                COURTYARD,
-                GREENHOUSE,
-                MAIDS_CHAMBER,
-                MAIL_ROOM,
-                PATIO,
-                VERANDA,
-                WORKSHOP,
-                SECRET_GARDEN,
-                CLOCK_TOWER,
-                TOOLSHED,
-            ]]
-        ) | Or(
-            CanReachRegion(GARAGE), CanReachRegion(BOILER_ROOM),
-            options=rare_logic_filter
-        ) | AdvancedExperimentRule() | CommissaryRule(METAL_DETECTOR, 10) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ARCHIVES,
+                    ATTIC,
+                    CLOSET,
+                    COURTYARD,
+                    GREENHOUSE,
+                    MAIDS_CHAMBER,
+                    MAIL_ROOM,
+                    PATIO,
+                    VERANDA,
+                    WORKSHOP,
+                    SECRET_GARDEN,
+                    CLOCK_TOWER,
+                    TOOLSHED,
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(GARAGE), 
+                CanReachRegion(BOILER_ROOM)
+            ),
+            other_children= AdvancedExperimentRule() | CommissaryRule(METAL_DETECTOR, 10) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA)
+        ),
         
     },
     "First Pickup - REPELLENT": {
@@ -716,108 +747,121 @@ standard_item_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 14, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: RUNNING_SHOES,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                CLOSET,
-                GYMNASIUM,
-                LOCKER_ROOM,
-                RUMPUS_ROOM,
-                SAUNA,
-                THE_POOL,
-                WALK_IN_CLOSET,
-                WEIGHT_ROOM,
-                DORMITORY,
-                LOCKER_ROOM,
-            ]]
-        ) | CanReachRegion(GARAGE, options=rare_logic_filter) |
-        AdvancedExperimentRule() | CommissaryRule(RUNNING_SHOES, 8) | UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    CLOSET,
+                    GYMNASIUM,
+                    LOCKER_ROOM,
+                    RUMPUS_ROOM,
+                    SAUNA,
+                    THE_POOL,
+                    WALK_IN_CLOSET,
+                    WEIGHT_ROOM,
+                    DORMITORY,
+                    LOCKER_ROOM,
+                ]]
+            ),
+            rare_children=CanReachRegion(GARAGE),
+            other_children= AdvancedExperimentRule() | CommissaryRule(RUNNING_SHOES, 8) | UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS)
+        ),
         
     },
     "First Pickup - SALT SHAKER": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 15, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: SALT_SHAKER,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                RUMPUS_ROOM,
-                WALK_IN_CLOSET,
-                BILLIARD_ROOM,
-                DINING_ROOM,
-                MORNING_ROOM,
-            ]]
-        ) | Or(
-            CanReachRegion(PANTRY), CanReachRegion(KITCHEN),
-            options=rare_logic_filter
-        ) | AdvancedExperimentRule() | CommissaryRule(SALT_SHAKER, 5) |TradingPostRule(SALT_SHAKER) | SpiralOfStarsRule(),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    RUMPUS_ROOM,
+                    WALK_IN_CLOSET,
+                    BILLIARD_ROOM,
+                    DINING_ROOM,
+                    MORNING_ROOM,
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(PANTRY), 
+                CanReachRegion(KITCHEN)
+            ),
+            other_children= AdvancedExperimentRule() | CommissaryRule(SALT_SHAKER, 5) |TradingPostRule(SALT_SHAKER) | SpiralOfStarsRule()
+        ),
         
     },
     "First Pickup - SHOVEL": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 16, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: SHOVEL,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                AQUARIUM,
-                ATTIC,
-                CLOISTER,
-                CLOSET,
-                COURTYARD,
-                GREENHOUSE,
-                PATIO,
-                STOREROOM,
-                TERRACE,
-                VERANDA,
-                WINE_CELLAR,
-                WORKSHOP,
-                SECRET_GARDEN,
-                CLOCK_TOWER,
-                SOLARIUM,
-                TUNNEL,
-                TOOLSHED,
-                HOVEL,
-            ]]
-        ) | Or(
-            *[CanReachRegion(region) for region in [
-                SPARE_ROOM,
-                GARAGE,
-                UTILITY_CLOSET,
-                BOILER_ROOM,
-            ]],
-            CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
-            options=rare_logic_filter
-        ) | TradingPostRule(SHOVEL) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SHOVEL, 6) | # Also from AdvancedExperimentRule, but that requires SHOVEL
-        UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_GREENROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA) | UpgradedRoomRule(SPARE_ROOM, SPARE_TERRACE),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    AQUARIUM,
+                    ATTIC,
+                    CLOISTER,
+                    CLOSET,
+                    COURTYARD,
+                    GREENHOUSE,
+                    PATIO,
+                    STOREROOM,
+                    TERRACE,
+                    VERANDA,
+                    WINE_CELLAR,
+                    WORKSHOP,
+                    SECRET_GARDEN,
+                    CLOCK_TOWER,
+                    SOLARIUM,
+                    TUNNEL,
+                    TOOLSHED,
+                    HOVEL,
+                ]]
+            ),
+            rare_children=Or(
+                *[CanReachRegion(region) for region in [
+                    SPARE_ROOM,
+                    GARAGE,
+                    UTILITY_CLOSET,
+                    BOILER_ROOM,
+                ]],
+                CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
+            ),
+            other_children= TradingPostRule(SHOVEL) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SHOVEL, 6) | # Also from AdvancedExperimentRule, but that requires SHOVEL
+            UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_GREENROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA) | UpgradedRoomRule(SPARE_ROOM, SPARE_TERRACE)
+        ),
         
     },
     "First Pickup - SLEDGE HAMMER": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 17, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: SLEDGE_HAMMER,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ATTIC,
-                CLOSET,
-                COURTYARD,
-                GREENHOUSE,
-                STOREROOM,
-                VERANDA,
-                WORKSHOP,
-                WINE_CELLAR,
-                SECRET_GARDEN,
-                TUNNEL,
-                TOOLSHED,
-            ]]
-        ) | Or(
-            *[CanReachRegion(region) for region in [
-                SPARE_ROOM,
-                GARAGE,
-                MUSIC_ROOM,
-                UTILITY_CLOSET,
-            ]],
-            CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
-            options=rare_logic_filter
-        ) | AdvancedExperimentRule() | TradingPostRule(SLEDGE_HAMMER) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SLEDGE_HAMMER, 8) |
-        UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER) | UpgradedRoomRule(SPARE_ROOM, "Spare Hall"),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ATTIC,
+                    CLOSET,
+                    COURTYARD,
+                    GREENHOUSE,
+                    STOREROOM,
+                    VERANDA,
+                    WORKSHOP,
+                    WINE_CELLAR,
+                    SECRET_GARDEN,
+                    TUNNEL,
+                    TOOLSHED,
+                ]]
+            ),
+            rare_children=Or(
+                *[CanReachRegion(region) for region in [
+                    SPARE_ROOM,
+                    GARAGE,
+                    MUSIC_ROOM,
+                    UTILITY_CLOSET,
+                ]],
+                CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)])
+            ),
+            other_children= AdvancedExperimentRule() | TradingPostRule(SLEDGE_HAMMER) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SLEDGE_HAMMER, 8) |
+                UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER) | UpgradedRoomRule(SPARE_ROOM, "Spare Hall")
+        ),
         
     },
     "First Pickup - SLEEPING MASK": {
@@ -842,11 +886,15 @@ standard_item_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 19, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: STOPWATCH,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            CanReachRegion(CLOCK_TOWER), CanReachRegion(LOST_AND_FOUND)
-        ) | And(
-            CanReachItemLocation(JACK_HAMMER), DigSpotRule(),
-            options=rare_logic_filter
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                CanReachRegion(CLOCK_TOWER), 
+                CanReachRegion(LOST_AND_FOUND)
+            ),
+            rare_children=And(
+                CanReachItemLocation(JACK_HAMMER), 
+                DigSpotRule()
+            )
         ),
         
     },
@@ -867,24 +915,28 @@ standard_item_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 21, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: TREASURE_MAP,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                ATTIC,
-                DRAFTING_STUDIO,
-                LIBRARY,
-                MAIL_ROOM,
-                OBSERVATORY,
-                RUMPUS_ROOM,
-                STUDY,
-                WINE_CELLAR,
-                CLOCK_TOWER,
-                LOCKER_ROOM,
-            ]]
-        ) | Or(
-            CanReachRegion(DEN), CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
-            options=rare_logic_filter
-        ) | TrunkRule() | CarTrunkRule() | LavatoryRule() |
-        UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER) | UpgradedRoomRule(SPARE_ROOM, "Spare Secret Passage"),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    ATTIC,
+                    DRAFTING_STUDIO,
+                    LIBRARY,
+                    MAIL_ROOM,
+                    OBSERVATORY,
+                    RUMPUS_ROOM,
+                    STUDY,
+                    WINE_CELLAR,
+                    CLOCK_TOWER,
+                    LOCKER_ROOM,
+                ]]
+            ),
+            rare_children=Or(
+                CanReachRegion(DEN), 
+                CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)])
+            ),
+            other_children= TrunkRule() | CarTrunkRule() | LavatoryRule() |
+                UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER) | UpgradedRoomRule(SPARE_ROOM, "Spare Secret Passage")
+        ),
         
     },
     "First Pickup - WATERING CAN": {
@@ -911,36 +963,42 @@ special_key_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 31, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: CAR_KEYS,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            *[CanReachRegion(region) for region in [
-                BEDROOM,
-                BILLIARD_ROOM,
-                DINING_ROOM,
-                GYMNASIUM,
-                LOCKER_ROOM,
-                MUSIC_ROOM,
-                OFFICE,
-                PARLOR,
-                PATIO,
-                RUMPUS_ROOM,
-                SAUNA,
-                SECURITY,
-                THE_POOL,
-                WALK_IN_CLOSET,
-                LOCKER_ROOM,
-        ]]) | Or(
-            CanReachRegion(GALLERY), CanReachRegion(DEN), CanReachRegion(LOCKSMITH),
-            options=rare_logic_filter
-        ) | TrunkRule() | AdvancedExperimentRule() | SpiralOfStarsRule() | 
-        UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                *[CanReachRegion(region) for region in [
+                    BEDROOM,
+                    BILLIARD_ROOM,
+                    DINING_ROOM,
+                    GYMNASIUM,
+                    LOCKER_ROOM,
+                    MUSIC_ROOM,
+                    OFFICE,
+                    PARLOR,
+                    PATIO,
+                    RUMPUS_ROOM,
+                    SAUNA,
+                    SECURITY,
+                    THE_POOL,
+                    WALK_IN_CLOSET,
+                    LOCKER_ROOM,
+            ]]),
+            rare_children=Or(
+                CanReachRegion(GALLERY), 
+                CanReachRegion(DEN), 
+                CanReachRegion(LOCKSMITH),
+            ),
+            other_children= TrunkRule() | AdvancedExperimentRule() | SpiralOfStarsRule() | 
+                UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS)
+        ),
         
     },
     "First Pickup - KEY 8": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 32, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: KEY_8,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            CanReachRegion(GALLERY), CanReachRegion(LOST_AND_FOUND, options=extreme_logic_filter), # Lost & Found: Day 365+, Extreme Filter Only
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            CanReachRegion(GALLERY), 
+            extreme_children=CanReachRegion(LOST_AND_FOUND), # Lost & Found: Day 365+, Extreme Filter Only
         ),
         
     },
@@ -976,13 +1034,16 @@ special_key_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 34, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: PRISM_KEY_0,
-        LOCATION_RULE_SIMPLE_COMMON: Or(
-            CanReachRegion(MUSIC_ROOM), CanReachRegion(LOST_AND_FOUND), CanReachRegion(LOCKSMITH)
-        ) | And(
-            CanReachRegion(FREEZER),
-            Or(CanReachItemLocation(BURNING_GLASS), CanReachItemLocation(TORCH)),
-            options=complex_logic_filter
-        ) | PlanetariumRule(),
+        LOCATION_RULE_SIMPLE_COMMON: SeenRule(
+            Or(
+                CanReachRegion(MUSIC_ROOM), CanReachRegion(LOST_AND_FOUND), CanReachRegion(LOCKSMITH)
+            ),
+            complex_children=And(
+                CanReachRegion(FREEZER),
+                Or(CanReachItemLocation(BURNING_GLASS), CanReachItemLocation(TORCH)),
+            ),
+            other_children=PlanetariumRule()
+        ),
         
     },
     "First Pickup - SECRET GARDEN KEY": {
