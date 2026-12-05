@@ -39,7 +39,7 @@ def can_reach_with_dare(dare_name: str, to_check: str, type_hint: str = "Region"
 
 dares : dict[str, dict[str, Callable]] = {
     "Lavatory30s": {
-        DARE_IS_POSSIBLE_RULE: lambda state, player, win_day: state.can_reach_region("Lavatory", player) or win_day
+        DARE_IS_POSSIBLE_RULE: lambda state, player, win_day: state.can_reach_region(LAVATORY, player) or win_day
     }, # Can reach Lavatory or can win today
     "NoNorthEntranceHall": {
         # TODO: rework region logic so this can be implemented
@@ -48,7 +48,7 @@ dares : dict[str, dict[str, Callable]] = {
         # TODO: check if conflicts with other dares
     },
     "ExcatlyOnePurchasePerShop": {
-        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == "Aquarium" and type_hint == "Region") or win_day
+        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == AQUARIUM and type_hint == "Region") or win_day
     },
     "AlwaysAtLeast20Steps": {
         # Should always be possible
@@ -60,7 +60,7 @@ dares : dict[str, dict[str, Callable]] = {
         # Should always be possible, unless we lock the windup key
     },
     "OnlyOneButtonUtilityCloset": {
-        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not ((to_check == "Gemstone Cavern" and type_hint == "Region") or to_check == "VAC Controls")
+        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not ((to_check == GEMSTONE_CAVERN and type_hint == "Region") or to_check == "VAC Controls")
     },
     "LeaveBlueprint": {
         # Should always be possible
@@ -69,7 +69,7 @@ dares : dict[str, dict[str, Callable]] = {
         # Should always be possible
     },
     "NeverStepThePool": {
-        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == "The Pool" and type_hint == "Region")
+        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == THE_POOL and type_hint == "Region")
     },
     "OpenEachLockedTrunk": {
         # Should always be possible
@@ -78,7 +78,7 @@ dares : dict[str, dict[str, Callable]] = {
         # Should always be possible
     },
     "NeverDraftDen": {
-        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == "Den" and type_hint == "Region")
+        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == DEN and type_hint == "Region")
     },
     "AlwaysDraftMostExpensive": {
         # Should always be possible
@@ -90,16 +90,16 @@ dares : dict[str, dict[str, Callable]] = {
         # Should always be possible
     },
     "NeverRideElevator": {
-        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not ((to_check in ["The Foundation", "Blackbridge Grotto", "Tunnel Area Past Red Door", "Reservoir Bottom"] and type_hint == "Region") or (to_check in ["Underpass Gate", "Floorplan - Treasure Trove"] and type_hint == "Location"))
+        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not ((to_check in [THE_FOUNDATION, BLACKBRIDGE_GROTTO, "Tunnel Area Past Red Door", RESERVOIR_BOTTOM] and type_hint == "Region") or (to_check in ["Underpass Gate", "Floorplan - Treasure Trove"] and type_hint == "Location"))
     },
     "NeverDraftSouth": {
-        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == "Her Ladyship's Chamber" and type_hint == "Region")
+        DARE_CAN_REACH_RULE: lambda to_check, type_hint, win_day: not (to_check == HER_LADYSHIPS_CHAMBER and type_hint == "Region")
     },
     "EndDayAtLeast1Gem": {
         # Should always be possible
     },
     "Draft6DifferentColors": {
-        DARE_IS_POSSIBLE_RULE: lambda state, player, win_day: win_day or state.can_reach_region("Aquarium", player)
+        DARE_IS_POSSIBLE_RULE: lambda state, player, win_day: win_day or state.can_reach_region(AQUARIUM, player)
     },
     "NeverExitEntranceHall": {
         # TODO: region logic would need to be fully rewritten to support this

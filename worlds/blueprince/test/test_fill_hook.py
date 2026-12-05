@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from BaseClasses import CollectionState, Item, ItemClassification, Location, MultiWorld, Region
+from ..constants import BUNK_ROOM, FIRST_DRAFT_BUNK_ROOM, FIRST_DRAFT_BUNK_ROOM_2
 from ..locations import attempt_to_fill_multiple_locations_with_same_item
 from ..world import BluePrinceWorld
 
@@ -15,9 +16,9 @@ class TestBunkRoomFill(unittest.TestCase):
             world = BluePrinceWorld(self.multiworld, player)
             self.multiworld.worlds[player] = world
             self.worlds.append(world)
-            region = Region("Bunk Room", player, self.multiworld)
+            region = Region(BUNK_ROOM, player, self.multiworld)
             self.multiworld.regions.append(region)
-            for address, name in enumerate(("First Draft - Bunk Room", "First Draft - Bunk Room 2"), 1):
+            for address, name in enumerate((FIRST_DRAFT_BUNK_ROOM, FIRST_DRAFT_BUNK_ROOM_2), 1):
                 location = Location(player, name, address, region)
                 region.locations.append(location)
                 self.locations.append(location)

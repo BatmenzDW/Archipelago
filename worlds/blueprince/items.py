@@ -18,23 +18,23 @@ if TYPE_CHECKING:
 ITEM_NAME_TO_ID = (
     {
         # Special Items
-        "Wind-up Key": 1024,
+        WIND_UP_KEY: 1024,
         #
         # Extra "Stuff" Items
         #
-        "1 Allowance": 10101,
-        "2 Allowance": 10102,
+        ONE_ALLOWANCE: 10101,
+        TWO_ALLOWANCE: 10102,
         #
-        "1 Gold": 10201,
-        "2 Gold": 10202,
-        "5 Gold": 10203,
+        ONE_GOLD: 10201,
+        TWO_GOLD: 10202,
+        FIVE_GOLD: 10203,
         #
-        "1 Dice": 10301,
-        "2 Dice": 10302,
-        "4 Dice": 10303,
+        ONE_DICE: 10301,
+        TWO_DICE: 10302,
+        FOUR_DICE: 10303,
         #
-        "1 Gems": 10501,
-        "2 Gems": 10502,
+        ONE_GEMS: 10501,
+        TWO_GEMS: 10502,
         #
         "1 Keys": 10601,
         "2 Keys": 10602,
@@ -100,23 +100,23 @@ ITEM_NAME_TO_ID = (
 DEFAULT_ITEM_CLASSIFICATIONS = (
     {
         # Special Items
-        "Wind-up Key": ItemClassification.progression,
+        WIND_UP_KEY: ItemClassification.progression,
         #
         # Extra "Stuff" Items
         #
-        "1 Allowance": ItemClassification.filler,
-        "2 Allowance": ItemClassification.filler,
+        ONE_ALLOWANCE: ItemClassification.filler,
+        TWO_ALLOWANCE: ItemClassification.filler,
         #
-        "1 Gold": ItemClassification.filler,
-        "2 Gold": ItemClassification.filler,
-        "5 Gold": ItemClassification.filler,
+        ONE_GOLD: ItemClassification.filler,
+        TWO_GOLD: ItemClassification.filler,
+        FIVE_GOLD: ItemClassification.filler,
         #
-        "1 Dice": ItemClassification.filler,
-        "2 Dice": ItemClassification.filler,
-        "4 Dice": ItemClassification.filler,
+        ONE_DICE: ItemClassification.filler,
+        TWO_DICE: ItemClassification.filler,
+        FOUR_DICE: ItemClassification.filler,
         #
-        "1 Gems": ItemClassification.filler,
-        "2 Gems": ItemClassification.filler,
+        ONE_GEMS: ItemClassification.filler,
+        TWO_GEMS: ItemClassification.filler,
         #
         "1 Keys": ItemClassification.filler,
         "2 Keys": ItemClassification.filler,
@@ -244,25 +244,25 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
         match choice:
             case "1_allowance":
-                return "1 Allowance"
+                return ONE_ALLOWANCE
             case "2_allowance":
-                return "2 Allowance"
+                return TWO_ALLOWANCE
             case "1_gold":
-                return "1 Gold"
+                return ONE_GOLD
             case "2_gold":
-                return "2 Gold"
+                return TWO_GOLD
             case "5_gold":
-                return "5 Gold"
+                return FIVE_GOLD
             case "1_dice":
-                return "1 Dice"
+                return ONE_DICE
             case "2_dice":
-                return "2 Dice"
+                return TWO_DICE
             case "4_dice":
-                return "4 Dice"
+                return FOUR_DICE
             case "1_gems":
-                return "1 Gems"
+                return ONE_GEMS
             case "2_gems":
-                return "2 Gems"
+                return TWO_GEMS
             case "1_keys":
                 return "1 Keys"
             case "2_keys":
@@ -308,31 +308,31 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
             case "allowance":
                 if count < 20:
-                    return "2 Allowance"
+                    return TWO_ALLOWANCE
                 else:
-                    return "1 Allowance"
+                    return ONE_ALLOWANCE
 
             case "gold":
                 if count < 20:
-                    return "5 Gold"
+                    return FIVE_GOLD
                 elif count < 60:
-                    return "2 Gold"
+                    return TWO_GOLD
                 else:
-                    return "1 Gold"
+                    return ONE_GOLD
 
             case "dice":
                 if count < 10:
-                    return "4 Dice"
+                    return FOUR_DICE
                 elif count < 40:
-                    return "2 Dice"
+                    return TWO_DICE
                 else:
-                    return "1 Dice"
+                    return ONE_DICE
 
             case "gems":
                 if count < 30:
-                    return "2 Gems"
+                    return TWO_GEMS
                 else:
-                    return "1 Gems"
+                    return ONE_GEMS
             case "keys":
 
                 if count < 10:
@@ -372,7 +372,7 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
                 if count < 20:
                     return "2 Permanent Luck"
                 else:
-                    return "2 Permanent Luck"
+                    return "1 Permanent Luck"
 
             case "permanent_steps":
                 if count < 20:
@@ -401,11 +401,11 @@ def create_all_items(world: BluePrinceWorld) -> None:
     itempool: list[Item] = []
     to_precollect: list[Item] = []
 
-    exclude = [item for item in world.multiworld.precollected_items[world.player]]
+    exclude = list(world.multiworld.precollected_items[world.player])
 
-    standard_item_list = [world.create_item(k) for k in other_items if (k not in ["BASEMENT KEY"] or world.options.goal_type.value > 0)
-                                                                    and (k not in ["LUNCH BOX", "CURSED EFFIGY"] or world.options.goal_type.value > 1) 
-                                                                    and (k not in ["CROWN", "ROYAL SCEPTER"] or world.options.goal_type.value > 2)]
+    standard_item_list = [world.create_item(k) for k in other_items if (k not in [BASEMENT_KEY] or world.options.goal_type.value > 0)
+                                                                    and (k not in [LUNCH_BOX, CURSED_EFFIGY] or world.options.goal_type.value > 1) 
+                                                                    and (k not in [CROWN, ROYAL_SCEPTER] or world.options.goal_type.value > 2)]
     if world.options.standard_item_sanity:
         itempool += standard_item_list
     else:
@@ -421,9 +421,9 @@ def create_all_items(world: BluePrinceWorld) -> None:
     if world.options.upgrade_disk_sanity:
         itempool += upgrade_disk_item_list
 
-    key_item_list = [world.create_item(k) for k in keys if (k not in ["BASEMENT KEY"] or world.options.goal_type.value > 0)
+    key_item_list = [world.create_item(k) for k in keys if (k not in [BASEMENT_KEY] or world.options.goal_type.value > 0)
                                                             and (k not in sanctum_keys or world.options.goal_type.value > 1) 
-                                                            and (k not in ["KEY of Aries"] or world.options.goal_type.value > 2)]
+                                                            and (k not in [KEY_OF_ARIES] or world.options.goal_type.value > 2)]
     if world.options.key_sanity:
         itempool += key_item_list
     else:
@@ -441,28 +441,28 @@ def create_all_items(world: BluePrinceWorld) -> None:
 
     data_rooms.progressive_classroom = [world.create_item("Progressive Classroom") for _ in range(9)]
 
-    room_item_list = [world.create_item(room) for room in rooms if room not in core_rooms and room not in ["Secret Garden", "Room 8", "Bookshop"] and room not in classrooms]
+    room_item_list = [world.create_item(room) for room in rooms if room not in core_rooms and room not in [SECRET_GARDEN, ROOM_8, BOOKSHOP] and room not in classrooms]
     if world.options.room_draft_sanity:
         valid_rooms = [room for room in room_item_list 
                                                     if ROOM_PICK_POSITIONS_KEY in rooms[room.name] 
                                                     and (set(rooms[room.name][ROOM_PICK_POSITIONS_KEY]) & ENTRANCE_HALL_DRAFTABLE) 
-                                                    and room.name not in ["Sauna", "Pump Room", "Closet"] 
-                                                    and not (room.name in ["Treasure Trove", "Gift Shop"] and world.options.goal_type.value <= 1)
-                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == "Trophy Room")]
+                                                    and room.name not in [SAUNA, PUMP_ROOM, CLOSET]
+                                                    and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
+                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
         world.starting_rooms = world.random.sample(valid_rooms,
             k=world.options.starting_room_amount.value,
         )
-        world.starting_rooms += [r for r in room_item_list if r.name == "Closet"]
+        world.starting_rooms += [r for r in room_item_list if r.name == CLOSET]
         itempool += [room for room in room_item_list if room not in world.starting_rooms 
-                     and not (room.name in ["Treasure Trove", "Gift Shop"] and world.options.goal_type.value <= 1)
-                     and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == "Trophy Room")]
+                     and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
+                     and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
         to_precollect += world.starting_rooms
     else:
         # Precollects all room items, except for those that should be at their in-game locations, which are handled in locations.py
         to_precollect += [room for room in room_item_list if (NONSANITY_LOCATION_KEY not in rooms[room.name] 
                                                               or rooms[room.name][NONSANITY_LOCATION_KEY] == STARTING_INVENTORY) 
-                                                              and not (room.name in ["Treasure Trove", "Gift Shop"] and world.options.goal_type.value <= 1)
-                                                              and not (world.options.trophy_sanity == False and world.options.goal_type.value <=1  and room.name == "Trophy Room")]
+                                                              and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
+                                                              and not (world.options.trophy_sanity == False and world.options.goal_type.value <=1  and room.name == TROPHY_ROOM)]
 
     if world.options.room_draft_sanity:
         n = len([room for room in world.starting_rooms if room in data_rooms.progressive_classroom])

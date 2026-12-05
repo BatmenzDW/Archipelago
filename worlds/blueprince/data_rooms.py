@@ -3,7 +3,7 @@ from BaseClasses import ItemClassification
 from .constants import *
 
 core_rooms = {
-    "Antechamber": {
+    ANTECHAMBER: {
         ROOM_ITEM_ID_KEY: 45,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -13,7 +13,7 @@ core_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Room 46": {
+    ROOM_46: {
         ROOM_ITEM_ID_KEY: 46,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -23,7 +23,7 @@ core_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Entrance Hall": {
+    ENTRANCE_HALL: {
         ROOM_ITEM_ID_KEY: 2,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -48,7 +48,7 @@ classroom_positions = [
 ]
 
 classrooms = {
-    "Classroom 1": {
+    CLASSROOM_1: {
         ROOM_ITEM_ID_KEY: 101,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -58,7 +58,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 2": {
+    CLASSROOM_2: {
         ROOM_ITEM_ID_KEY: 102,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -68,7 +68,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 3": {
+    CLASSROOM_3: {
         ROOM_ITEM_ID_KEY: 103,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -78,7 +78,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 4": {
+    CLASSROOM_4: {
         ROOM_ITEM_ID_KEY: 104,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -88,7 +88,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 5": {
+    CLASSROOM_5: {
         ROOM_ITEM_ID_KEY: 105,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -98,7 +98,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 6": {
+    CLASSROOM_6: {
         ROOM_ITEM_ID_KEY: 106,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -108,7 +108,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 7": {
+    CLASSROOM_7: {
         ROOM_ITEM_ID_KEY: 107,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -118,7 +118,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom 8": {
+    CLASSROOM_8: {
         ROOM_ITEM_ID_KEY: 108,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -128,7 +128,7 @@ classrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Classroom Exam": {
+    CLASSROOM_EXAM: {
         ROOM_ITEM_ID_KEY: 109,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -142,7 +142,7 @@ classrooms = {
 }
 
 secret_blue = {
-    "Dovecote": {
+    DOVECOTE: {
         ROOM_ITEM_ID_KEY: 201,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -158,7 +158,7 @@ secret_blue = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Dovecote"
     },
-    "The Kennel": {
+    THE_KENNEL: {
         ROOM_ITEM_ID_KEY: 202,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -174,7 +174,7 @@ secret_blue = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Kennel"
     },
-    "Clock Tower": {
+    CLOCK_TOWER: {
         ROOM_ITEM_ID_KEY: 203,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -193,7 +193,7 @@ secret_blue = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_ROOK,
         NONSANITY_LOCATION_KEY: "Floorplan - Clock Tower"
     },
-    "Planetarium": {
+    PLANETARIUM: {
         ROOM_ITEM_ID_KEY: 204,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -214,7 +214,7 @@ secret_blue = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Planetarium"
     },
-    "Mechanarium": {
+    MECHANARIUM: {
         ROOM_ITEM_ID_KEY: 205,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -225,7 +225,7 @@ secret_blue = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Mechanarium"
     },
-    "Toolshed": {
+    TOOLSHED: {
         ROOM_ITEM_ID_KEY: 206,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -235,7 +235,7 @@ secret_blue = {
         OUTER_ROOM_KEY: True,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Shelter": {
+    SHELTER: {
         ROOM_ITEM_ID_KEY: 207,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -245,7 +245,7 @@ secret_blue = {
         OUTER_ROOM_KEY: True,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Schoolhouse": {
+    SCHOOLHOUSE: {
         ROOM_ITEM_ID_KEY: 208,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -255,7 +255,7 @@ secret_blue = {
         OUTER_ROOM_KEY: True,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Shrine": {
+    SHRINE: {
         ROOM_ITEM_ID_KEY: 209,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -269,7 +269,7 @@ secret_blue = {
 
 
 blue_001_012 = {
-    "The Foundation": {
+    THE_FOUNDATION: {
         ROOM_ITEM_ID_KEY: 1,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -281,7 +281,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Spare Room": {
+    SPARE_ROOM: {
         ROOM_ITEM_ID_KEY: 3,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -296,7 +296,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Rotunda": {
+    ROTUNDA: {
         ROOM_ITEM_ID_KEY: 4,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -306,7 +306,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Parlor": {
+    PARLOR: {
         ROOM_ITEM_ID_KEY: 5,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -325,7 +325,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Billiard Room": {
+    BILLIARD_ROOM: {
         ROOM_ITEM_ID_KEY: 6,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -344,7 +344,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Gallery": {
+    GALLERY: {
         ROOM_ITEM_ID_KEY: 7,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -359,7 +359,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Room 8": {
+    ROOM_8: {
         ROOM_ITEM_ID_KEY: 8,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -369,7 +369,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Closet": {
+    CLOSET: {
         ROOM_ITEM_ID_KEY: 9,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -388,7 +388,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Walk-In Closet": {
+    WALK_IN_CLOSET: {
         ROOM_ITEM_ID_KEY: 10,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -406,7 +406,7 @@ blue_001_012 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Attic": {
+    ATTIC: {
         ROOM_ITEM_ID_KEY: 11,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -424,7 +424,7 @@ blue_001_012 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_BISHOP,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Storeroom": {
+    STOREROOM: {
         ROOM_ITEM_ID_KEY: 12,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -446,7 +446,7 @@ blue_001_012 = {
     },
 }
 blue_013_024 = {
-    "Nook": {
+    NOOK: {
         ROOM_ITEM_ID_KEY: 13,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -466,7 +466,7 @@ blue_013_024 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_ROOK,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Garage": {
+    GARAGE: {
         ROOM_ITEM_ID_KEY: 14,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -476,7 +476,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Music Room": {
+    MUSIC_ROOM: {
         ROOM_ITEM_ID_KEY: 15,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -494,7 +494,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Locker Room": {
+    LOCKER_ROOM: {
         ROOM_ITEM_ID_KEY: 16,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -511,7 +511,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Den": {
+    DEN: {
         ROOM_ITEM_ID_KEY: 17,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -530,7 +530,7 @@ blue_013_024 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Wine Cellar": {
+    WINE_CELLAR: {
         ROOM_ITEM_ID_KEY: 18,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -548,7 +548,7 @@ blue_013_024 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Trophy Room": {
+    TROPHY_ROOM: {
         ROOM_ITEM_ID_KEY: 19,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -567,7 +567,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Ballroom": {
+    BALLROOM: {
         ROOM_ITEM_ID_KEY: 20,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -581,7 +581,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Pantry": {
+    PANTRY: {
         ROOM_ITEM_ID_KEY: 21,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -600,7 +600,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Rumpus Room": {
+    RUMPUS_ROOM: {
         ROOM_ITEM_ID_KEY: 22,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -618,7 +618,7 @@ blue_013_024 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_BISHOP,
     },
-    "Vault": {
+    VAULT: {
         ROOM_ITEM_ID_KEY: 23,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -637,7 +637,7 @@ blue_013_024 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_ROOK,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Office": {
+    OFFICE: {
         ROOM_ITEM_ID_KEY: 24,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -661,7 +661,7 @@ blue_013_024 = {
     },
 }
 blue_025_036 = {
-    "Drawing Room": {
+    DRAWING_ROOM: {
         ROOM_ITEM_ID_KEY: 25,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -683,7 +683,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Study": {
+    STUDY: {
         ROOM_ITEM_ID_KEY: 26,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -702,7 +702,7 @@ blue_025_036 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_QUEEN,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Library": {
+    LIBRARY: {
         ROOM_ITEM_ID_KEY: 27,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -721,7 +721,7 @@ blue_025_036 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Chamber of Mirrors": {
+    CHAMBER_OF_MIRRORS: {
         ROOM_ITEM_ID_KEY: 28,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -731,7 +731,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "The Pool": {
+    THE_POOL: {
         ROOM_ITEM_ID_KEY: 29,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -752,7 +752,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Drafting Studio": {
+    DRAFTING_STUDIO: {
         ROOM_ITEM_ID_KEY: 30,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -766,7 +766,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Utility Closet": {
+    UTILITY_CLOSET: {
         ROOM_ITEM_ID_KEY: 31,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -784,7 +784,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Boiler Room": {
+    BOILER_ROOM: {
         ROOM_ITEM_ID_KEY: 32,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -798,7 +798,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Pump Room": {
+    PUMP_ROOM: {
         ROOM_ITEM_ID_KEY: 33,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -818,7 +818,7 @@ blue_025_036 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Security": {
+    SECURITY: {
         ROOM_ITEM_ID_KEY: 34,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -832,7 +832,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_KNIGHT,
     },
-    "Workshop": {
+    WORKSHOP: {
         ROOM_ITEM_ID_KEY: 35,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -847,7 +847,7 @@ blue_025_036 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Laboratory": {
+    LABORATORY: {
         ROOM_ITEM_ID_KEY: 36,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -870,7 +870,7 @@ blue_025_036 = {
     },
 }
 blue_037_046 = {
-    "Sauna": {
+    SAUNA: {
         ROOM_ITEM_ID_KEY: 37,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -889,7 +889,7 @@ blue_037_046 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Coat Check": {
+    COAT_CHECK: {
         ROOM_ITEM_ID_KEY: 38,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -908,7 +908,7 @@ blue_037_046 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Mail Room": {
+    MAIL_ROOM: {
         ROOM_ITEM_ID_KEY: 39,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -926,7 +926,7 @@ blue_037_046 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Freezer": {
+    FREEZER: {
         ROOM_ITEM_ID_KEY: 40,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -943,7 +943,7 @@ blue_037_046 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Dining Room": {
+    DINING_ROOM: {
         ROOM_ITEM_ID_KEY: 41,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -960,7 +960,7 @@ blue_037_046 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Observatory": {
+    OBSERVATORY: {
         ROOM_ITEM_ID_KEY: 42,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -981,7 +981,7 @@ blue_037_046 = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_KNIGHT,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Conference Room": {
+    CONFERENCE_ROOM: {
         ROOM_ITEM_ID_KEY: 43,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -997,7 +997,7 @@ blue_037_046 = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Aquarium": {
+    AQUARIUM: {
         ROOM_ITEM_ID_KEY: 44,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1021,7 +1021,7 @@ blue_037_046 = {
 blue_rooms = core_rooms | secret_blue | blue_001_012 | blue_013_024 | blue_025_036 | blue_037_046
 
 bedrooms = {
-    "Dormitory": {
+    DORMITORY: {
         ROOM_ITEM_ID_KEY: 301,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1041,7 +1041,7 @@ bedrooms = {
         NONSANITY_LOCATION_KEY: "Floorplan - Dormitory",
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Hovel": {
+    HOVEL: {
         ROOM_ITEM_ID_KEY: 302,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1052,7 +1052,7 @@ bedrooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Bedroom": {
+    BEDROOM: {
         ROOM_ITEM_ID_KEY: 303,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1072,7 +1072,7 @@ bedrooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Boudoir": {
+    BOUDOIR: {
         ROOM_ITEM_ID_KEY: 304,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1090,7 +1090,7 @@ bedrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Guest Bedroom": {
+    GUEST_BEDROOM: {
         ROOM_ITEM_ID_KEY: 305,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1109,7 +1109,7 @@ bedrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Nursery": {
+    NURSERY: {
         ROOM_ITEM_ID_KEY: 306,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1129,7 +1129,7 @@ bedrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Servant's Quarters": {
+    SERVANTS_QUARTERS: {
         ROOM_ITEM_ID_KEY: 307,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1147,7 +1147,7 @@ bedrooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Bunk Room": {
+    BUNK_ROOM: {
         ROOM_ITEM_ID_KEY: 308,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1165,7 +1165,7 @@ bedrooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Her Ladyship's Chamber": {
+    HER_LADYSHIPS_CHAMBER: {
         ROOM_ITEM_ID_KEY: 309,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1176,7 +1176,7 @@ bedrooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_QUEEN,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Master Bedroom": {
+    MASTER_BEDROOM: {
         ROOM_ITEM_ID_KEY: 310,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1192,7 +1192,7 @@ bedrooms = {
 }
 
 hallways = {
-    "Vestibule": {
+    VESTIBULE: {
         ROOM_ITEM_ID_KEY: 401,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1203,7 +1203,7 @@ hallways = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Vestibule"
     },
-    "Tunnel": {
+    TUNNEL: {
         ROOM_ITEM_ID_KEY: 402,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1219,7 +1219,7 @@ hallways = {
         NONSANITY_LOCATION_KEY: "Floorplan - Tunnel",
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Hallway": {
+    HALLWAY: {
         ROOM_ITEM_ID_KEY: 403,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1234,7 +1234,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "West Wing Hall": {
+    WEST_WING_HALL: {
         ROOM_ITEM_ID_KEY: 404,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1244,7 +1244,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "East Wing Hall": {
+    EAST_WING_HALL: {
         ROOM_ITEM_ID_KEY: 405,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1254,7 +1254,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Corridor": {
+    CORRIDOR: {
         ROOM_ITEM_ID_KEY: 406,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1269,7 +1269,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Passageway": {
+    PASSAGEWAY: {
         ROOM_ITEM_ID_KEY: 407,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1279,7 +1279,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Secret Passage": {
+    SECRET_PASSAGE: {
         ROOM_ITEM_ID_KEY: 408,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1296,7 +1296,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
     },
-    "Foyer": {
+    FOYER: {
         ROOM_ITEM_ID_KEY: 409,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1310,7 +1310,7 @@ hallways = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Great Hall": {
+    GREAT_HALL: {
         ROOM_ITEM_ID_KEY: 410,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1324,7 +1324,7 @@ hallways = {
 }
 
 green_rooms = {
-    "Solarium": {
+    SOLARIUM: {
         ROOM_ITEM_ID_KEY: 501,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1342,7 +1342,7 @@ green_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
         NONSANITY_LOCATION_KEY: "Floorplan - Solarium"
     },
-    "Conservatory": {
+    CONSERVATORY: {
         ROOM_ITEM_ID_KEY: 502,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1354,7 +1354,7 @@ green_rooms = {
         NONSANITY_LOCATION_KEY: "Floorplan - Conservatory",
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Root Cellar": {
+    ROOT_CELLAR: {
         ROOM_ITEM_ID_KEY: 503,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1364,7 +1364,7 @@ green_rooms = {
         OUTER_ROOM_KEY: True,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Terrace": {
+    TERRACE: {
         ROOM_ITEM_ID_KEY: 504,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1374,7 +1374,7 @@ green_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Patio": {
+    PATIO: {
         ROOM_ITEM_ID_KEY: 505,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1388,7 +1388,7 @@ green_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Courtyard": {
+    COURTYARD: {
         ROOM_ITEM_ID_KEY: 506,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1408,7 +1408,7 @@ green_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Cloister": {
+    CLOISTER: {
         ROOM_ITEM_ID_KEY: 507,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1418,7 +1418,7 @@ green_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Veranda": {
+    VERANDA: {
         ROOM_ITEM_ID_KEY: 508,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1434,7 +1434,7 @@ green_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Greenhouse": {
+    GREENHOUSE: {
         ROOM_ITEM_ID_KEY: 509,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1447,7 +1447,7 @@ green_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Morning Room": {
+    MORNING_ROOM: {
         ROOM_ITEM_ID_KEY: 510,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1463,7 +1463,7 @@ green_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         ROOM_CHEST_SPOT_TYPE_KEY: ROOM_CHEST_SPOT_COMMON,
     },
-    "Secret Garden": {
+    SECRET_GARDEN: {
         ROOM_ITEM_ID_KEY: 511,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1479,7 +1479,7 @@ green_rooms = {
 }
 
 shops = {
-    "Casino": {
+    CASINO: {
         ROOM_ITEM_ID_KEY: 601,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1500,7 +1500,7 @@ shops = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Casino"
     },
-    "Trading Post": {
+    TRADING_POST: {
         ROOM_ITEM_ID_KEY: 602,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1510,7 +1510,7 @@ shops = {
         OUTER_ROOM_KEY: True,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Commissary": {
+    COMMISSARY: {
         ROOM_ITEM_ID_KEY: 603,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1530,7 +1530,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Kitchen": {
+    KITCHEN: {
         ROOM_ITEM_ID_KEY: 604,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1550,7 +1550,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Locksmith": {
+    LOCKSMITH: {
         ROOM_ITEM_ID_KEY: 605,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1567,7 +1567,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Showroom": {
+    SHOWROOM: {
         ROOM_ITEM_ID_KEY: 606,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1582,7 +1582,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Laundry Room": {
+    LAUNDRY_ROOM: {
         ROOM_ITEM_ID_KEY: 607,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1599,7 +1599,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Bookshop": {
+    BOOKSHOP: {
         ROOM_ITEM_ID_KEY: 608,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1609,7 +1609,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_BISHOP,
     },
-    "The Armory": {
+    THE_ARMORY: {
         ROOM_ITEM_ID_KEY: 609,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1628,7 +1628,7 @@ shops = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_KNIGHT,
     },
-    "Gift Shop": {
+    GIFT_SHOP: {
         ROOM_ITEM_ID_KEY: 610,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1647,7 +1647,7 @@ shops = {
     },
 }
 red_rooms = {
-    "Lost & Found": {
+    LOST_AND_FOUND: {
         ROOM_ITEM_ID_KEY: 701,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1667,7 +1667,7 @@ red_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_PAWN,
         NONSANITY_LOCATION_KEY: "Floorplan - Lost And Found"
     },
-    "Closed Exhibit": {
+    CLOSED_EXHIBIT: {
         ROOM_ITEM_ID_KEY: 702,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1684,7 +1684,7 @@ red_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
         NONSANITY_LOCATION_KEY: "Floorplan - Closed Exhibit"
     },
-    "Lavatory": {
+    LAVATORY: {
         ROOM_ITEM_ID_KEY: 703,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1703,7 +1703,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Chapel": {
+    CHAPEL: {
         ROOM_ITEM_ID_KEY: 704,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1721,7 +1721,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_BISHOP,
     },
-    "Maid's Chamber": {
+    MAIDS_CHAMBER: {
         ROOM_ITEM_ID_KEY: 705,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1738,7 +1738,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Archives": {
+    ARCHIVES: {
         ROOM_ITEM_ID_KEY: 706,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1748,7 +1748,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Gymnasium": {
+    GYMNASIUM: {
         ROOM_ITEM_ID_KEY: 707,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1764,7 +1764,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Darkroom": {
+    DARKROOM: {
         ROOM_ITEM_ID_KEY: 708,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1782,7 +1782,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Weight Room": {
+    WEIGHT_ROOM: {
         ROOM_ITEM_ID_KEY: 709,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1792,7 +1792,7 @@ red_rooms = {
         OUTER_ROOM_KEY: False,
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_NONE,
     },
-    "Furnace": {
+    FURNACE: {
         ROOM_ITEM_ID_KEY: 710,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1811,7 +1811,7 @@ red_rooms = {
     },
 }
 black_rooms = {
-    "Treasure Trove": {
+    TREASURE_TROVE: {
         ROOM_ITEM_ID_KEY: 801,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1829,7 +1829,7 @@ black_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_KNIGHT,
         NONSANITY_LOCATION_KEY: "Floorplan - Treasure Trove"
     },
-    "Throne Room": {
+    THRONE_ROOM: {
         ROOM_ITEM_ID_KEY: 802,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1840,7 +1840,7 @@ black_rooms = {
         ROOM_CHESS_PIECE_KEY: CHESS_PIECE_KING,
         NONSANITY_LOCATION_KEY: "Floorplan - Throne Room",
     },
-    "Tomb": {
+    TOMB: {
         ROOM_ITEM_ID_KEY: 803,
         ROOM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
         ROOM_ITEM_SPOT_COUNT_KEY: 0,
@@ -1857,100 +1857,100 @@ rooms = blue_rooms | bedrooms | hallways | green_rooms | shops | red_rooms | bla
 # These are here to make sure that location ids are deterministic.
 # Previously used hash() of the room name, but that was not deterministic (for some reason)
 other_areas = {
-    "Campsite": {
+    CAMPSITE: {
         ROOM_ITEM_ID_KEY: 901,
     },
-    "The Underpass": {
+    THE_UNDERPASS: {
         ROOM_ITEM_ID_KEY: 902,
     },
-    "Aries Court": {
+    ARIES_COURT: {
         ROOM_ITEM_ID_KEY: 903,
     },
-    "Arch Aries Sanctum": {
+    ARCH_ARIES_SANCTUM: {
         ROOM_ITEM_ID_KEY: 904,
     },
-    "Corarica Sanctum": {
+    CORARICA_SANCTUM: {
         ROOM_ITEM_ID_KEY: 905,
     },
-    "Eraja Sanctum": {
+    ERAJA_SANCTUM: {
         ROOM_ITEM_ID_KEY: 906,
     },
-    "Fenn Aries Sanctum": {
+    FENN_ARIES_SANCTUM: {
         ROOM_ITEM_ID_KEY: 907,
     },
-    "Mora Jai Sanctum": {
+    MORA_JAI_SANCTUM: {
         ROOM_ITEM_ID_KEY: 908,
     },
-    "Orinda Aries Sanctum": {
+    ORINDA_ARIES_SANCTUM: {
         ROOM_ITEM_ID_KEY: 909,
     },
-    "Verra Sanctum": {
+    VERRA_SANCTUM: {
         ROOM_ITEM_ID_KEY: 910,
     },
-    "Nuance Sanctum": {
+    NUANCE_SANCTUM: {
         ROOM_ITEM_ID_KEY: 911,
     },
-    "Rotating Gear": {
+    ROTATING_GEAR: {
         ROOM_ITEM_ID_KEY: 912,
     },
-    "Orindian Ruins": {
+    ORINDIAN_RUINS: {
         ROOM_ITEM_ID_KEY: 913,
     },
-    "Tunnel Area Past Crates": {
+    TUNNEL_AREA_PAST_CRATES: {
         ROOM_ITEM_ID_KEY: 914,
     },
-    "Basement": {
+    BASEMENT: {
         ROOM_ITEM_ID_KEY: 915,
     },
-    "West Path": {
+    WEST_PATH: {
         ROOM_ITEM_ID_KEY: 916,
     },
-    "Blackbridge Grotto": {
+    BLACKBRIDGE_GROTTO: {
         ROOM_ITEM_ID_KEY: 917,
     },
-    "Abandoned Mine": {
+    ABANDONED_MINE: {
         ROOM_ITEM_ID_KEY: 918,
     },
-    "Reservoir Bottom": {
+    RESERVOIR_BOTTOM: {
         ROOM_ITEM_ID_KEY: 919,
     },
-    "Safehouse": {
+    SAFEHOUSE: {
         ROOM_ITEM_ID_KEY: 920,
     },
-    "Sealed Entrance": {
+    SEALED_ENTRANCE: {
         ROOM_ITEM_ID_KEY: 921,
     },
-    "The Precipice": {
+    THE_PRECIPICE: {
         ROOM_ITEM_ID_KEY: 922,
     },
-    "Tunnel Area Past Sealed Door": {
+    TUNNEL_AREA_PAST_SEALED_DOOR: {
         ROOM_ITEM_ID_KEY: 923,
     },
-    "The Well": {
+    THE_WELL: {
         ROOM_ITEM_ID_KEY: 924,
     },
-    "Tunnel Area Past Basement key Door": {
+    TUNNEL_AREA_PAST_BASEMENT_KEY_DOOR: {
         ROOM_ITEM_ID_KEY: 925,
     },
-    "Catacombs": {
+    CATACOMBS: {
         ROOM_ITEM_ID_KEY: 926,
     },
-    "Torch Chamber": {
+    TORCH_CHAMBER: {
         ROOM_ITEM_ID_KEY: 927,
     },
-    "Apple Orchard": {
+    APPLE_ORCHARD: {
         ROOM_ITEM_ID_KEY: 928,
     },
-    "Gemstone Cavern": {
+    GEMSTONE_CAVERN: {
         ROOM_ITEM_ID_KEY: 929,
     },
-    "Outer Room": {
+    OUTER_ROOM: {
         ROOM_ITEM_ID_KEY: 930,
     },
-    "Tunnel Area Entrance": {
+    TUNNEL_AREA_ENTRANCE: {
         ROOM_ITEM_ID_KEY: 931,
     },
-    "Foundation Elevator": {
+    FOUNDATION_ELEVATOR: {
         ROOM_ITEM_ID_KEY: 932,
     },
 }
@@ -1970,25 +1970,25 @@ room_layout_lists = {
 progressive_classroom = []
 
 ITEMS_BY_GROUPS |= {
-    "Blue Rooms": [room for room in blue_rooms],
-    "Bedrooms": [room for room in bedrooms],
-    "Hallways": [room for room in hallways],
-    "Green Rooms": [room for room in green_rooms],
-    "Shops": [room for room in shops],
-    "Red Rooms": [room for room in red_rooms],
-    "Black Rooms": [room for room in black_rooms],
+    "Blue Rooms": list(blue_rooms),
+    "Bedrooms": list(bedrooms),
+    "Hallways": list(hallways),
+    "Green Rooms": list(green_rooms),
+    "Shops": list(shops),
+    "Red Rooms": list(red_rooms),
+    "Black Rooms": list(black_rooms),
     "Outer Rooms": [room for room in rooms if rooms[room][OUTER_ROOM_KEY]],
 
     "4-Way Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_X and room not in core_rooms],
-    "Corner Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_J and room not in core_rooms and room not in classrooms and room not in ["Room 8"]] + ["KEY 8", "Progressive Classroom"],
-    "T-Shaped Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_T and room not in core_rooms and room not in ["Secret Garden", "Bookshop"]] + ["SECRET GARDEN KEY"],
+    "Corner Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_J and room not in core_rooms and room not in classrooms and room not in [ROOM_8]] + [KEY_8, "Progressive Classroom"],
+    "T-Shaped Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_T and room not in core_rooms and room not in [SECRET_GARDEN, BOOKSHOP]] + [SECRET_GARDEN_KEY],
     "Dead End Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_D and room not in core_rooms],
     "Straight Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_I and room not in core_rooms],
-    "Rooms": [room for room in rooms if room not in core_rooms and room not in classrooms and room not in ["Room 8", "Secret Garden", "Bookshop"]] + ["KEY 8", "SECRET GARDEN KEY", "Progressive Classroom"],
+    "Rooms": [room for room in rooms if room not in core_rooms and room not in classrooms and room not in [ROOM_8, SECRET_GARDEN, BOOKSHOP]] + [KEY_8, SECRET_GARDEN_KEY, "Progressive Classroom"],
 }
 
 LOCATIONS_BY_GROUPS |= {
-    "Room Entrances": {f"First Draft - {k}" for k in rooms} | {"First Draft - Bunk Room 2"},
+    "Room Entrances": {f"{FIRST_DRAFT} {k}" for k in rooms} | {FIRST_DRAFT_BUNK_ROOM_2},
     "Trunks": {
         # Create 100 locked trunk check locations for each room that has the ability to have locked trunks
         f"Locked Trunk - {k} - {idx}"

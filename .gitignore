@@ -207,3 +207,4 @@ Thumbs.db
 knowledge-notes/
 fuzz.py
 fuzz_output/*
+collect_accessibility_test.py

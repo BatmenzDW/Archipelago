@@ -7,7 +7,7 @@ from BaseClasses import Item, Location
 from worlds.AutoWorld import World
 
 from Options import OptionError
-from .constants import ITEMS_BY_GROUPS, LOCATIONS_BY_GROUPS
+from .constants import CAMPSITE, ITEMS_BY_GROUPS, LOCATIONS_BY_GROUPS
 # Imports of your world's files must be relative.
 from . import items, locations, regions, rules, web_world
 from . import (
@@ -40,9 +40,9 @@ class BluePrinceWorld(World):
     item_name_to_id = items.ITEM_NAME_TO_ID
 
     # Technically, Simon starts in the Entrance Hall, but for lore reasons, Starting at The Campsite is also acceptable, and is not a "room"
-    origin_region_name = "Campsite"
+    origin_region_name = CAMPSITE
 
-    starting_rooms = list()  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
+    starting_rooms = []  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
 
     item_name_groups = ITEMS_BY_GROUPS
     location_name_groups = LOCATIONS_BY_GROUPS

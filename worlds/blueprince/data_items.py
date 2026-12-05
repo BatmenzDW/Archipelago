@@ -4,82 +4,82 @@ from BaseClasses import Item, ItemClassification
 
 # TODO: Maybe replace these with a single progressive item
 upgrade_disks = {
-    "UPGRADE DISK COMMISSARY": {
+    UPGRADE_DISK_COMMISSARY: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2801,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK OFFICE": {
+    UPGRADE_DISK_OFFICE: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2802,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK GARAGE": {
+    UPGRADE_DISK_GARAGE: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2803,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK FOUNDATION": {
+    UPGRADE_DISK_FOUNDATION: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2804,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK GREAT HALL": {
+    UPGRADE_DISK_GREAT_HALL: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2805,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK MORNING ROOM": {
+    UPGRADE_DISK_MORNING_ROOM: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2806,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK HER LADYSHIPS CHAMBER": {
+    UPGRADE_DISK_HER_LADYSHIPS_CHAMBER: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2807,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK VAULT": {
+    UPGRADE_DISK_VAULT: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2808,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK ARCHIVES": {
+    UPGRADE_DISK_ARCHIVES: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2809,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK FREEZER": {
+    UPGRADE_DISK_FREEZER: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2810,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK TOMB": {
+    UPGRADE_DISK_TOMB: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2811,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK LOST AND FOUND": {
+    UPGRADE_DISK_LOST_AND_FOUND: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2812,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK MECHANARIUM": {
+    UPGRADE_DISK_MECHANARIUM: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2813,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK ABANDONED MINE": {
+    UPGRADE_DISK_ABANDONED_MINE: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2814,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK TRADING POST TRADE": {
+    UPGRADE_DISK_TRADING_POST_TRADE: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2815,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "UPGRADE DISK TRADING POST DYNAMITE": {
+    UPGRADE_DISK_TRADING_POST_DYNAMITE: {
         ITEM_ELEMENT_INDEX_KEY: 28,
         ITEM_ID_KEY: 2816,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
@@ -88,42 +88,42 @@ upgrade_disks = {
 
 # TODO: Maybe replace these with a single progressive item
 sanctum_keys = {
-    "SANCTUM KEY ANTECHAMBER": {
+    SANCTUM_KEY_ANTECHAMBER: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY VAULT": {
+    SANCTUM_KEY_VAULT: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY CLOCK TOWER": {
+    SANCTUM_KEY_CLOCK_TOWER: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY RESERVOIR": {
+    SANCTUM_KEY_RESERVOIR: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY THRONE ROOM": {
+    SANCTUM_KEY_THRONE_ROOM: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY SAFEHOUSE": {
+    SANCTUM_KEY_SAFEHOUSE: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY MUSIC ROOM": {
+    SANCTUM_KEY_MUSIC_ROOM: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9007,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SANCTUM KEY MECHANARIUM": {
+    SANCTUM_KEY_MECHANARIUM: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9008,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
@@ -131,99 +131,99 @@ sanctum_keys = {
 }
 
 keys = {
-    "CAR KEYS": {
+    CAR_KEYS: {
         ITEM_ELEMENT_INDEX_KEY: 3,
         ITEM_ID_KEY: 10003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "KEYCARD": {
+    KEYCARD: {
         ITEM_ELEMENT_INDEX_KEY: 10,
         ITEM_ID_KEY: 10010,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "SILVER KEY": {
+    SILVER_KEY: {
         ITEM_ELEMENT_INDEX_KEY: 19,
         ITEM_ID_KEY: 10019,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "KEY 8": {
+    KEY_8: {
         ITEM_ELEMENT_INDEX_KEY: 27,
         ITEM_ID_KEY: 10027,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "BASEMENT KEY": {
+    BASEMENT_KEY: {
         ITEM_ELEMENT_INDEX_KEY: 0,
         ITEM_ID_KEY: 10000,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "VAULT KEY 149": {
+    VAULT_KEY_149: {
         ITEM_ELEMENT_INDEX_KEY: 22,
         ITEM_ID_KEY: 10022,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "VAULT KEY 233": {
+    VAULT_KEY_233: {
         ITEM_ELEMENT_INDEX_KEY: 23,
         ITEM_ID_KEY: 10023,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "VAULT KEY 304": {
+    VAULT_KEY_304: {
         ITEM_ELEMENT_INDEX_KEY: 24,
         ITEM_ID_KEY: 10024,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "VAULT KEY 370": {
+    VAULT_KEY_370: {
         ITEM_ELEMENT_INDEX_KEY: 25,
         ITEM_ID_KEY: 10025,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "DIARY KEY": {
+    DIARY_KEY: {
         ITEM_ELEMENT_INDEX_KEY: 42,
         ITEM_ID_KEY: 10042,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "CABINET KEY 1": {
+    CABINET_KEY_1: {
         ITEM_ELEMENT_INDEX_KEY: 45,
         ITEM_ID_KEY: 10045,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "CABINET KEY 2": {
+    CABINET_KEY_2: {
         ITEM_ELEMENT_INDEX_KEY: 46,
         ITEM_ID_KEY: 10046,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "CABINET KEY 3": {
+    CABINET_KEY_3: {
         ITEM_ELEMENT_INDEX_KEY: 46,
         ITEM_ID_KEY: 10047,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "PRISM KEY_0": {
+    PRISM_KEY_0: {
         # Known exception to formatting. Keeping consistent with game format.
         ITEM_ELEMENT_INDEX_KEY: 50,
         ITEM_ID_KEY: 10050,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "KEY of Aries": {
+    KEY_OF_ARIES: {
         # Known exception to formatting. Keeping consistent with game format.
         ITEM_ELEMENT_INDEX_KEY: 51,
         ITEM_ID_KEY: 10051,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SECRET GARDEN KEY": {
+    SECRET_GARDEN_KEY: {
         ITEM_ELEMENT_INDEX_KEY: 17,
         ITEM_ID_KEY: 10017,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "MICROCHIP 1": {
+    MICROCHIP_1: {
         ITEM_ELEMENT_INDEX_KEY: 39,
         ITEM_ID_KEY: 10039,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "MICROCHIP 2": {
+    MICROCHIP_2: {
         ITEM_ELEMENT_INDEX_KEY: 40,
         ITEM_ID_KEY: 10040,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "MICROCHIP 3": {
+    MICROCHIP_3: {
         ITEM_ELEMENT_INDEX_KEY: 41,
         ITEM_ID_KEY: 10041,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
@@ -231,54 +231,54 @@ keys = {
 } | sanctum_keys
 
 showroom_items = {
-    "CHRONOGRAPH": {
+    CHRONOGRAPH: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 2001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "EMERALD BRACELET": {
+    EMERALD_BRACELET: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 2002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "MASTER KEY": {
+    MASTER_KEY: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 2003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "MOON PENDANT": {
+    MOON_PENDANT: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 2004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "ORNATE COMPASS": {
+    ORNATE_COMPASS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 2005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "SILVER SPOON": {
+    SILVER_SPOON: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 2006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
 }
 armory_items = {
-    "MORNING STAR": {
+    MORNING_STAR: {
         ITEM_ELEMENT_INDEX_KEY: 35,
         ITEM_ID_KEY: 1035,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "THE AXE": {
+    THE_AXE: {
         ITEM_ELEMENT_INDEX_KEY: 36,
         ITEM_ID_KEY: 1036,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "TORCH": {
+    TORCH: {
         ITEM_ELEMENT_INDEX_KEY: 37,
         ITEM_ID_KEY: 1037,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "KNIGHTS SHIELD": {
+    KNIGHTS_SHIELD: {
         ITEM_ELEMENT_INDEX_KEY: 38,
         ITEM_ID_KEY: 1038,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
@@ -286,132 +286,132 @@ armory_items = {
 }
 
 other_items = {
-    "BATTERY PACK": {
+    BATTERY_PACK: {
         ITEM_ELEMENT_INDEX_KEY: 1,
         ITEM_ID_KEY: 1001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "BROKEN LEVER": {
+    BROKEN_LEVER: {
         ITEM_ELEMENT_INDEX_KEY: 2,
         ITEM_ID_KEY: 1002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "MAGNIFYING GLASS": {
+    MAGNIFYING_GLASS: {
         ITEM_ELEMENT_INDEX_KEY: 13,
         ITEM_ID_KEY: 1013,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "METAL DETECTOR": {
+    METAL_DETECTOR: {
         ITEM_ELEMENT_INDEX_KEY: 14,
         ITEM_ID_KEY: 1014,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "SHOVEL": {
+    SHOVEL: {
         ITEM_ELEMENT_INDEX_KEY: 18,
         ITEM_ID_KEY: 1018,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "SLEDGE HAMMER": {
+    SLEDGE_HAMMER: {
         ITEM_ELEMENT_INDEX_KEY: 20,
         ITEM_ID_KEY: 1020,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "TELESCOPE": {
+    TELESCOPE: {
         ITEM_ELEMENT_INDEX_KEY: 34,
         ITEM_ID_KEY: 1034,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "RUNNING SHOES": {
+    RUNNING_SHOES: {
         ITEM_ELEMENT_INDEX_KEY: 15,
         ITEM_ID_KEY: 1015,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "SALT SHAKER": {
+    SALT_SHAKER: {
         ITEM_ELEMENT_INDEX_KEY: 16,
         ITEM_ID_KEY: 1016,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "SLEEPING MASK": {
+    SLEEPING_MASK: {
         ITEM_ELEMENT_INDEX_KEY: 21,
         ITEM_ID_KEY: 1021,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "COIN PURSE": {
+    COIN_PURSE: {
         ITEM_ELEMENT_INDEX_KEY: 4,
         ITEM_ID_KEY: 1004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
     },
-    "COUPON BOOK": {
+    COUPON_BOOK: {
         ITEM_ELEMENT_INDEX_KEY: 6,
         ITEM_ID_KEY: 1006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "LOCK PICK KIT": {
+    LOCK_PICK_KIT: {
         ITEM_ELEMENT_INDEX_KEY: 11,
         ITEM_ID_KEY: 1011,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
     },
-    "LUCKY RABBIT'S FOOT": {
+    LUCKY_RABBITS_FOOT: {
         ITEM_ELEMENT_INDEX_KEY: 12,
         ITEM_ID_KEY: 1012,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
     },
-    "TREASURE MAP": {
+    TREASURE_MAP: {
         ITEM_ELEMENT_INDEX_KEY: 26,
         ITEM_ID_KEY: 1026,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "STOPWATCH": {
+    STOPWATCH: {
         ITEM_ELEMENT_INDEX_KEY: 29,
         ITEM_ID_KEY: 1029,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "REPELLENT": {
+    REPELLENT: {
         ITEM_ELEMENT_INDEX_KEY: 30,
         ITEM_ID_KEY: 1030,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "WATERING CAN": {
+    WATERING_CAN: {
         ITEM_ELEMENT_INDEX_KEY: 31,
         ITEM_ID_KEY: 1031,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
     },
-    "HALL PASS": {
+    HALL_PASS: {
         ITEM_ELEMENT_INDEX_KEY: 32,
         ITEM_ID_KEY: 1032,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "LUNCH BOX": {
+    LUNCH_BOX: {
         ITEM_ELEMENT_INDEX_KEY: 43,
         ITEM_ID_KEY: 1043,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "CURSED EFFIGY": {
+    CURSED_EFFIGY: {
         ITEM_ELEMENT_INDEX_KEY: 44,
         ITEM_ID_KEY: 1044,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "CROWN": {
+    CROWN: {
         ITEM_ELEMENT_INDEX_KEY: 47,
         ITEM_ID_KEY: 1047,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "PAPER CROWN": {
+    PAPER_CROWN: {
         ITEM_ELEMENT_INDEX_KEY: 48,
         ITEM_ID_KEY: 1048,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "ROYAL SCEPTER": {
+    ROYAL_SCEPTER: {
         ITEM_ELEMENT_INDEX_KEY: 49,
         ITEM_ID_KEY: 1049,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "GEAR WRENCH": {
+    GEAR_WRENCH: {
         ITEM_ELEMENT_INDEX_KEY: 33,
         ITEM_ID_KEY: 1033,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
     },
-    "COMPASS": {
+    COMPASS: {
         ITEM_ELEMENT_INDEX_KEY: 5,
         ITEM_ID_KEY: 1005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
@@ -419,42 +419,42 @@ other_items = {
 }
 
 workshop_items = {
-    "Burning Glass": {
+    BURNING_GLASS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Detector Shovel": {
+    DETECTOR_SHOVEL: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Dowsing Rod": {
+    DOWSING_ROD: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
     },
-    "Electromagnet": {
+    ELECTROMAGNET: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Jack Hammer": {
+    JACK_HAMMER: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized | ItemClassification.useful,
     },
-    "Lucky Purse": {
+    LUCKY_PURSE: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Pick Sound Amplifier": {
+    PICK_SOUND_AMPLIFIER: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3007,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Power Hammer": {
+    POWER_HAMMER: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 3008,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression | ItemClassification.useful,
@@ -463,19 +463,19 @@ workshop_items = {
 
 # These are not used rn
 upgrade_items = {
-    "IVORY DICE": {
+    IVORY_DICE: {
         ITEM_ELEMENT_INDEX_KEY: 8,
         ITEM_ID_KEY: 1008,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "ALLOWANCE TOKENS": {
+    ALLOWANCE_TOKENS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 7001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "CUPCAKE MESH": {
+    CUPCAKE_MESH: {
         ITEM_ELEMENT_INDEX_KEY: 7,
         ITEM_ID_KEY: 1007,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
@@ -484,37 +484,37 @@ upgrade_items = {
 }
 
 gift_shop_items = {
-    "Mt. Holly Tee": {
+    MT_HOLLY_TEE: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 4001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Lunch Box": {
+    GIFT_SHOP_LUNCH_BOX: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 4002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Swim Trunks": {
+    SWIM_TRUNKS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 4003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing | ItemClassification.useful,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Swim Bird Plushie": {
+    SWIM_BIRD_PLUSHIE: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 4004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Blue Tents": {
+    BLUE_TENTS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 4005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler | ItemClassification.useful,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Cursed Coffers": {
+    CURSED_COFFERS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 4006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
@@ -524,37 +524,37 @@ gift_shop_items = {
 
 # TODO: Maybe replace these with a single progressive item
 bookshop_items = {
-    "History of Orindia (1st ed.)": {
+    HISTORY_OF_ORINDIA_1ST_ED: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 5001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "A New Clue": {
+    A_NEW_CLUE: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 5002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "The Curse of Black Bridge": {
+    THE_CURSE_OF_BLACK_BRIDGE: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 5003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression_deprioritized_skip_balancing,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Realm & Rune": {
+    REALM_AND_RUNE: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 5004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Drafting Strategy: Architectural Digest Vol. 4": {
+    DRAFTING_STRATEGY_ARCHITECTURAL_DIGEST_VOL_4: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 5005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
-    "Drafting Strategy: Architectural Digest Vol. 5": {
+    DRAFTING_STRATEGY_ARCHITECTURAL_DIGEST_VOL_5: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 5006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.filler,
@@ -563,27 +563,27 @@ bookshop_items = {
 }
 
 permanent_unlocks = {
-    "Blackbridge Grotto": {
+    BLACKBRIDGE_GROTTO: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 6001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Gemstone Caverns": {
+    GEMSTONE_CAVERNS: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 6002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Apple Orchard": {
+    APPLE_ORCHARD: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 6003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "Satellite Dish": {
+    SATELLITE_DISH: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 6004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-    "West Gate Path": {
+    WEST_GATE_PATH: {
         ITEM_ELEMENT_INDEX_KEY: NO_ITEM_ELEMENT_INDEX,
         ITEM_ID_KEY: 6005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
@@ -605,119 +605,119 @@ all_items = all_items_excluding_upgrade_items | upgrade_items
 
 TRADING_POST_TIER1 = {
     TRADING_POST_GIVE: [
-        "BATTERY PACK",
-        "MAGNIFYING GLASS",
-        "SALT SHAKER",
-        "SLEEPING MASK",
-        "BROKEN LEVER",
+        BATTERY_PACK,
+        MAGNIFYING_GLASS,
+        SALT_SHAKER,
+        SLEEPING_MASK,
+        BROKEN_LEVER,
     ],
     TRADING_POST_RECEIVE: [
-        "BATTERY PACK",
-        "MAGNIFYING GLASS",
-        "SALT SHAKER",
-        "SLEEPING MASK",
-        "BROKEN LEVER",
+        BATTERY_PACK,
+        MAGNIFYING_GLASS,
+        SALT_SHAKER,
+        SLEEPING_MASK,
+        BROKEN_LEVER,
     ],
 }
 TRADING_POST_TIER2 = {
     TRADING_POST_GIVE: [
-        "CAR KEYS",
-        "COIN PURSE",
-        "COMPASS",
-        "COUPON BOOK",
-        "SHOVEL",
-        "SLEDGE HAMMER",
+        CAR_KEYS,
+        COIN_PURSE,
+        COMPASS,
+        COUPON_BOOK,
+        SHOVEL,
+        SLEDGE_HAMMER,
     ],
     TRADING_POST_RECEIVE: [
-        "CAR KEYS",
-        "COIN PURSE",
-        "COMPASS",
-        "COUPON BOOK",
-        "SHOVEL",
-        "SLEDGE HAMMER",
-        "MICROCHIP 1",
-        "MICROCHIP 2",
-        "MICROCHIP 3",
-        "TREASURE MAP",
-        "Wind-up Key",
+        CAR_KEYS,
+        COIN_PURSE,
+        COMPASS,
+        COUPON_BOOK,
+        SHOVEL,
+        SLEDGE_HAMMER,
+        MICROCHIP_1,
+        MICROCHIP_2,
+        MICROCHIP_3,
+        TREASURE_MAP,
+        WIND_UP_KEY,
     ],
 }
 TRADING_POST_TIER3 = {
     TRADING_POST_GIVE: [
-        "KEYCARD",
-        "LOCK PICK KIT",
-        "LUCKY RABBIT'S FOOT",
-        "METAL DETECTOR",
-        "RUNNING SHOES",
-        "SILVER KEY",
-        "VAULT KEY 149",
-        "VAULT KEY 233",
-        "VAULT KEY 304",
-        "VAULT KEY 370",
+        KEYCARD,
+        LOCK_PICK_KIT,
+        LUCKY_RABBITS_FOOT,
+        METAL_DETECTOR,
+        RUNNING_SHOES,
+        SILVER_KEY,
+        VAULT_KEY_149,
+        VAULT_KEY_233,
+        VAULT_KEY_304,
+        VAULT_KEY_370,
     ],
     TRADING_POST_RECEIVE: [
-        "KEYCARD",
-        "LOCK PICK KIT",
-        "LUCKY RABBIT'S FOOT",
-        "METAL DETECTOR",
-        "RUNNING SHOES",
-        "SILVER KEY",
-        "VAULT KEY 149",
-        "VAULT KEY 233",
-        "VAULT KEY 304",
-        "VAULT KEY 370",
-        "THE AXE",
-        "KNIGHTS SHIELD",
-        "MORNING STAR",
-        "TORCH",
-        "MOON PENDANT",
-        "SILVER SPOON",
+        KEYCARD,
+        LOCK_PICK_KIT,
+        LUCKY_RABBITS_FOOT,
+        METAL_DETECTOR,
+        RUNNING_SHOES,
+        SILVER_KEY,
+        VAULT_KEY_149,
+        VAULT_KEY_233,
+        VAULT_KEY_304,
+        VAULT_KEY_370,
+        THE_AXE,
+        KNIGHTS_SHIELD,
+        MORNING_STAR,
+        TORCH,
+        MOON_PENDANT,
+        SILVER_SPOON,
     ],
 }
 TRADING_POST_TIER4 = {
     TRADING_POST_GIVE: [
-        "GEAR WRENCH",
-        "HALL PASS",
-        "PRISM KEY_0",
-        "SECRET GARDEN KEY",
-        "TELESCOPE",
+        GEAR_WRENCH,
+        HALL_PASS,
+        PRISM_KEY_0,
+        SECRET_GARDEN_KEY,
+        TELESCOPE,
     ],
     TRADING_POST_RECEIVE: [
-        "GEAR WRENCH",
-        "HALL PASS",
-        "PRISM KEY_0",
-        "SECRET GARDEN KEY",
-        "TELESCOPE",
-        "Burning Glass",
-        "Detector Shovel",
-        "Dowsing Rod",
-        "Electromagnet",
-        "Jack Hammer",
-        "Lucky Purse",
-        "Pick Sound Amplifier",
-        "Power Hammer",
-        "BASEMENT KEY",
-        "DIARY KEY",
-        "KEY 8",
-        "CHRONOGRAPH",
-        "LUNCH BOX",
-        "REPELLENT",
-        "STOPWATCH",
-        "WATERING CAN",
-        "UPGRADE DISK TRADING POST TRADE",
+        GEAR_WRENCH,
+        HALL_PASS,
+        PRISM_KEY_0,
+        SECRET_GARDEN_KEY,
+        TELESCOPE,
+        BURNING_GLASS,
+        DETECTOR_SHOVEL,
+        DOWSING_ROD,
+        ELECTROMAGNET,
+        JACK_HAMMER,
+        LUCKY_PURSE,
+        PICK_SOUND_AMPLIFIER,
+        POWER_HAMMER,
+        BASEMENT_KEY,
+        DIARY_KEY,
+        KEY_8,
+        CHRONOGRAPH,
+        LUNCH_BOX,
+        REPELLENT,
+        STOPWATCH,
+        WATERING_CAN,
+        UPGRADE_DISK_TRADING_POST_TRADE,
     ],
 }
 
 # None of the Tier 5 items can be received, so there's no point in defining it atm
 
 ITEMS_BY_GROUPS |= {
-    "Upgrade Disks": {disk for disk in upgrade_disks},
-    "Sanctum Keys": {key for key in sanctum_keys},
-    "Keys": {key for key in keys},
-    "Showroom Items": {item for item in showroom_items},
-    "Armory Items": {item for item in armory_items},
-    "Bookshop Items": {item for item in bookshop_items},
-    "Workshop Items": {item for item in workshop_items},
-    "Standard Items": {item for item in other_items},
-    "Permanent Unlocks": {item for item in permanent_unlocks},
+    "Upgrade Disks": set(upgrade_disks),
+    "Sanctum Keys": set(sanctum_keys),
+    "Keys": set(keys),
+    "Showroom Items": set(showroom_items),
+    "Armory Items": set(armory_items),
+    "Bookshop Items": set(bookshop_items),
+    "Workshop Items": set(workshop_items),
+    "Standard Items": set(other_items),
+    "Permanent Unlocks": set(permanent_unlocks),
 }

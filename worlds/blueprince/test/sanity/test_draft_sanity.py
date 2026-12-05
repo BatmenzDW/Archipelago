@@ -9,6 +9,7 @@ from ...options import GoalType, ItemLogicMode
 from ...test import BluePrinceTestBase
 from ...data_rooms import rooms, core_rooms
 from ... import data_rooms, data_other_locations
+from ...constants import *
 
 class TestDraftSanity(BluePrinceTestBase):
     options = {
@@ -30,15 +31,15 @@ class TestDraftSanity(BluePrinceTestBase):
             self.assertEqual(count, 1, f"Starting room {room} appears {count} times, but should only appear once")
 
     def test_room_requires_path(self) -> None:
-        self.assertFalse(self.can_reach_region("Her Ladyship's Chamber"))
-        self.collect_by_name("Her Ladyship's Chamber")
-        print(self.multiworld.worlds[self.player].get_region("Her Ladyship's Chamber").entrances[0].access_rule.explain_str(self.multiworld.state)) # type: ignore
+        self.assertFalse(self.can_reach_region(HER_LADYSHIPS_CHAMBER))
+        self.collect_by_name(HER_LADYSHIPS_CHAMBER)
+        print(self.multiworld.worlds[self.player].get_region(HER_LADYSHIPS_CHAMBER).entrances[0].access_rule.explain_str(self.multiworld.state)) # type: ignore
         # self.assertFalse(self.can_reach_region("Her Ladyship's Chamber"))
-        self.collect_by_name(["Hallway", "Bedroom", "Security", "Courtyard"])
-        self.assertTrue(self.can_reach_region("Her Ladyship's Chamber"), "Should be able to reach Her Ladyship's Chamber after collecting enough rooms")
+        self.collect_by_name([HALLWAY, BEDROOM, SECURITY, COURTYARD])
+        self.assertTrue(self.can_reach_region(HER_LADYSHIPS_CHAMBER), "Should be able to reach Her Ladyship's Chamber after collecting enough rooms")
 
     def test_starting_room_count(self) -> None:
-        self.assertFalse(self.multiworld.state.has("Closet", self.player, 2), "Should not have more than 1 Closet in inventory")
+        self.assertFalse(self.multiworld.state.has(CLOSET, self.player, 2), "Should not have more than 1 Closet in inventory")
 
         n = 0
         for room in rooms:
@@ -54,7 +55,7 @@ class TestDraftSanity(BluePrinceTestBase):
     def test_progressive_classroom(self) -> None:
         self.collect_all_but(["Progressive Classroom"])
         for cnum in range(1, 10):
-            current = f"Classroom {cnum}" if cnum < 9 else "Classroom Exam"
+            current = f"{CLASSROOM} {cnum}" if cnum < 9 else CLASSROOM_EXAM
 
             self.assertFalse(self.can_reach_region(current))
             self.collect(data_rooms.progressive_classroom[cnum - 1])
@@ -62,10 +63,10 @@ class TestDraftSanity(BluePrinceTestBase):
             self.assertTrue(self.can_reach_region(current), f"Should be able to reach {current} after collecting {cnum} Progressive Classrooms")
 
     def test_can_reach_showroom_items_with_money(self):
-        self.collect_by_name(["Showroom"])
-        self.assertTrue(self.can_reach_region("Showroom"), "Showroom should be reachable after having the Showroom item")
+        self.collect_by_name([SHOWROOM])
+        self.assertTrue(self.can_reach_region(SHOWROOM), "Showroom should be reachable after having the Showroom item")
         self.assertFalse(self.can_reach_location("First Pickup - MASTER KEY"), "MASTER KEY First Pickup should not be reachable without having the required money from more rooms/items")
-        self.collect_by_name(["Vault", "Casino", "Tomb", "Rumpus Room", "Office", "Servant's Quarters", "Maid's Chamber"])
+        self.collect_by_name([VAULT, CASINO, TOMB, RUMPUS_ROOM, OFFICE, SERVANTS_QUARTERS, MAIDS_CHAMBER])
         print(self.multiworld.get_location("First Pickup - MASTER KEY", self.player).access_rule.explain_str(self.multiworld.state)) # type: ignore
         self.assertTrue(self.can_reach_location("First Pickup - MASTER KEY"), "MASTER KEY First Pickup should be reachable after collecting money from more rooms/items")
 
@@ -88,10 +89,10 @@ class TestDraftSanity(BluePrinceTestBase):
                 
                 # print(f"{[str(loc) for loc in sphere]}")
                 if not sphere:
-                    self.assertTrue(state.can_reach_region("Secret Garden", 1))
-                    self.assertTrue(state.can_reach_region("Room 8", 1))
+                    self.assertTrue(state.can_reach_region(SECRET_GARDEN, 1))
+                    self.assertTrue(state.can_reach_region(ROOM_8, 1))
                     for room in data_other_locations.directory_rooms:
-                        if room not in ["Gift Shop", "Treasure Trove", "Trophy Room", "Bookshop"]:
+                        if room not in [GIFT_SHOP, TREASURE_TROVE, TROPHY_ROOM, BOOKSHOP]:
                             self.assertTrue(state.has(room, self.player), f"Expected to have {room} in inventory for player {self.player}")
                 self.assertTrue(sphere or self.multiworld.worlds[1].options.accessibility == "minimal",
                                 f"Unreachable locations: {locations}")

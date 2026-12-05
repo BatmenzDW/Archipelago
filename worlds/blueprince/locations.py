@@ -7,6 +7,7 @@ from rule_builder.rules import *
 
 from BaseClasses import CollectionState, ItemClassification, Location, LocationProgressType, Region, Region
 from worlds.blueprince import world
+from Fill import FillError
 from .rules import *
 
 from .options import GoalType, ItemLogicMode
@@ -29,11 +30,11 @@ LOCATION_NAME_TO_ID = (
     }
     | {
         # Create First Draft locations for each room.
-        f"First Draft - {k}": v[ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER
+        f"{FIRST_DRAFT} {k}": v[ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER
         for k, v in rooms.items()
     }
     | {
-        "First Draft - Bunk Room 2": rooms["Bunk Room"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1
+        FIRST_DRAFT_BUNK_ROOM_2: rooms[BUNK_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1
     }
     | {
         # Create 100 locked trunk check locations for each room that has the ability to have locked trunks
@@ -62,9 +63,9 @@ def create_all_locations(world: BluePrinceWorld) -> None:
 
 def create_regular_locations(world: BluePrinceWorld) -> None:
 
-    locations_to_setup : dict[str, Rule] = dict()
+    locations_to_setup : dict[str, Rule] = {}
 
-    armory = world.get_region("The Armory")
+    armory = world.get_region(THE_ARMORY)
     # Ignoring chance to get Knight's Shield by digging with Jack Hammer for now.
     for k, v in armory_items.items():
         location_key = f"First Pickup - {k}"
@@ -72,28 +73,28 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         armory.add_locations(locs, BluePrinceLocation)
     
     for room_key, v in rooms.items():
-        if world.options.goal_type.value < 2 and room_key in ["Room 46", "Gift Shop", "Treasure Trove"]:
+        if world.options.goal_type.value < 2 and room_key in [ROOM_46, GIFT_SHOP, TREASURE_TROVE]:
             continue # Skip Rooms that are past or at the goal
 
-        if world.options.goal_type.value < 1 and room_key in ["Antechamber"]:
+        if world.options.goal_type.value < 1 and room_key in [ANTECHAMBER]:
             continue # Skip Rooms that are at the goal
 
-        if world.options.trophy_sanity == False and room_key in ["Trophy Room"] and world.options.goal_type.value < 2:
+        if world.options.trophy_sanity == False and room_key in [TROPHY_ROOM] and world.options.goal_type.value < 2:
             continue # Skip Trophy Room when trophy sanity is off and goal is before it
 
         room = world.get_region(room_key)
 
         # Add roo, first draft
-        location_key = f"First Draft - {room_key}"
+        location_key = f"{FIRST_DRAFT} {room_key}"
         if not is_implemented(location_key, world):
             continue
 
-        if room_key not in ["Entrance Hall", "Bunk Room"]:
+        if room_key not in [ENTRANCE_HALL, BUNK_ROOM]:
             locs = get_location_names_with_ids([location_key])
             room.add_locations(locs, BluePrinceLocation)
 
-        elif room_key == "Bunk Room":
-            locs = get_location_names_with_ids(["First Draft - Bunk Room", "First Draft - Bunk Room 2"])
+        elif room_key == BUNK_ROOM:
+            locs = get_location_names_with_ids([FIRST_DRAFT_BUNK_ROOM, FIRST_DRAFT_BUNK_ROOM_2])
             room.add_locations(locs, BluePrinceLocation)
         # Add Nth locked trunk open
 
@@ -117,31 +118,31 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         trunks = [f"Locked Trunk - {room_key} - {idx}" for idx in range(1, trunk_count + 1) if v[ROOM_CHEST_SPOT_COUNT_KEY] > 0]
         locs = get_location_names_with_ids(trunks)
 
-        if room_key == "The Pool" and world.options.goal_type.value < 2:
-            if "The Pool" in world.options.trunks.value and world.options.trunks.value["The Pool"] > 0:
+        if room_key == THE_POOL and world.options.goal_type.value < 2:
+            if THE_POOL in world.options.trunks.value and world.options.trunks.value[THE_POOL] > 0:
                 warnings.warn("Cannot create \"Locked Trunks - The Pool\" due to current goal type; Skipping.")
             continue # Skip The Pool locked trunks when the goal is before Gift Shop
-        elif room_key == "Planetarium" and world.options.item_logic_mode < ItemLogicMode.option_complex:
-            if "Planetarium" in world.options.trunks.value and world.options.trunks.value["Planetarium"] > 0:
+        elif room_key == PLANETARIUM and world.options.item_logic_mode < ItemLogicMode.option_complex:
+            if PLANETARIUM in world.options.trunks.value and world.options.trunks.value[PLANETARIUM] > 0:
                 warnings.warn("Cannot create \"Locked Trunks - Planetarium\" due to current item logic mode; Skipping.")
             continue # Skip Planetarium locked trunks when logic mode is not complex
 
         room.add_locations(locs, BluePrinceLocation)
 
         # These trunks require extra logic
-        if room_key == "Entrance Hall":
+        if room_key == ENTRANCE_HALL:
             for idx in range(1, trunk_count + 1):
-                world.set_rule(world.get_location(f"Locked Trunk - Entrance Hall - {idx}"), lambda state: state.can_reach_region("Observatory", world.player) or state.can_reach_region("Laboratory", world.player))
+                world.set_rule(world.get_location(f"Locked Trunk - Entrance Hall - {idx}"), lambda state: state.can_reach_region(OBSERVATORY, world.player) or state.can_reach_region(LABORATORY, world.player))
 
-        elif room_key == "The Pool":
+        elif room_key == THE_POOL:
             for idx in range(1, trunk_count + 1): 
-                world.set_rule(world.get_location(f"Locked Trunk - The Pool - {idx}"), lambda state: state.can_reach_region("Gift Shop", world.player))
+                world.set_rule(world.get_location(f"Locked Trunk - The Pool - {idx}"), lambda state: state.can_reach_region(GIFT_SHOP, world.player))
 
-        elif room_key == "Mechanarium":
+        elif room_key == MECHANARIUM:
             for idx in range(1, trunk_count + 1):
                 world.set_rule(world.get_location(f"Locked Trunk - Mechanarium - {idx}"), MechanariumDoorRule(3))
 
-        elif room_key == "Planetarium":
+        elif room_key == PLANETARIUM:
             for idx in range(1, trunk_count + 1):
                 world.set_rule(world.get_location(f"Locked Trunk - Planetarium - {idx}"), PlanetariumRule())
 
@@ -159,7 +160,7 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         if world.options.goal_type.value < 2 and (k in sanctum_keys or 
             k in ["First Pickup - LUNCH BOX", 
                   "First Pickup - CURSED EFFIGY", 
-                  "Cursed Coffers", 
+                  CURSED_COFFERS, 
                   "First Pickup - CROWN", 
                   "Underpass Mora Jai Box", 
                   "Floorplan - Treasure Trove",
@@ -170,23 +171,23 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
                   "Gift Shop - Blue Tents", 
                   "Gift Shop - Cursed Coffers"]
             or k in [f"Solved {s}" for s in [
-            "Orinda Aries Sanctum",
-            "Fenn Aries Sanctum",
-            "Arch Aries Sanctum",
-            "Eraja Sanctum",
-            "Corarica Sanctum",
-            "Mora Jai Sanctum",
-            "Verra Sanctum",
-            "Nuance Sanctum",
+            ORINDA_ARIES_SANCTUM,
+            FENN_ARIES_SANCTUM,
+            ARCH_ARIES_SANCTUM,
+            ERAJA_SANCTUM,
+            CORARICA_SANCTUM,
+            MORA_JAI_SANCTUM,
+            VERRA_SANCTUM,
+            NUANCE_SANCTUM,
         ]] or k in [f"{s} Mora Jai Box" for s in [
-            "Orinda Aries Sanctum",
-            "Fenn Aries Sanctum",
-            "Arch Aries Sanctum",
-            "Eraja Sanctum",
-            "Corarica Sanctum",
-            "Mora Jai Sanctum",
-            "Verra Sanctum",
-            "Nuance Sanctum",
+            ORINDA_ARIES_SANCTUM,
+            FENN_ARIES_SANCTUM,
+            ARCH_ARIES_SANCTUM,
+            ERAJA_SANCTUM,
+            CORARICA_SANCTUM,
+            MORA_JAI_SANCTUM,
+            VERRA_SANCTUM,
+            NUANCE_SANCTUM,
         ]]):
             continue 
 
@@ -301,7 +302,7 @@ def force_special_location_conditions(world: BluePrinceWorld,
         return
     if attempt_to_fill_multiple_locations_with_same_item(world, filleritempool, fill_locations):
         return
-    raise Exception("Could not satisfy special location conditions. This should be impossible.")
+    raise FillError("Could not satisfy special location conditions. This should be impossible.")
 
 # Attempts to fill both First Draft - Bunk Room Locations with two items with the same name, if possible
 def attempt_to_fill_multiple_locations_with_same_item(world: BluePrinceWorld, pool: List["Item"], locations: List["Location"]) -> bool:
@@ -316,8 +317,8 @@ def attempt_to_fill_multiple_locations_with_same_item(world: BluePrinceWorld, po
     if len(multi) == 0:
         return False
 
-    loc1 = world.get_location("First Draft - Bunk Room")
-    loc2 = world.get_location("First Draft - Bunk Room 2")
+    loc1 = world.get_location(FIRST_DRAFT_BUNK_ROOM)
+    loc2 = world.get_location(FIRST_DRAFT_BUNK_ROOM_2)
 
     l1_item : Item | None = None
 
@@ -332,7 +333,7 @@ def attempt_to_fill_multiple_locations_with_same_item(world: BluePrinceWorld, po
         if l1_item is None:
             if loc1.can_fill(world.multiworld.state, item, check_access=False) and loc1.item is None:
                 l1_item = item
-                continue
+
         elif item.name == l1_item.name:
             if loc2.can_fill(world.multiworld.state, item, check_access=False) and loc2.item is None:
                 loc1.place_locked_item(l1_item)
@@ -343,12 +344,12 @@ def attempt_to_fill_multiple_locations_with_same_item(world: BluePrinceWorld, po
                 # Item equality compares name and player, so list.remove can remove an
                 # unplaced duplicate instead of either object we just placed.
                 pool[:] = [candidate for candidate in pool if candidate is not l1_item and candidate is not item]
-                print(f"Placed an item in both First Draft - Bunk Room locations to satisfy the condition that they have the same item.")
+                print("Placed an item in both First Draft - Bunk Room locations to satisfy the condition that they have the same item.")
                 return True
             else:
                 l1_item = None
 
-    assert False, f"Could not find a way to fill the First Draft - Bunk Room locations with the same item. This should be impossible."
+    assert False, "Could not find a way to fill the First Draft - Bunk Room locations with the same item. This should be impossible."
 
 def get_location_rule(location_key: str) -> Rule:
     location_data = locations[location_key]
@@ -365,11 +366,11 @@ def get_location_rule(location_key: str) -> Rule:
 
 def create_events(world: BluePrinceWorld) -> None:
 
-    campsite = world.get_region("Campsite")  # For Sanctum Solves Victory.
-    antechamber = world.get_region("Antechamber")
-    room_46 = world.get_region("Room 46")
-    throne_room = world.get_region("Throne Room")
-    apple_orchard = world.get_region("Apple Orchard")
+    campsite = world.get_region(CAMPSITE)  # For Sanctum Solves Victory.
+    antechamber = world.get_region(ANTECHAMBER)
+    room_46 = world.get_region(ROOM_46)
+    throne_room = world.get_region(THRONE_ROOM)
+    apple_orchard = world.get_region(APPLE_ORCHARD)
 
     apple_orchard.add_event(
         "Raise SD",
@@ -401,14 +402,14 @@ def create_events(world: BluePrinceWorld) -> None:
     if world.options.goal_type.value == GoalType.option_sanctum:
         # Generate the necessary events for the solve count.
         for region in [
-            "Orinda Aries Sanctum",
-            "Fenn Aries Sanctum",
-            "Arch Aries Sanctum",
-            "Eraja Sanctum",
-            "Corarica Sanctum",
-            "Mora Jai Sanctum",
-            "Verra Sanctum",
-            "Nuance Sanctum",
+            ORINDA_ARIES_SANCTUM,
+            FENN_ARIES_SANCTUM,
+            ARCH_ARIES_SANCTUM,
+            ERAJA_SANCTUM,
+            CORARICA_SANCTUM,
+            MORA_JAI_SANCTUM,
+            VERRA_SANCTUM,
+            NUANCE_SANCTUM,
         ]:
             world.get_region(region).add_event(
                 f"Solved {region}",
@@ -438,9 +439,9 @@ def create_events(world: BluePrinceWorld) -> None:
         throne_room.add_event(
             "Ascended The Throne",
             "Ascend The Throne",
-            (CanReachItemLocation("CROWN") &
-                CanReachItemLocation("ROYAL SCEPTER") &
-                CanReachItemLocation("CURSED EFFIGY")),
+            (CanReachItemLocation(CROWN) &
+                CanReachItemLocation(ROYAL_SCEPTER) &
+                CanReachItemLocation(CURSED_EFFIGY)),
             location_type=BluePrinceLocation,
             item_type=items.BluePrinceItem,
         )
@@ -448,9 +449,9 @@ def create_events(world: BluePrinceWorld) -> None:
         throne_room.add_event(
             "Ascended The Throne",
             "Ascend The Throne",
-            (CanReachItemLocation("CROWN") &
-                CanReachItemLocation("ROYAL SCEPTER") &
-                CanReachItemLocation("CURSED EFFIGY")),
+            (CanReachItemLocation(CROWN) &
+                CanReachItemLocation(ROYAL_SCEPTER) &
+                CanReachItemLocation(CURSED_EFFIGY)),
             location_type=BluePrinceLocation,
             item_type=items.BluePrinceItem,
         )
@@ -489,7 +490,7 @@ def create_events(world: BluePrinceWorld) -> None:
         location_type=BluePrinceLocation,
         item_type=items.BluePrinceItem,
     )
-    world.get_region("Throne Room").add_event(
+    world.get_region(THRONE_ROOM).add_event(
         "Throne Room North Lever",
         "North Lever Access",
         location_type=BluePrinceLocation,
@@ -500,7 +501,7 @@ def create_events(world: BluePrinceWorld) -> None:
     for k, v in rooms.items():
         if v[ROOM_CHESS_PIECE_KEY] == CHESS_PIECE_NONE:
             continue
-        if world.options.goal_type.value < 2 and k in ["Treasure Trove"]:
+        if world.options.goal_type.value < 2 and k in [TREASURE_TROVE]:
             continue # Skip Rooms that are past or at the goal
 
         world.get_region(k).add_event(
@@ -519,8 +520,8 @@ def is_implemented(location_name: str, world: BluePrinceWorld) -> bool:
             return True
         return locations[location_name][IMPLEMENTATION_STATUS] == IMPLEMENTED
     
-    if location_name.startswith("First Draft - "):
-        room_name = location_name.replace("First Draft - ", "")
+    if location_name.startswith(f"{FIRST_DRAFT} "):
+        room_name = location_name.replace(f"{FIRST_DRAFT} ", "")
         if room_name in rooms:
             if LOCATION_IMPLEMENTATION_STATUS not in rooms[room_name]:
                 return True

@@ -31,7 +31,7 @@ def set_completion_condition(world: BluePrinceWorld) -> None:
 
 
 @dataclasses.dataclass()
-class CanReachPickPosition(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CanReachPickPosition(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Use pre-calculated tables to determine if a the pick position is reachable with the current inventory.
     """
@@ -40,8 +40,6 @@ class CanReachPickPosition(Rule["BluePrinceWorld"], game="Blue Prince"):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return self._build_rule().resolve(world)
-
-        # return self.Resolved(self.room, self.always_have, player=world.player)
     
     def _build_rule(self) -> Rule:
         rule_has : Rule
@@ -71,119 +69,71 @@ class CanReachPickPosition(Rule["BluePrinceWorld"], game="Blue Prince"):
             
             if room_data[ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_X:
                 for layout in min_layouts:
-                    pt_rule |= And(HasGroup("4-Way Rooms", count=layout[0]+1),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=layout[3]))
+                    pt_rule |= And(HasGroup(FOUR_WAY_ROOMS, count=layout[0]+1),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=layout[3]))
                     # TODO: remove this if we ever are able to add Bookshop as an item
-                    pt_rule |= And(Has("Library"),
-                            HasGroup("4-Way Rooms", count=layout[0]+1),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=max(layout[3]-1, 0)))
+                    pt_rule |= And(Has(LIBRARY),
+                            HasGroup(FOUR_WAY_ROOMS, count=layout[0]+1),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=max(layout[3]-1, 0)))
             elif room_data[ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_T:
                 for layout in min_layouts:
-                    pt_rule |= And(HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]+1),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=layout[3]))
+                    pt_rule |= And(HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]+1),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=layout[3]))
                     # TODO: remove this if we ever are able to add Bookshop as an item
-                    pt_rule |= And(Has("Library"),
-                            HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]+1),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=max(layout[3]-1, 0)))
+                    pt_rule |= And(Has(LIBRARY),
+                            HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]+1),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=max(layout[3]-1, 0)))
             elif room_data[ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_I:
                 for layout in min_layouts:
-                    pt_rule |= And(HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]+1),
-                            HasGroup("Corner Rooms", count=layout[3]))
+                    pt_rule |= And(HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]+1),
+                            HasGroup(CORNER_ROOMS, count=layout[3]))
                     # TODO: remove this if we ever are able to add Bookshop as an item
-                    pt_rule |= And(Has("Library"),
-                            HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]+1),
-                            HasGroup("Corner Rooms", count=max(layout[3]-1, 0)))
+                    pt_rule |= And(Has(LIBRARY),
+                            HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]+1),
+                            HasGroup(CORNER_ROOMS, count=max(layout[3]-1, 0)))
             elif room_data[ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_J:
                 for layout in min_layouts:
-                    pt_rule |= And(HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=layout[3]+1))
+                    pt_rule |= And(HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=layout[3]+1))
                     # TODO: remove this if we ever are able to add Bookshop as an item
-                    pt_rule |= And(Has("Library"),
-                            HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=layout[3]))
+                    pt_rule |= And(Has(LIBRARY),
+                            HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=layout[3]))
             else:
                 for layout in min_layouts:
-                    pt_rule |= And(HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=layout[3]))
+                    pt_rule |= And(HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=layout[3]))
                     # TODO: remove this if we ever are able to add Bookshop as an item
-                    pt_rule |= And(Has("Library"),
-                            HasGroup("4-Way Rooms", count=layout[0]),
-                            HasGroup("T-Shaped Rooms", count=layout[1]),
-                            HasGroup("Straight Rooms", count=layout[2]),
-                            HasGroup("Corner Rooms", count=max(layout[3]-1, 0)))
+                    pt_rule |= And(Has(LIBRARY),
+                            HasGroup(FOUR_WAY_ROOMS, count=layout[0]),
+                            HasGroup(T_SHAPED_ROOMS, count=layout[1]),
+                            HasGroup(STRAIGHT_ROOMS, count=layout[2]),
+                            HasGroup(CORNER_ROOMS, count=max(layout[3]-1, 0)))
 
             pos_types_rule |= min_rule & pt_rule
         
         return rule_has & pos_types_rule
-        
-    # class Resolved(Rule.Resolved):
-    #     room : str
-    #     always_have: bool = False
-    #     @override
-    #     def _evaluate(self, state: CollectionState) -> bool:
-    #         if not self.always_have and self.room not in core_rooms and not state.has(self.room, self.player):
-    #             return False
-            
-    #         room_data = rooms[self.room]
-            
-    #         positions_types = room_data[ROOM_PICK_POSITIONS_KEY]
-
-    #         inventory = {
-    #             ROOM_LAYOUT_TYPE_X: state.count_from_list(room_layout_lists[ROOM_LAYOUT_TYPE_X], self.player),
-    #             ROOM_LAYOUT_TYPE_T: state.count_from_list(room_layout_lists[ROOM_LAYOUT_TYPE_T], self.player),
-    #             ROOM_LAYOUT_TYPE_I: state.count_from_list(room_layout_lists[ROOM_LAYOUT_TYPE_I], self.player),
-    #             ROOM_LAYOUT_TYPE_J: state.count_from_list(room_layout_lists[ROOM_LAYOUT_TYPE_J], self.player),
-    #         }
-
-    #         total_inventory = sum(inventory.values())
-
-    #         if (room_data[ROOM_LAYOUT_TYPE_KEY] in inventory and inventory[room_data[ROOM_LAYOUT_TYPE_KEY]] > 0):
-    #             inventory[room_data[ROOM_LAYOUT_TYPE_KEY]] -= 1
-
-    #         for pt in positions_types:
-    #             if pt not in POSITION_MINIMUM_PIECES or total_inventory < POSITION_MINIMUM_TOTAL_PIECES[pt]:
-    #                 continue
-    #             if self.matches_minimum_inventory(POSITION_MINIMUM_PIECES[pt], inventory):
-    #                 return True
-                
-    #         return False
-        
-    #     def matches_minimum_inventory(self, required: list[tuple[int, int, int, int]], inventory: dict[str, int]) -> bool:
-    #         inv = tuple(inventory[k] for k in inventory)
-    #         for req in required:
-    #             if all(inv[i] >= req[i] for i in range(4)):
-    #                 return True
-                
-    #         return False
-
-    #     @override
-    #     def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
-    #         return [
-    #             {"type": "text", "text": "Use pre-calculated tables to determine if a the pick position for  "},
-    #             {"type": "color", "color": "green" if state and self(state) else "salmon", "text": self.room},
-    #             {"type": "text", "text": "is reachable with the current inventory."},
-    #         ]
 
 @dataclasses.dataclass()
-class CanReachItemLocation(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CanReachItemLocation(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Get the item rules for if the location is reachable with the current inventory.
     """
@@ -207,10 +157,10 @@ class CanReachItemLocation(Rule["BluePrinceWorld"], game="Blue Prince"):
             if f"First Pickup - {self.location}" in locations and IMPLEMENTATION_STATUS in locations[f"First Pickup - {self.location}"] and locations[f"First Pickup - {self.location}"][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
                 return locations[f"First Pickup - {self.location}"][LOCATION_RULE_SIMPLE_COMMON].resolve(world)
             else:
-                return (Has(self.location) & CanReachLocation(f"First Pickup - {self.location}", parent_region_name="Workshop")).resolve(world)
+                return (Has(self.location) & CanReachLocation(f"First Pickup - {self.location}", parent_region_name=WORKSHOP)).resolve(world)
 
         if self.location in armory_items:
-            return (Has(self.location, options=[OptionFilter(SpecialShopSanity, True)], filtered_resolution=True) & CanReachRegion("The Armory")).resolve(world)
+            return (Has(self.location, options=[OptionFilter(SpecialShopSanity, True)], filtered_resolution=True) & CanReachRegion(THE_ARMORY)).resolve(world)
         
         for location, data in locations.items():
             if LOCATION_ITEM_KEY in data and data[LOCATION_ITEM_KEY] == self.location:
@@ -221,20 +171,20 @@ class CanReachItemLocation(Rule["BluePrinceWorld"], game="Blue Prince"):
         return False_().resolve(world)
     
 @dataclasses.dataclass()
-class MechanariumDoorRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class MechanariumDoorRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Get the rules for if the mechanarium door can be opened with the current inventory.
     """
     door: int
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return (CanReachRegion("Mechanarium") & 
-            HasFromList("Utility Closet", "Boiler Room", "Pump Room", "Security", "Workshop", "Laboratory", "Mechanarium", # Might add electric eel aquarium when we add upgraded rooms
+        return (CanReachRegion(MECHANARIUM) &
+            HasFromList(UTILITY_CLOSET, BOILER_ROOM, PUMP_ROOM, SECURITY, WORKSHOP, LABORATORY, MECHANARIUM, # Might add electric eel aquarium when we add upgraded rooms
                         count=self.door + 1) # might make it require more, since its pretty hard to get a door with the minimum count
         ).resolve(world)
     
 @dataclasses.dataclass()
-class CanReachAllLocations(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CanReachAllLocations(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can reach all locations in the list.
     """
@@ -248,7 +198,7 @@ class CanReachAllLocations(Rule["BluePrinceWorld"], game="Blue Prince"):
         return And(*[CanReachLocation(location) for location in self.locations]).resolve(world)
 
 @dataclasses.dataclass()
-class TrunkRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class TrunkRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can open a trunk with the current inventory.
     """
@@ -256,71 +206,71 @@ class TrunkRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return (
             Or(*[CanReachRegion(room) for room in [
-                "Attic",
-                "Bedroom",
-                "Courtyard",
-                "Den",
-                "Laboratory",
-                "Library",
-                "Mail Room",
-                "Observatory",
-                "Office",
-                "Storeroom",
-                "Study",
-                "Terrace",
-                "Vault",
-                "Veranda",
-                "Wine Cellar",
-                "Morning Room",
-                "Dormitory",
-                "Tunnel",
-                "Conservatory",
+                ATTIC,
+                BEDROOM,
+                COURTYARD,
+                DEN,
+                LABORATORY,
+                LIBRARY,
+                MAIL_ROOM,
+                OBSERVATORY,
+                OFFICE,
+                STOREROOM,
+                STUDY,
+                TERRACE,
+                VAULT,
+                VERANDA,
+                WINE_CELLAR,
+                MORNING_ROOM,
+                DORMITORY,
+                TUNNEL,
+                CONSERVATORY,
             ]], options=complex_logic_filter) |
             Or(
                 *[CanReachRegion(room) for room in [
-                    "Spare Room",
-                    "Music Room",
-                    "Drawing Room",
-                    "Gallery",
-                    "Great Hall",
+                    SPARE_ROOM,
+                    MUSIC_ROOM,
+                    DRAWING_ROOM,
+                    GALLERY,
+                    GREAT_HALL,
                 ]], 
-                CanReachRegion("Trophy Room", options=[OptionFilter(TrophySanity, True)]),
-                CanReachRegion("The Pool") & Has("Gift Shop - Swim Trunks"),
+                CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
+                CanReachRegion(THE_POOL) & Has("Gift Shop - Swim Trunks"),
                 PlanetariumRule(),
                 options=extreme_logic_filter
             )
         ).resolve(world)
     
 @dataclasses.dataclass()
-class DarkRoomRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class DarkRoomRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can turn on dark room lights (and get the items within) with the current inventory.
     """
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return And(CanReachRegion("Darkroom"), (
-            CanReachRegion("Utility Closet") |
-            CanReachRegion("Shelter") |
-            CanReachItemLocation("KNIGHTS SHIELD")
+        return And(CanReachRegion(DARKROOM), (
+            CanReachRegion(UTILITY_CLOSET) |
+            CanReachRegion(SHELTER) |
+            CanReachItemLocation(KNIGHTS_SHIELD)
         ), options=complex_logic_filter).resolve(world)
     
 @dataclasses.dataclass()
-class LavatoryRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class LavatoryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can spawn items in the lavatory with the current inventory.
     """
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return And(CanReachRegion("Lavatory"), (
-            CanReachRegion("Shelter") |
-            CanReachItemLocation("KNIGHTS SHIELD") |
-            CanReachItemLocation("Dowsing Rod")
+        return And(CanReachRegion(LAVATORY), (
+            CanReachRegion(SHELTER) |
+            CanReachItemLocation(KNIGHTS_SHIELD) |
+            CanReachItemLocation(DOWSING_ROD)
         ), options=complex_logic_filter).resolve(world)
 
 @dataclasses.dataclass()
-class ShelteredRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class ShelteredRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can shelter a red room effect
     """
@@ -328,22 +278,22 @@ class ShelteredRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return Or(
-            CanReachRegion("Shelter"),
-            CanReachItemLocation("KNIGHTS SHIELD"),
+            CanReachRegion(SHELTER),
+            CanReachItemLocation(KNIGHTS_SHIELD),
             options=complex_logic_filter).resolve(world)
 
 @dataclasses.dataclass()
-class PlanetariumRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class PlanetariumRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can use the planetarium with the current inventory.
     """
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return And(CanReachRegion("Planetarium"), CanReachItemLocation("TELESCOPE", parent_region_name="Campsite"), options=complex_logic_filter).resolve(world)
+        return And(CanReachRegion(PLANETARIUM), CanReachItemLocation(TELESCOPE, parent_region_name=CAMPSITE), options=complex_logic_filter).resolve(world)
     
 @dataclasses.dataclass()
-class AdvancedExperimentRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class AdvancedExperimentRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can do the advanced experiment with the current inventory.
     """
@@ -353,24 +303,24 @@ class AdvancedExperimentRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return And(
             Or(
-                CanReachRegion("Laboratory"), 
+                CanReachRegion(LABORATORY),
                 And(
-                    CanReachRegion("Blackbridge Grotto"),
+                    CanReachRegion(BLACKBRIDGE_GROTTO),
                     Or(
-                        CanReachRegion("Security"),
-                        CanReachRegion("Office"),
-                        CanReachRegion("Shelter"),
+                        CanReachRegion(SECURITY),
+                        CanReachRegion(OFFICE),
+                        CanReachRegion(SHELTER),
                     ),
                 ),
             ), 
-            Has("Satellite Dish"),
+            Has(SATELLITE_DISH),
             Has("Raised Satellite Dish"),
             options=([] if self.force else extreme_logic_filter)
         ).resolve(world)
 
 prev_trading_post_offers : set[str] = set()
 @dataclasses.dataclass()
-class TradingPostRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class TradingPostRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can get an item from the trading post with the current inventory.
     """
@@ -382,7 +332,7 @@ class TradingPostRule(Rule["BluePrinceWorld"], game="Blue Prince"):
             return False_().resolve(world)
         
         prev_trading_post_offers.add(self.item_name)
-        rule = And(CanReachRegion("Trading Post"), 
+        rule = And(CanReachRegion(TRADING_POST),
                 Or(
                     *[CanReachItemLocation(item) for item in self.get_trading_post_offers(self.item_name) if self.item_name not in prev_trading_post_offers],
                 ),
@@ -403,45 +353,45 @@ class TradingPostRule(Rule["BluePrinceWorld"], game="Blue Prince"):
         return []
     
 @dataclasses.dataclass()
-class DigSpotRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class DigSpotRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can find a dig spot with the current inventory.
     """
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return (CanReachItemLocation("SHOVEL") &
+        return (CanReachItemLocation(SHOVEL) &
             Or(
             *[CanReachRegion(room) for room in [
-                "The Foundation",
-                "Wine Cellar",
-                "Aquarium",
-                "Courtyard",
-                "Greenhouse",
-                "Morning Room",
-                "Veranda",
-                "Terrace",
-                "Cloister",
-                "Patio",
-                "Storeroom",
-                "Garage",
-                "Pump Room",
-                "Workshop",
-                "Secret Garden",
-                "Root Cellar",
-                "Hovel",
-                "The Kennel",
-                "Dovecote",
-                "Solarium",
-                "Tunnel",
-                "Conservatory",
-                "Boiler Room",
+                THE_FOUNDATION,
+                WINE_CELLAR,
+                AQUARIUM,
+                COURTYARD,
+                GREENHOUSE,
+                MORNING_ROOM,
+                VERANDA,
+                TERRACE,
+                CLOISTER,
+                PATIO,
+                STOREROOM,
+                GARAGE,
+                PUMP_ROOM,
+                WORKSHOP,
+                SECRET_GARDEN,
+                ROOT_CELLAR,
+                HOVEL,
+                THE_KENNEL,
+                DOVECOTE,
+                SOLARIUM,
+                TUNNEL,
+                CONSERVATORY,
+                BOILER_ROOM,
             ]], 
             PlanetariumRule(), options=extreme_logic_filter)).resolve(world)
 
 # TODO:
 @dataclasses.dataclass()
-class CloisterRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CloisterRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can reach a certain room with a certain Cloister upgrade
     """
@@ -450,11 +400,11 @@ class CloisterRule(Rule["BluePrinceWorld"], game="Blue Prince"):
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return And(CanReachRegion(self.room), UpgradedRoomRule("Cloister", self.cloister_upgrade)).resolve(world)
+        return And(CanReachRegion(self.room), UpgradedRoomRule(CLOISTER, self.cloister_upgrade)).resolve(world)
 
 # TODO:
 @dataclasses.dataclass()
-class UpgradedRoomRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class UpgradedRoomRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can reach a certain upgraded room
     """
@@ -466,7 +416,7 @@ class UpgradedRoomRule(Rule["BluePrinceWorld"], game="Blue Prince"):
         return False_().resolve(world)
 
 @dataclasses.dataclass()
-class CarTrunkRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CarTrunkRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can open the car trunk with the current inventory.
     """
@@ -474,15 +424,15 @@ class CarTrunkRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return And(
-            CanReachRegion("Garage"), 
-            CanReachItemLocation("CAR KEYS"),
+            CanReachRegion(GARAGE),
+            CanReachItemLocation(CAR_KEYS),
             Or(
-                CanReachRegion("Laboratory"),
-                CanReachRegion("Office"),
-                CanReachRegion("Shelter"),
-                CanReachRegion("Laboratory"),
-                CanReachRegion("Blackbridge Grotto"),
-                CanReachRegion("Coat Check"),
+                CanReachRegion(LABORATORY),
+                CanReachRegion(OFFICE),
+                CanReachRegion(SHELTER),
+                CanReachRegion(LABORATORY),
+                CanReachRegion(BLACKBRIDGE_GROTTO),
+                CanReachRegion(COAT_CHECK),
                 CanReachItemLocation("Moon Pendant"),
                 options=[OptionFilter(UpgradeDiskSanity, False)],
                 filtered_resolution=True
@@ -490,22 +440,22 @@ class CarTrunkRule(Rule["BluePrinceWorld"], game="Blue Prince"):
         ).resolve(world)
     
 @dataclasses.dataclass()
-class SpiralOfStarsRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class SpiralOfStarsRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can access the Spiral of Stars with the current inventory.
     """
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return Filtered(CanReachRegion("Observatory"), options=extreme_logic_filter).resolve(world)
+        return Filtered(CanReachRegion(OBSERVATORY), options=extreme_logic_filter).resolve(world)
 
 ROOM_COINS: dict[str, int] = {
-            "Vault": 40,
-            "Casino": 15,
-            "Rumpus Room": 8,
-            "Tomb": 5, # basic logic only accounts for the first 5 coins in tomb
-            "Pantry": 4,
-            "Storeroom": 1,
+            VAULT: 40,
+            CASINO: 15,
+            RUMPUS_ROOM: 8,
+            TOMB: 5, # basic logic only accounts for the first 5 coins in tomb
+            PANTRY: 4,
+            STOREROOM: 1,
         }
 
 TREASURE_TROVE_COINS: int = 25 # basic logic only accounts for the first 25 coins in treasure trove
@@ -529,17 +479,15 @@ class BluePrinceState(LogicMixin):
     def init_mixin(self, multiworld: MultiWorld) -> None:
         # Initialize per player with the corresponding "nothing" value, such as 0 or an empty set.
         # You can also use something like Collections.defaultdict
-        self.has_coins_lock = {player: False for player in multiworld.get_game_players("Blue Prince")}
+        self.has_coins_lock = dict.fromkeys(multiworld.get_game_players(BLUE_PRINCE_GAME_NAME), False)
 
     def copy_mixin(self, new_state: CollectionState) -> CollectionState:
         # Be careful to make a "deep enough" copy here!
-        new_state.has_coins_lock = { # type: ignore
-            player: lock for player, lock in self.has_coins_lock.items()
-        }
+        new_state.has_coins_lock = dict(self.has_coins_lock) # type: ignore
         return new_state
 
 @dataclasses.dataclass()
-class HasCoins(Rule["BluePrinceWorld"], game="Blue Prince"):
+class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player has access to a certain amount of coins.
     """
@@ -594,12 +542,6 @@ class HasCoins(Rule["BluePrinceWorld"], game="Blue Prince"):
                 res.append({"type": "text", "text": " (insufficient)"})
 
             return res
-            # return [
-            #     {"type": "text", "text": " "},
-            #     {"type": "color", "color": "green" if state and self(state) else "salmon", "text": str(self.amount)},
-            #     {"type": "text", "text": "is reachable with the current inventory."},
-            #     {"type": "text", "text": f" ({res})"},
-            # ]
 
         def calculate_reachable_coins(self, state: CollectionState, log_sources: bool = False) -> int:
             coins = 0
@@ -611,10 +553,10 @@ class HasCoins(Rule["BluePrinceWorld"], game="Blue Prince"):
                     if log_sources:
                         coin_sources[room] = f"{room_coins}"
 
-            if self.lategame and state.can_reach_region("Treasure Trove", self.player): # type: ignore
+            if self.lategame and state.can_reach_region(TREASURE_TROVE, self.player): # type: ignore
                 coins += TREASURE_TROVE_COINS
                 if log_sources:
-                    coin_sources["Treasure Trove"] = f"{TREASURE_TROVE_COINS}"
+                    coin_sources[TREASURE_TROVE] = f"{TREASURE_TROVE_COINS}"
 
             # TODO: other devs suggested using event items to handle room upgrades
             # if UpgradedRoomRule("Storeroom", "Coins").resolve(state.multiworld.worlds[self.player])._evaluate(state): # type: ignore
@@ -628,13 +570,13 @@ class HasCoins(Rule["BluePrinceWorld"], game="Blue Prince"):
             #         coin_sources["Goldfish Aquarium"] = AQUARIUM_UPGRADE_COINS
 
             # Coins From "Run Payroll"
-            if state.can_reach_region("Office", self.player):
+            if state.can_reach_region(OFFICE, self.player):
                 office_payroll = 0
                 
-                if state.can_reach_region("Servant's Quarters", self.player):
+                if state.can_reach_region(SERVANTS_QUARTERS, self.player):
                     office_payroll += PAYROLL_COINS
                     coins += PAYROLL_COINS
-                if state.can_reach_region("Maid's Chamber", self.player):
+                if state.can_reach_region(MAIDS_CHAMBER, self.player):
                     coins += PAYROLL_COINS
                     office_payroll += PAYROLL_COINS
                 if log_sources:
@@ -644,24 +586,24 @@ class HasCoins(Rule["BluePrinceWorld"], game="Blue Prince"):
                 # TODO: Add logic for Office coin spread
 
             
-                if state.can_reach_region("Tomb", self.player):
-                    deadends = state.count_from_list([x for x in rooms if rooms[x][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_D and not rooms[x][OUTER_ROOM_KEY] and x not in core_rooms and x not in ["Mechanarium"]], self.player)
+                if state.can_reach_region(TOMB, self.player):
+                    deadends = state.count_from_list([x for x in rooms if rooms[x][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_D and not rooms[x][OUTER_ROOM_KEY] and x not in core_rooms and x not in [MECHANARIUM]], self.player)
                     coins += deadends * TOMB_SPREAD_COINS
                     if log_sources:
                         coin_sources["Tomb Spread"] = f"{deadends * TOMB_SPREAD_COINS}"
 
                 # Piety of the Bishop
-                if state.can_reach_region("Aries Court", self.player) and state.can_reach_region("Chapel", self.player):
+                if state.can_reach_region(ARIES_COURT, self.player) and state.can_reach_region(CHAPEL, self.player):
                     coins += PIETY_OF_THE_BISHOP_COINS
                     if log_sources:
                         coin_sources["Piety of the Bishop"] = f"{PIETY_OF_THE_BISHOP_COINS}"
 
-                if state.can_reach_region("Freezer", self.player):
+                if state.can_reach_region(FREEZER, self.player):
                     coins *= FREEZER_MULT
                     if log_sources:
                         coin_sources["Freezer Multiplier"] = f"x{FREEZER_MULT} multiplier"
 
-            if state.can_reach_location("First Pickup - COIN PURSE", self.player) and state.has("COIN PURSE", self.player):
+            if state.can_reach_location("First Pickup - COIN PURSE", self.player) and state.has(COIN_PURSE, self.player):
                 if self.workshop and state.can_reach_location("First Pickup - Lucky Purse", self.player) and state.has("LUCKY PURSE", self.player):
                     coins *= LUCKY_PURSE_MULT
                     if log_sources:
@@ -674,7 +616,7 @@ class HasCoins(Rule["BluePrinceWorld"], game="Blue Prince"):
             return coins
 
 @dataclasses.dataclass()
-class ShowroomRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class ShowroomRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can get money to buy items from the Showroom.
     """
@@ -683,11 +625,11 @@ class ShowroomRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return (
-            CanReachRegion("Showroom") & HasCoins(self.amount)
+            CanReachRegion(SHOWROOM) & HasCoins(self.amount)
         ).resolve(world)
 
 @dataclasses.dataclass()
-class CanReachItemLocationsFromList(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CanReachItemLocationsFromList(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can reach at least count item locations from the list
     """
@@ -732,7 +674,7 @@ class CanReachItemLocationsFromList(Rule["BluePrinceWorld"], game="Blue Prince")
                     elif state.has(target, self.player) and state.can_reach_location(loc_name, self.player):
                         reachable_count += 1
                 elif target in armory_items:
-                    if (state.has(target, self.player) and state.can_reach_region("The Armory", self.player)):
+                    if (state.has(target, self.player) and state.can_reach_region(THE_ARMORY, self.player)):
                         reachable_count += 1
                 else:
                     for location, data in locations.items():
@@ -755,7 +697,7 @@ class CanReachItemLocationsFromList(Rule["BluePrinceWorld"], game="Blue Prince")
             return False
         
 @dataclasses.dataclass()
-class CanReachRegionsFromList(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CanReachRegionsFromList(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can reach at least count regions from the list
     """
@@ -800,7 +742,7 @@ class CanReachRegionsFromList(Rule["BluePrinceWorld"], game="Blue Prince"):
             return False
 
 @dataclasses.dataclass()
-class SledgeHammerNotFromToolshedRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class SledgeHammerNotFromToolshedRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if Sledge Hammer pickup can be reached at any region besides toolshed
     """
@@ -808,42 +750,42 @@ class SledgeHammerNotFromToolshedRule(Rule["BluePrinceWorld"], game="Blue Prince
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return And(
-            Has("SLEDGE HAMMER"),
+            Has(SLEDGE_HAMMER),
             Or(
                 *[CanReachRegion(region) for region in [
-                    "Attic",
-                    "Closet",
-                    "Courtyard",
-                    "Greenhouse",
-                    "Storeroom",
-                    "Veranda",
-                    "Workshop",
-                    "Wine Cellar",
-                    "Secret Garden",
-                    "Tunnel",
-                    "Commissary",
+                    ATTIC,
+                    CLOSET,
+                    COURTYARD,
+                    GREENHOUSE,
+                    STOREROOM,
+                    VERANDA,
+                    WORKSHOP,
+                    WINE_CELLAR,
+                    SECRET_GARDEN,
+                    TUNNEL,
+                    COMMISSARY,
                 ]], 
                 Or(
                     *[CanReachRegion(region) for region in [
-                        "Spare Room",
-                        "Garage",
-                        "Music Room",
-                        "Utility Closet",
+                        SPARE_ROOM,
+                        GARAGE,
+                        MUSIC_ROOM,
+                        UTILITY_CLOSET,
                     ]],
-                    CanReachRegion("Trophy Room", options=[OptionFilter(TrophySanity, True)]),
+                    CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
                     options=rare_logic_filter
                 ),
                 AdvancedExperimentRule(),
                 SpiralOfStarsRule(),
-                UpgradedRoomRule("Mail Room", "Freight Mail"),
-                UpgradedRoomRule("Spare Room", "Spare Foyer"),
-                UpgradedRoomRule("Spare Room", "Spare Hall")
+                UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL),
+                UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER),
+                UpgradedRoomRule(SPARE_ROOM, SPARE_HALL)
             )
         ).resolve(world)
 
 prev_combo : set[tuple[str, ...]] = set()
 @dataclasses.dataclass()
-class ComboItemRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class ComboItemRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Checks if the listed items are reachable, taking into account that you will mostly never get more than one of them in the same room
     """
@@ -928,75 +870,75 @@ class ComboItemRule(Rule["BluePrinceWorld"], game="Blue Prince"):
                     res[item].add(region_name)
 
             base_regions = {
-                "SLEDGE HAMMER": [
-                    "Attic", "Closet", "Courtyard", "Greenhouse", "Storeroom",
-                    "Veranda", "Workshop", "Wine Cellar", "Secret Garden", "Tunnel",
-                    "Toolshed", "Commissary",
+                SLEDGE_HAMMER: [
+                    ATTIC, CLOSET, COURTYARD, GREENHOUSE, STOREROOM,
+                    VERANDA, WORKSHOP, WINE_CELLAR, SECRET_GARDEN, TUNNEL,
+                    TOOLSHED, COMMISSARY,
                 ],
-                "BROKEN LEVER": [
-                    "Aquarium", "Attic", "Cloister", "Drafting Studio", "Laboratory",
-                    "Locker Room", "Observatory", "Patio", "Sauna", "Security",
-                    "Storeroom", "Weight Room", "Wine Cellar", "Workshop",
-                    "Secret Garden", "Conservatory",
+                BROKEN_LEVER: [
+                    AQUARIUM, ATTIC, CLOISTER, DRAFTING_STUDIO, LABORATORY,
+                    LOCKER_ROOM, OBSERVATORY, PATIO, SAUNA, SECURITY,
+                    STOREROOM, WEIGHT_ROOM, WINE_CELLAR, WORKSHOP,
+                    SECRET_GARDEN, CONSERVATORY,
                 ],
-                "BATTERY PACK": [
-                    "Attic", "Archives", "Courtyard", "Laboratory", "Mail Room",
-                    "Patio", "Storeroom", "Wine Cellar", "Workshop", "Clock Tower",
-                    "Toolshed", "Hovel",
+                BATTERY_PACK: [
+                    ATTIC, ARCHIVES, COURTYARD, LABORATORY, MAIL_ROOM,
+                    PATIO, STOREROOM, WINE_CELLAR, WORKSHOP, CLOCK_TOWER,
+                    TOOLSHED, HOVEL,
                 ],
             }
 
             rare_regions = {
-                "SLEDGE HAMMER": ["Spare Room", "Garage", "Music Room", "Utility Closet"],
-                "BROKEN LEVER": ["Spare Room", "Billiard Room", "Garage", "Utility Closet", "Kitchen"],
-                "BATTERY PACK": ["Spare Room", "Garage", "Utility Closet", "Kitchen"],
+                SLEDGE_HAMMER: [SPARE_ROOM, GARAGE, MUSIC_ROOM, UTILITY_CLOSET],
+                BROKEN_LEVER: [SPARE_ROOM, BILLIARD_ROOM, GARAGE, UTILITY_CLOSET, KITCHEN],
+                BATTERY_PACK: [SPARE_ROOM, GARAGE, UTILITY_CLOSET, KITCHEN],
             }
 
             global_rules = {
-                "BROKEN LEVER": [
+                BROKEN_LEVER: [
                     ("Dark Room", DarkRoomRule().resolve(world)),
-                    ("Advanced Experiment", AdvancedExperimentRule().resolve(world)),
-                    ("Sheltered Furnace", And(ShelteredRule(), CanReachRegion("Furnace")).resolve(world)),
+                    (ADVANCED_EXPERIMENT, AdvancedExperimentRule().resolve(world)),
+                    (SHELTERED_FURNACE, And(ShelteredRule(), CanReachRegion(FURNACE)).resolve(world)),
                 ],
-                "BATTERY PACK": [
+                BATTERY_PACK: [
                     ("Dark Room", DarkRoomRule().resolve(world)),
                     ("Car Trunk", CarTrunkRule().resolve(world)),
-                    ("Advanced Experiment", AdvancedExperimentRule().resolve(world)),
-                    ("Sheltered Furnace", And(ShelteredRule(), CanReachRegion("Furnace")).resolve(world)),
+                    (ADVANCED_EXPERIMENT, AdvancedExperimentRule().resolve(world)),
+                    (SHELTERED_FURNACE, And(ShelteredRule(), CanReachRegion(FURNACE)).resolve(world)),
                 ],
-                "SLEDGE HAMMER": [
+                SLEDGE_HAMMER: [
                     ("Spiral of Stars", SpiralOfStarsRule().resolve(world)),
-                    ("Freight Mail", UpgradedRoomRule("Mail Room", "Freight Mail").resolve(world)),
-                    ("Spare Foyer", UpgradedRoomRule("Spare Room", "Spare Foyer").resolve(world)),
-                    ("Spare Hall", UpgradedRoomRule("Spare Room", "Spare Hall").resolve(world)),
-                    ("Advanced Experiment", AdvancedExperimentRule().resolve(world)),
-                    ("Sheltered Furnace", And(ShelteredRule(), CanReachRegion("Furnace")).resolve(world)),
+                    (FREIGHT_MAIL, UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL).resolve(world)),
+                    (SPARE_FOYER, UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER).resolve(world)),
+                    (SPARE_HALL, UpgradedRoomRule(SPARE_ROOM, SPARE_HALL).resolve(world)),
+                    (ADVANCED_EXPERIMENT, AdvancedExperimentRule().resolve(world)),
+                    (SHELTERED_FURNACE, And(ShelteredRule(), CanReachRegion(FURNACE)).resolve(world)),
                 ],
             }
 
             # Item-specific rare logic rules
             rare_rule_additions = {
-                "SLEDGE HAMMER": [
-                    ("Trophy Room", lambda s: self.trophy_sanity and s.can_reach_region("Trophy Room", self.player)),
+                SLEDGE_HAMMER: [
+                    (TROPHY_ROOM, lambda s: self.trophy_sanity and s.can_reach_region(TROPHY_ROOM, self.player)),
                 ],
-                "BROKEN LEVER": [
+                BROKEN_LEVER: [
                     ("Dig Spot", DigSpotRule().resolve(world)),
                 ],
             }
 
             additional_rules = {
-                "BROKEN LEVER": [
-                    ("Spare Greenroom", UpgradedRoomRule("Spare Room", "Spare Greenroom").resolve(world)),
+                BROKEN_LEVER: [
+                    (SPARE_GREENROOM, UpgradedRoomRule(SPARE_ROOM, SPARE_GREENROOM).resolve(world)),
                 ],
-                "BATTERY PACK": [
-                    ("Mechanarium", MechanariumDoorRule(3).resolve(world)),
-                    ("Spare Patio", UpgradedRoomRule("Patio", "Spare Patio").resolve(world)),
+                BATTERY_PACK: [
+                    (MECHANARIUM, MechanariumDoorRule(3).resolve(world)),
+                    (SPARE_PATIO, UpgradedRoomRule(PATIO, SPARE_PATIO).resolve(world)),
                 ],
             }
 
             trading_post_rules = {
-                "SLEDGE HAMMER": TradingPostRule("SLEDGE HAMMER").resolve(world),
-                "BATTERY PACK": TradingPostRule("BATTERY PACK").resolve(world),
+                SLEDGE_HAMMER: TradingPostRule(SLEDGE_HAMMER).resolve(world),
+                BATTERY_PACK: TradingPostRule(BATTERY_PACK).resolve(world),
             }
 
             for item in base_regions:
@@ -1038,7 +980,7 @@ class ComboItemRule(Rule["BluePrinceWorld"], game="Blue Prince"):
 
 prev_commissary : set[str] = set()
 @dataclasses.dataclass()
-class CommissaryRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+class CommissaryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Checks if the item can be purchased from the commissary
     """
@@ -1049,19 +991,19 @@ class CommissaryRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         selections = {
-            "A": {"MAGNIFYING GLASS", "SHOVEL"},
-            "B": {"SALT SHAKER", "SHOVEL"},
-            "C": {"SALT SHAKER", "COMPASS", "SHOVEL", "SLEDGE HAMMER"},
-            "D": {"MAGNIFYING GLASS", "SLEDGE HAMMER", "SLEEPING MASK", "RUNNING SHOES"},
-            "E": {"SALT SHAKER", "SLEDGE HAMMER", "METAL DETECTOR"},
-            "F": {"SLEDGE HAMMER", "RUNNING SHOES"},
-            "G": {"SALT SHAKER", "SHOVEL", "SLEEPING MASK", "METAL DETECTOR"}
+            "A": {MAGNIFYING_GLASS, SHOVEL},
+            "B": {SALT_SHAKER, SHOVEL},
+            "C": {SALT_SHAKER, COMPASS, SHOVEL, SLEDGE_HAMMER},
+            "D": {MAGNIFYING_GLASS, SLEDGE_HAMMER, SLEEPING_MASK, RUNNING_SHOES},
+            "E": {SALT_SHAKER, SLEDGE_HAMMER, METAL_DETECTOR},
+            "F": {SLEDGE_HAMMER, RUNNING_SHOES},
+            "G": {SALT_SHAKER, SHOVEL, SLEEPING_MASK, METAL_DETECTOR}
         }
 
         if "Upgrade Disk" in self.item:
             rule = True_()
 
-            for _, select in selections.items():
+            for select in selections.values():
                 rule &= Or(*[CanReachItemLocation(s) for s in select])
 
             return And(HasCoins(self.cost), rule).resolve(world)
@@ -1069,7 +1011,7 @@ class CommissaryRule(Rule["BluePrinceWorld"], game="Blue Prince"):
         prev_commissary.add(self.item)
         rule = False_()
 
-        for _, select in selections.items():
+        for select in selections.values():
             if self.item not in select:
                 continue
             

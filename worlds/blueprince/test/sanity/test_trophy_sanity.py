@@ -3,6 +3,7 @@
 from ...rules import CanReachItemLocation
 
 from ...options import GoalType, ItemLogicMode
+from ...constants import KEY_8, SECRET_GARDEN_KEY
 from ...data_other_locations import directory_rooms
 
 from .. import BluePrinceTestBase
@@ -25,7 +26,7 @@ class TestTrophySanity(BluePrinceTestBase):
 
     def test_full_house_requires_43_rooms(self):
         self.assertFalse(self.can_reach_location("Full House Trophy"), "Expected not to be able to reach Full House Trophy without at least 43 rooms")
-        self.collect_by_name(["SECRET GARDEN KEY", "KEY 8"])
+        self.collect_by_name([SECRET_GARDEN_KEY, KEY_8])
         self.collect_by_name(["Progressive Classroom"] * 9)
         i = 2
         for room in directory_rooms:

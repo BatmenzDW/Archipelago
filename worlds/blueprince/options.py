@@ -156,22 +156,22 @@ class TrunkCounts(OptionCounter):
     max = 100
 
     default = {
-        "Bedroom": 1,
-        "Den": 3,
-        "Attic": 2,
-        "Conservatory": 2,
-        "Courtyard": 2,
-        "Her Ladyship's Chamber": 1,
-        "Hovel": 1,
-        "Laboratory": 1,
-        "Library": 1,
-        "Mail Room": 1,
-        "Nook": 1,
-        "Pump Room": 1,
-        "Root Cellar": 1,
-        "Storeroom": 2,
-        "Tunnel": 1,
-        "Veranda": 2
+        BEDROOM: 1,
+        DEN: 3,
+        ATTIC: 2,
+        CONSERVATORY: 2,
+        COURTYARD: 2,
+        HER_LADYSHIPS_CHAMBER: 1,
+        HOVEL: 1,
+        LABORATORY: 1,
+        LIBRARY: 1,
+        MAIL_ROOM: 1,
+        NOOK: 1,
+        PUMP_ROOM: 1,
+        ROOT_CELLAR: 1,
+        STOREROOM: 2,
+        TUNNEL: 1,
+        VERANDA: 2
     }
 
     valid_keys = [room for room in rooms if ROOM_CHEST_SPOT_COUNT_KEY in rooms[room] and rooms[room][ROOM_CHEST_SPOT_COUNT_KEY] > 0]
@@ -574,8 +574,8 @@ option_presets = {
         "locked_trunks_complex": 0,
         "extra_trunk_chance": ExtraTrunkChance.default,
         "trunks": {
-            "Bedroom": 1,
-            "Courtyard": 1,
+            BEDROOM: 1,
+            COURTYARD: 1,
         },
         "standard_item_sanity": True,
         "workshop_sanity": False,
@@ -621,8 +621,8 @@ option_presets = {
         "locked_trunks_rare": 0,
         "locked_trunks_complex": 0,
         "trunks": {
-            "Bedroom": 2,
-            "Courtyard": 2,
+            BEDROOM: 2,
+            COURTYARD: 2,
         },
         "extra_trunk_chance": ExtraTrunkChance.default,
         "standard_item_sanity": True,
