@@ -510,7 +510,13 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
     tunnel_area_entrance.connect(
         tunnel_area_post_crates,
         "Tunnel Area Entrance To Tunnel Area Post Crates",
-        AdvancedExperimentRule(force=True)
+        And(
+            AdvancedExperimentRule(force=True),
+            Or(
+                CanReachItemLocation(BURNING_GLASS, parent_region_name=WORKSHOP),
+                CanReachItemLocation(TORCH, parent_region_name=THE_ARMORY),
+            ),
+        ),        
     )
     tunnel_area_post_crates.connect(
         tunnel_area_post_normal_locked_door,
@@ -540,10 +546,6 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         tunnel_area_post_red_door.connect(
             tunnel_area_post_candle_door,
             "Tunnel Area Post Red Door to Tunnel Area Post Candle Door",
-            Or(
-                CanReachItemLocation(BURNING_GLASS, parent_region_name=WORKSHOP),
-                CanReachItemLocation(TORCH, parent_region_name=THE_ARMORY),
-            ),
         )
         tunnel_area_post_candle_door.connect(
             tunnel_area_post_sealed_door,
