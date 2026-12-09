@@ -18,6 +18,7 @@ class TestSeenLogic(BluePrinceTestBase):
         self.collect(self.world.create_item(self.world.glitches_item_name))
 
     def test_throne_room_seen_as_goal_path(self) -> None:
+        # TODO: having glitches item needs to turn on all logic mode flags
         self.collect_all_but([THRONE_ROOM, "The Foundation", "SLEDGE HAMMER", "Pump Room", "North Lever Access", "MICROCHIP 1"])
         self.assertFalse(self.can_reach_location("Inner Sanctum North Lever"))
         self.assertFalse(self.can_reach_location("Throne Room North Lever"))
