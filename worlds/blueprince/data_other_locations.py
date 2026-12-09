@@ -1687,12 +1687,35 @@ misc_locations = {
         LOCATION_ID_KEY: all_areas[LABORATORY][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: LABORATORY,
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(BOILER_ROOM),
+    },
+    "Alzara First Prophecy": {
+        LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
+        LOCATION_ROOM_KEY: RUMPUS_ROOM,
+    },
+    "Alzara Second Prophecy": {
+        LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
+        LOCATION_ROOM_KEY: RUMPUS_ROOM,
+    },
+    "Alzara Third Prophecy": {
+        LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3,
+        LOCATION_ROOM_KEY: RUMPUS_ROOM,
+    },
+    "Alzara Fourth Prophecy": {
+        LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 4,
+        LOCATION_ROOM_KEY: RUMPUS_ROOM,
+    },
+    "Alzara Fifth Prophecy": {
+        LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 5,
+        LOCATION_ROOM_KEY: RUMPUS_ROOM,
+    },
+    "Alzara Sixth Prophecy": {
+        LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 6,
+        LOCATION_ROOM_KEY: RUMPUS_ROOM,
     }
 }
 
 # TODO-1: add locations for other stuff later.
 # Chapel Keeper
-# Alzara Prophecies
 
 # Blueprint first pickup
 
