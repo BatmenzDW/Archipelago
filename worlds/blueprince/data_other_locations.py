@@ -1688,27 +1688,27 @@ misc_locations = {
         LOCATION_ROOM_KEY: LABORATORY,
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(BOILER_ROOM),
     },
-    "Alzara First Prophecy": {
+    "Alzara Fortune 1": {
         LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: RUMPUS_ROOM,
     },
-    "Alzara Second Prophecy": {
+    "Alzara Fortune 2": {
         LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
         LOCATION_ROOM_KEY: RUMPUS_ROOM,
     },
-    "Alzara Third Prophecy": {
+    "Alzara Fortune 3": {
         LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3,
         LOCATION_ROOM_KEY: RUMPUS_ROOM,
     },
-    "Alzara Fourth Prophecy": {
+    "Alzara Fortune 4": {
         LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 4,
         LOCATION_ROOM_KEY: RUMPUS_ROOM,
     },
-    "Alzara Fifth Prophecy": {
+    "Alzara Fortune 5": {
         LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 5,
         LOCATION_ROOM_KEY: RUMPUS_ROOM,
     },
-    "Alzara Sixth Prophecy": {
+    "Alzara Fortune 6": {
         LOCATION_ID_KEY: all_areas[RUMPUS_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 6,
         LOCATION_ROOM_KEY: RUMPUS_ROOM,
     }
