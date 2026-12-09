@@ -4,8 +4,8 @@ from rule_builder.rules import *
 from .constants import *
 from .data_rooms import rooms, core_rooms, classrooms, room_layout_lists, all_areas
 from .data_items import *
-from .rules import *
-from .options import GoalType, TrophySanity
+from .rules import CanReachItemLocation, CanReachRegionsFromList, ShowroomRule, CanReachAllLocations, SeenRule, MechanariumDoorRule,  DarkRoomRule, CarTrunkRule, AdvancedExperimentRule, TradingPostRule, UpgradedRoomRule, DigSpotRule, LavatoryRule, TrunkRule, CommissaryRule, SpiralOfStarsRule, ShelteredRule, PlanetariumRule, complex_logic_filter, HasCoins, ComboItemRule, rare_logic_filter, SledgeHammerNotFromToolshedRule
+from .options import GoalType, TrophySanity, SpecialShopSanity
 
 directory_rooms = [x for x in rooms if x not in core_rooms and x not in [SECRET_GARDEN, ROOM_8] and x not in classrooms] + ["Progressive Classroom"]
 
@@ -1078,7 +1078,6 @@ special_key_pickup = {
         
     },
     # Not included since it is only used in the room it spawn in in both cases
-    # "First Pickup - Wind-up Key": {
     # "First Pickup - Wind-up Key": {
     #     LOCATION_ID_KEY: get_room_location_id("Campsite", 37), # Doesn't spawn there, but putting it there and adding spawn locations as requirements
     #     LOCATION_ROOM_KEY: "Campsite",

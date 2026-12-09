@@ -31,7 +31,6 @@ class TestLocationAccess(BluePrinceTestBase):
         self.collect_by_name([CLOSET, COMPASS])
         self.debug_print_regions_items_locations(True)
         self.assertTrue(self.can_reach_location("First Pickup - COMPASS"), "COMPASS First Pickup should be reachable after having ")
-        self.assertTrue(self.can_reach_location("First Pickup - COMPASS"), "COMPASS First Pickup should be reachable after having ")
 
     def test_can_craft_electromagnet(self):
         self.collect_by_name([ELECTROMAGNET, COMPASS, BATTERY_PACK, WORKSHOP, CLOSET, BEDROOM])

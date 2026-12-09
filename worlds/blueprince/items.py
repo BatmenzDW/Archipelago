@@ -39,34 +39,20 @@ ITEM_NAME_TO_ID = (
         "1 Keys": 10601,
         "2 Keys": 10602,
         "3 Keys": 10603,
-        "1 Keys": 10601,
-        "2 Keys": 10602,
-        "3 Keys": 10603,
         #
-        "1 Steps": 10701,
-        "2 Steps": 10702,
-        "5 Steps": 10703,
         "1 Steps": 10701,
         "2 Steps": 10702,
         "5 Steps": 10703,
         #
         "1 Permanent Dice": 10801,
         "2 Permanent Dice": 10802,
-        "1 Permanent Dice": 10801,
-        "2 Permanent Dice": 10802,
         #
-        "1 Permanent Gems": 10901,
-        "2 Permanent Gems": 10902,
         "1 Permanent Gems": 10901,
         "2 Permanent Gems": 10902,
         #
         "1 Permanent Keys": 11001,
         "2 Permanent Keys": 11002,
-        "1 Permanent Keys": 11001,
-        "2 Permanent Keys": 11002,
         #
-        "1 Permanent Luck": 11101,
-        "2 Permanent Luck": 11102,
         "1 Permanent Luck": 11101,
         "2 Permanent Luck": 11102,
         #
@@ -74,14 +60,7 @@ ITEM_NAME_TO_ID = (
         "2 Permanent Steps": 11202,
         "5 Permanent Steps": 11203,
         "10 Permanent Steps": 11204,
-        "1 Permanent Steps": 11201,
-        "2 Permanent Steps": 11202,
-        "5 Permanent Steps": 11203,
-        "10 Permanent Steps": 11204,
         #
-        "1 Stars": 11301,
-        "2 Stars": 11302,
-        "5 Stars": 11303,
         "1 Stars": 11301,
         "2 Stars": 11302,
         "5 Stars": 11303,
@@ -142,34 +121,20 @@ DEFAULT_ITEM_CLASSIFICATIONS = (
         "1 Keys": ItemClassification.filler,
         "2 Keys": ItemClassification.filler,
         "3 Keys": ItemClassification.filler,
-        "1 Keys": ItemClassification.filler,
-        "2 Keys": ItemClassification.filler,
-        "3 Keys": ItemClassification.filler,
         #
-        "1 Steps": ItemClassification.filler,
-        "2 Steps": ItemClassification.filler,
-        "5 Steps": ItemClassification.filler,
         "1 Steps": ItemClassification.filler,
         "2 Steps": ItemClassification.filler,
         "5 Steps": ItemClassification.filler,
         #
         "1 Permanent Dice": ItemClassification.filler,
         "2 Permanent Dice": ItemClassification.filler,
-        "1 Permanent Dice": ItemClassification.filler,
-        "2 Permanent Dice": ItemClassification.filler,
         #
-        "1 Permanent Gems": ItemClassification.filler,
-        "2 Permanent Gems": ItemClassification.filler,
         "1 Permanent Gems": ItemClassification.filler,
         "2 Permanent Gems": ItemClassification.filler,
         #
         "1 Permanent Keys": ItemClassification.filler,
         "2 Permanent Keys": ItemClassification.filler,
-        "1 Permanent Keys": ItemClassification.filler,
-        "2 Permanent Keys": ItemClassification.filler,
         #
-        "1 Permanent Luck": ItemClassification.filler,
-        "2 Permanent Luck": ItemClassification.filler,
         "1 Permanent Luck": ItemClassification.filler,
         "2 Permanent Luck": ItemClassification.filler,
         #
@@ -177,14 +142,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = (
         "2 Permanent Steps": ItemClassification.filler,
         "5 Permanent Steps": ItemClassification.filler,
         "10 Permanent Steps": ItemClassification.filler,
-        "1 Permanent Steps": ItemClassification.filler,
-        "2 Permanent Steps": ItemClassification.filler,
-        "5 Permanent Steps": ItemClassification.filler,
-        "10 Permanent Steps": ItemClassification.filler,
         #
-        "1 Stars": ItemClassification.filler,
-        "2 Stars": ItemClassification.filler,
-        "5 Stars": ItemClassification.filler,
         "1 Stars": ItemClassification.filler,
         "2 Stars": ItemClassification.filler,
         "5 Stars": ItemClassification.filler,
@@ -378,13 +336,11 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
                 return "Dug Up Nothing"
 
             case "allowance":
-            case "allowance":
                 if count < 20:
                     return TWO_ALLOWANCE
                 else:
                     return ONE_ALLOWANCE
 
-            case "gold":
             case "gold":
                 if count < 20:
                     return FIVE_GOLD
@@ -394,7 +350,6 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
                     return ONE_GOLD
 
             case "dice":
-            case "dice":
                 if count < 10:
                     return FOUR_DICE
                 elif count < 40:
@@ -402,7 +357,6 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
                 else:
                     return ONE_DICE
 
-            case "gems":
             case "gems":
                 if count < 30:
                     return TWO_GEMS
@@ -412,80 +366,55 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
                 if count < 10:
                     return "3 Keys"
-                    return "3 Keys"
                 elif count < 30:
-                    return "2 Keys"
                     return "2 Keys"
                 else:
                     return "1 Keys"
-                    return "1 Keys"
 
             case "stars":
-            case "stars":
                 if count < 20:
-                    return "5 Stars"
                     return "5 Stars"
                 elif count < 60:
                     return "2 Stars"
-                    return "2 Stars"
                 else:
-                    return "1 Stars"
                     return "1 Stars"
 
             case "permanent_dice":
-            case "permanent_dice":
                 if count < 20:
-                    return "2 Permanent Dice"
                     return "2 Permanent Dice"
                 else:
                     return "1 Permanent Dice"
-                    return "1 Permanent Dice"
 
-            case "permanent_gems":
             case "permanent_gems":
                 if count < 20:
                     return "2 Permanent Gems"
-                    return "2 Permanent Gems"
                 else:
-                    return "1 Permanent Gems"
                     return "1 Permanent Gems"
 
             case "permanent_keys":
-            case "permanent_keys":
                 if count < 20:
-                    return "2 Permanent Keys"
                     return "2 Permanent Keys"
                 else:
                     return "1 Permanent Keys"
-                    return "1 Permanent Keys"
 
             case "permanent_luck":
-            case "permanent_luck":
                 if count < 20:
-                    return "2 Permanent Luck"
                     return "2 Permanent Luck"
                 else:
                     return "1 Permanent Luck"
 
             case "permanent_steps":
-            case "permanent_steps":
                 if count < 20:
                     return "10 Permanent Steps"
-                    return "10 Permanent Steps"
                 else:
-                    return "5 Permanent Steps"
                     return "5 Permanent Steps"
 
             case "steps":
-            case "steps":
                 if count < 20:
-                    return "5 Steps"
                     return "5 Steps"
                 elif count < 60:
                     return "2 Steps"
-                    return "2 Steps"
                 else:
-                    return "1 Steps"
                     return "1 Steps"
 
     return "Dug Up Nothing"

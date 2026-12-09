@@ -51,23 +51,7 @@ class BluePrinceWorld(World):
     location_name_groups = LOCATIONS_BY_GROUPS
 
     # Dares for dares mode
-    # Dares for dares mode
     dares : Set[str] = set()
-
-    # "soft"/"glitched" location access fake item for UT
-    glitches_item_name = "Does it never end?"
-
-    tracker_world: ClassVar[dict[str, Any]] = {
-        "map_page_folder": "tracker",
-        "map_page_maps": "maps/maps.json",
-        "map_page_locations": "locations/the_grounds.json",
-        "item_page_items": "items/items.json",
-        "item_page_item_layouts": {
-            "name": "Rooms",
-            "items": "Rooms",
-            "cols": 5
-        }
-    }
 
     # "soft"/"glitched" location access fake item for UT
     glitches_item_name = "Does it never end?"
@@ -94,12 +78,6 @@ class BluePrinceWorld(World):
 
         if self.options.item_logic_mode.value <= 1 and self.options.trophy_sanity == True:
             raise OptionError("Trophy Sanity requires at least complex item logic.")
-
-        if self.options.goal_type > blue_prince_options.GoalType.option_room46 and not self.options.dev_testing:
-            if self.options.goal_type > blue_prince_options.GoalType.option_sanctum:
-                raise OptionError("Goals past sanctum solves are not implemented.")
-            else:
-                warnings.warn("Sanctums Solves is not fully implemented.")
 
         if self.options.goal_type > blue_prince_options.GoalType.option_room46 and not self.options.dev_testing:
             if self.options.goal_type > blue_prince_options.GoalType.option_sanctum:
@@ -145,7 +123,6 @@ class BluePrinceWorld(World):
             "locked_trunks_rare",
             "locked_trunks_complex",
             "extra_trunk_chance",
-            "extra_trunk_chance",
             "standard_item_sanity",
             "workshop_sanity",
             "upgrade_disk_sanity",
@@ -160,13 +137,11 @@ class BluePrinceWorld(World):
             "death_link_protection",
             "death_link_monk_exception",
             "max_queued_deathlinks",
-            "max_queued_deathlinks",
             "goal_type",
             "goal_sanctum_solves",
             "start_inventory",
         )
         slot_data["starting_rooms"] = [room.name for room in self.starting_rooms]
-        slot_data["world_version"] = self.world_version
         slot_data["world_version"] = self.world_version
         return slot_data
 

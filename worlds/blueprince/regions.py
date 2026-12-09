@@ -564,7 +564,6 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
             tunnel_area_post_blue_door,
             "Tunnel Area Post Sealed Door to Tunnel Area Post Blue Door",
             Has("Blue Door Access"),
-            Has("Blue Door Access"),
             # No item called blue door access RN.
         )
 
