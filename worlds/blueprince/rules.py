@@ -654,7 +654,7 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
                     if log_sources:
                         coin_sources[room] = f"{room_coins}"
 
-            if (self.lategame or check_seen) and state.can_reach_region("Treasure Trove", self.player): # type: ignore
+            if (self.lategame or check_seen) and state.can_reach_region(TREASURE_TROVE, self.player):
                 coins += TREASURE_TROVE_COINS
                 if log_sources:
                     coin_sources[TREASURE_TROVE] = f"{TREASURE_TROVE_COINS}"

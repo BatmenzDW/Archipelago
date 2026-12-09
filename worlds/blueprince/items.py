@@ -421,6 +421,8 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
 
 def create_item_with_correct_classification(world: BluePrinceWorld, name: str) -> BluePrinceItem:
+    if name == world.glitches_item_name:
+        return BluePrinceItem(name, ItemClassification.progression, None, world.player)
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return BluePrinceItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 

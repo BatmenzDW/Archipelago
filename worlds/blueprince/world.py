@@ -98,7 +98,7 @@ class BluePrinceWorld(World):
     def create_items(self) -> None:
         items.create_all_items(self)
 
-    def create_item(self, name: str) -> items.BluePrinceItem:
+    def create_item(self, name: str) -> items.BluePrinceItem:    
         return items.create_item_with_correct_classification(self, name)
 
     def get_filler_item_name(self) -> str:
