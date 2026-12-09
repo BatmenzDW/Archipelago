@@ -23,6 +23,8 @@ extreme_logic_filter = [OptionFilter(ItemLogicMode, ItemLogicMode.option_extreme
 
 can_see_for_ut = Has("Does it never end?")
 
+can_see_for_ut = Has("Does it never end?")
+
 def set_all_rules(world: BluePrinceWorld) -> None:
 
     set_completion_condition(world)
@@ -145,6 +147,7 @@ class CanReachItemLocation(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         from .data_other_locations import locations, armory_items
         loc_name = "First Pickup - " + self.location
+        loc_name = "First Pickup - " + self.location
 
         if loc_name in locations:
             if IMPLEMENTATION_STATUS in locations[loc_name] and locations[loc_name][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
@@ -156,6 +159,8 @@ class CanReachItemLocation(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
                 return (Has(self.location) & CanReachLocation(loc_name, parent_region_name=self.parent_region_name)).resolve(world)
         
         if self.location in workshop_items:
+            if f"First Pickup - {self.location}" in locations and IMPLEMENTATION_STATUS in locations[f"First Pickup - {self.location}"] and locations[f"First Pickup - {self.location}"][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
+                return locations[f"First Pickup - {self.location}"][LOCATION_RULE_SIMPLE_COMMON].resolve(world)
             if f"First Pickup - {self.location}" in locations and IMPLEMENTATION_STATUS in locations[f"First Pickup - {self.location}"] and locations[f"First Pickup - {self.location}"][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
                 return locations[f"First Pickup - {self.location}"][LOCATION_RULE_SIMPLE_COMMON].resolve(world)
             else:
@@ -208,6 +213,8 @@ class TrunkRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         normal_trunks = Or(
             *[CanReachRegion(room) for room in [
+        normal_trunks = Or(
+            *[CanReachRegion(room) for room in [
                 "Attic",
                 "Bedroom",
                 "Courtyard",
@@ -255,6 +262,34 @@ class TrunkRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         extreme_trunks = Filtered(extreme_trunks, options=extreme_logic_filter)
         
         return Or(normal_trunks, extreme_trunks, see_trunks).resolve(world)
+            ]])
+
+        extreme_trunks = Or(
+            *[CanReachRegion(room) for room in [
+                "Spare Room",
+                "Music Room",
+                "Drawing Room",
+                "Gallery",
+                "Great Hall",
+            ]], 
+            CanReachRegion("Trophy Room", options=[OptionFilter(TrophySanity, True)]),
+            CanReachRegion("The Pool") & Has("Gift Shop - Swim Trunks"),
+            PlanetariumRule()
+        )
+
+        see_trunks = And(
+            can_see_for_ut,
+            Or(
+                normal_trunks,
+                extreme_trunks
+            ),
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        normal_trunks = Filtered(normal_trunks, options=complex_logic_filter)
+        extreme_trunks = Filtered(extreme_trunks, options=extreme_logic_filter)
+        
+        return Or(normal_trunks, extreme_trunks, see_trunks).resolve(world)
     
 @dataclasses.dataclass()
 class DarkRoomRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
@@ -265,9 +300,21 @@ class DarkRoomRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         rule = And(CanReachRegion("Darkroom"), (
+        rule = And(CanReachRegion("Darkroom"), (
             CanReachRegion("Utility Closet") |
             CanReachRegion("Shelter") |
             CanReachItemLocation("KNIGHTS SHIELD")
+        ))
+
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        rule = Filtered(rule, options=complex_logic_filter)
+        
+        return Or(rule, see_rule).resolve(world)
         ))
 
         see_rule = And(
@@ -289,9 +336,21 @@ class LavatoryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         rule = And(CanReachRegion("Lavatory"), (
+        rule = And(CanReachRegion("Lavatory"), (
             CanReachRegion("Shelter") |
             CanReachItemLocation("KNIGHTS SHIELD") |
             CanReachItemLocation("Dowsing Rod")
+        ))
+
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        rule = Filtered(rule, options=complex_logic_filter)
+        
+        return Or(rule, see_rule).resolve(world)
         ))
 
         see_rule = And(
@@ -313,7 +372,20 @@ class ShelteredRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         rule = Or(
+        rule = Or(
             CanReachRegion("Shelter"),
+            CanReachItemLocation("KNIGHTS SHIELD")
+        )
+
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        rule = Filtered(rule, options=complex_logic_filter)
+        
+        return Or(rule, see_rule).resolve(world)
             CanReachItemLocation("KNIGHTS SHIELD")
         )
 
@@ -346,6 +418,17 @@ class PlanetariumRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         rule = Filtered(rule, options=complex_logic_filter)
         
         return Or(rule, see_rule).resolve(world)
+        rule = And(CanReachRegion("Planetarium"), CanReachItemLocation("TELESCOPE", parent_region_name="Campsite"))
+    
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        rule = Filtered(rule, options=complex_logic_filter)
+        
+        return Or(rule, see_rule).resolve(world)
     
 @dataclasses.dataclass()
 class AdvancedExperimentRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
@@ -356,6 +439,35 @@ class AdvancedExperimentRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
+
+        rule = And(
+                Or(
+                    CanReachRegion("Laboratory"), 
+                    And(
+                        CanReachRegion("Blackbridge Grotto"),
+                        Or(
+                            CanReachRegion("Security"),
+                            CanReachRegion("Office"),
+                            CanReachRegion("Shelter"),
+                        ),
+                    ),
+                ), 
+                Has("Satellite Dish"),
+                Has("Raised Satellite Dish"),
+            )
+
+        if (self.force):
+            return rule.resolve(world)
+
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, ItemLogicMode.option_extreme, operator="ne")]
+        )
+
+        rule = Filtered(rule, options=extreme_logic_filter)
+        
+        return Or(rule, see_rule).resolve(world)
 
         rule = And(
                 Or(
@@ -413,6 +525,16 @@ class TradingPostRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         rule = Filtered(rule, options=complex_logic_filter)
         rule = Or(rule, see_rule).resolve(world)
 
+                ))
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        rule = Filtered(rule, options=complex_logic_filter)
+        rule = Or(rule, see_rule).resolve(world)
+
         prev_trading_post_offers.remove(self.item_name)
         return rule
     
@@ -438,7 +560,46 @@ class DigSpotRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         rule = And(
             CanReachItemLocation("SHOVEL"),
+        rule = And(
+            CanReachItemLocation("SHOVEL"),
             Or(
+                *[CanReachRegion(room) for room in [
+                    "The Foundation",
+                    "Wine Cellar",
+                    "Aquarium",
+                    "Courtyard",
+                    "Greenhouse",
+                    "Morning Room",
+                    "Veranda",
+                    "Terrace",
+                    "Cloister",
+                    "Patio",
+                    "Storeroom",
+                    "Garage",
+                    "Pump Room",
+                    "Workshop",
+                    "Secret Garden",
+                    "Root Cellar",
+                    "Hovel",
+                    "The Kennel",
+                    "Dovecote",
+                    "Solarium",
+                    "Tunnel",
+                    "Conservatory",
+                    "Boiler Room",
+                ]],
+                PlanetariumRule()
+            ))
+        
+        see_rule = And(
+            can_see_for_ut, 
+            rule, 
+            options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]
+        )
+
+        rule = Filtered(rule, options=extreme_logic_filter)
+        
+        return Or(see_rule, rule).resolve(world)
                 *[CanReachRegion(room) for room in [
                     "The Foundation",
                     "Wine Cellar",
@@ -535,6 +696,17 @@ class SpiralOfStarsRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
+        rule = CanReachRegion("Observatory")
+
+        see_rule = And(
+            can_see_for_ut,
+            rule,
+            options=[OptionFilter(ItemLogicMode, ItemLogicMode.option_extreme, operator="ne")]
+        )
+
+        rule = Filtered(rule, options=extreme_logic_filter)
+        
+        return Or(rule, see_rule).resolve(world)
         rule = CanReachRegion("Observatory")
 
         see_rule = And(
@@ -643,6 +815,7 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
 
         def calculate_reachable_coins(self, state: CollectionState, log_sources: bool = False) -> int:
             check_seen = state.has("Does it never end?", self.player)
+            check_seen = state.has("Does it never end?", self.player)
             coins = 0
             if log_sources:
                 coin_sources.clear()
@@ -652,6 +825,7 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
                     if log_sources:
                         coin_sources[room] = f"{room_coins}"
 
+            if (self.lategame or check_seen) and state.can_reach_region("Treasure Trove", self.player): # type: ignore
             if (self.lategame or check_seen) and state.can_reach_region("Treasure Trove", self.player): # type: ignore
                 coins += TREASURE_TROVE_COINS
                 if log_sources:
@@ -681,6 +855,7 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
                 if log_sources:
                     coin_sources["Office Payroll"] = f"{office_payroll}"
 
+            if self.complex or check_seen:
             if self.complex or check_seen:
                 # TODO: Add logic for Office coin spread
 
@@ -763,6 +938,7 @@ class CanReachItemLocationsFromList(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GA
             reachable_count = 0
             
             for target in self.targets:
+                loc_name = "First Pickup - " + target
                 loc_name = "First Pickup - " + target
                 if loc_name in locations:
                     if IMPLEMENTATION_STATUS in locations[loc_name] and locations[loc_name][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
@@ -1145,6 +1321,81 @@ class CommissaryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         prev_commissary.remove(self.item)
         
         return And(HasCoins(self.cost), rule).resolve(world)
+
+@dataclasses.dataclass()
+class SeenRule(Rule["BluePrinceWorld"], game="Blue Prince"):
+    """
+    Checks if the given location/region/etc can been seen/reached (Using UT "soft" logic for "seen")
+    """
+
+    normal_children: NestedRule["BluePrinceWorld"]
+    """The normal children rules this rule's logic is based on"""
+
+    rare_children: NestedRule["BluePrinceWorld"]
+    """The rare children rules this rule's logic is based on"""
+
+    complex_children: NestedRule["BluePrinceWorld"]
+    """The complex children rules this rule's logic is based on"""
+
+    extreme_children: NestedRule["BluePrinceWorld"]
+    """The extreme children rules this rule's logic is based on"""
+
+    other_children: NestedRule["BluePrinceWorld"]
+    """Any other children rules this rule's logic is based on, will be treated as normal"""
+
+    def __init__(
+        self,
+        normal_children: NestedRule["BluePrinceWorld"],
+        rare_children: NestedRule["BluePrinceWorld"] = None,
+        complex_children: NestedRule["BluePrinceWorld"] = None,
+        extreme_children: NestedRule["BluePrinceWorld"] = None,
+        other_children: NestedRule["BluePrinceWorld"] = None,
+        options: Iterable[OptionFilter] = (),
+        filtered_resolution: bool = False,
+    ) -> None:
+        super().__init__(options=options, filtered_resolution=filtered_resolution)
+        self.normal_children = normal_children
+        if rare_children is not None:
+            self.rare_children = rare_children
+        else:
+            self.rare_children = False_()
+
+        if complex_children is not None:
+            self.complex_children = complex_children
+        else:
+            self.complex_children = False_()
+
+        if extreme_children is not None:
+            self.extreme_children = extreme_children
+        else:
+            self.extreme_children = False_()
+
+        if other_children is not None:
+            self.other_children = other_children
+        else:
+            self.other_children = False_()
+
+    @override
+    def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
+        seen = And(
+            can_see_for_ut,
+            Or(
+                Filtered(self.rare_children, options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_complex], operator="in")]),
+                Filtered(self.complex_children, options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]),
+                Filtered(self.extreme_children, options=[OptionFilter(ItemLogicMode, ItemLogicMode.option_extreme, operator="ne")])
+            )
+        )
+
+        rule = Or(
+            seen,
+            self.normal_children,
+            self.other_children,
+            Filtered(self.rare_children, options=rare_logic_filter),
+            Filtered(self.complex_children, options=complex_logic_filter),
+            Filtered(self.extreme_children, options=extreme_logic_filter),
+        )
+        
+        return rule.resolve(world)
 
 @dataclasses.dataclass()
 class SeenRule(Rule["BluePrinceWorld"], game="Blue Prince"):

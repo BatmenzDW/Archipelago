@@ -39,12 +39,14 @@ LOCATION_NAME_TO_ID = (
     | {
         # Create 100 locked trunk check locations for each room that has the ability to have locked trunks
         f"Locked Trunk - {k} - {idx}": v[ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 10_000 + idx
+        f"Locked Trunk - {k} - {idx}": v[ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 10_000 + idx
         for k, v in rooms.items()
         for idx in range(1, 101)
         if v[ROOM_CHEST_SPOT_COUNT_KEY] > 0
     }
     | {
         # Add First Pickup as locations for armory items.
+        f"First Pickup - {k}": v[ITEM_ID_KEY] * ROOM_MULTIPLIER
         f"First Pickup - {k}": v[ITEM_ID_KEY] * ROOM_MULTIPLIER
         for k, v in armory_items.items()
     }
@@ -68,6 +70,7 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
     armory = world.get_region(THE_ARMORY)
     # Ignoring chance to get Knight's Shield by digging with Jack Hammer for now.
     for k, v in armory_items.items():
+        location_key = f"First Pickup - {k}"
         location_key = f"First Pickup - {k}"
         locs = get_location_names_with_ids([location_key])
         armory.add_locations(locs, BluePrinceLocation)
@@ -116,6 +119,7 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
             trunk_count = world.options.locked_trunks_complex
 
         trunks = [f"Locked Trunk - {room_key} - {idx}" for idx in range(1, trunk_count + 1) if v[ROOM_CHEST_SPOT_COUNT_KEY] > 0]
+        trunks = [f"Locked Trunk - {room_key} - {idx}" for idx in range(1, trunk_count + 1) if v[ROOM_CHEST_SPOT_COUNT_KEY] > 0]
         locs = get_location_names_with_ids(trunks)
 
         if room_key == THE_POOL and world.options.goal_type.value < 2:
@@ -141,9 +145,11 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         elif room_key == MECHANARIUM:
             for idx in range(1, trunk_count + 1):
                 world.set_rule(world.get_location(f"Locked Trunk - Mechanarium - {idx}"), MechanariumDoorRule(3))
+                world.set_rule(world.get_location(f"Locked Trunk - Mechanarium - {idx}"), MechanariumDoorRule(3))
 
         elif room_key == PLANETARIUM:
             for idx in range(1, trunk_count + 1):
+                world.set_rule(world.get_location(f"Locked Trunk - Planetarium - {idx}"), PlanetariumRule())
                 world.set_rule(world.get_location(f"Locked Trunk - Planetarium - {idx}"), PlanetariumRule())
 
     for k, v in locations.items():
@@ -155,6 +161,7 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
             continue
 
         if world.options.goal_type.value < 3 and (k in aries_court_mora_jai_boxes or k in ["First Pickup - KEY of Aries", "First Pickup - ROYAL SCEPTER"]):
+        if world.options.goal_type.value < 3 and (k in aries_court_mora_jai_boxes or k in ["First Pickup - KEY of Aries", "First Pickup - ROYAL SCEPTER"]):
             continue
 
         if world.options.goal_type.value < 2 and (k in sanctum_keys or 
@@ -163,6 +170,7 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
                   CURSED_COFFERS, 
                   "First Pickup - CROWN", 
                   "Underpass Mora Jai Box", 
+                  "Floorplan - Treasure Trove",
                   "Floorplan - Treasure Trove",
                   "Gift Shop - Mt. Holly Tee", 
                   "Gift Shop - Lunch Box", 
@@ -191,6 +199,7 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         ]]):
             continue 
 
+        if world.options.goal_type.value < 1 and (k in ["First Pickup - BASEMENT KEY", "Break Tunnel Wall"] or "Unlock Basement Door" in k):
         if world.options.goal_type.value < 1 and (k in ["First Pickup - BASEMENT KEY", "Break Tunnel Wall"] or "Unlock Basement Door" in k):
             continue # Skip locations that are past or at the goal
 
@@ -304,6 +313,7 @@ def force_special_location_conditions(world: BluePrinceWorld,
         return
     raise FillError("Could not satisfy special location conditions. This should be impossible.")
 
+# Attempts to fill both First Draft - Bunk Room Locations with two items with the same name, if possible
 # Attempts to fill both First Draft - Bunk Room Locations with two items with the same name, if possible
 def attempt_to_fill_multiple_locations_with_same_item(world: BluePrinceWorld, pool: List["Item"], locations: List["Location"]) -> bool:
     multi : List[str] = []

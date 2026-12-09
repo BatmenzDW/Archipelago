@@ -1079,6 +1079,7 @@ special_key_pickup = {
     },
     # Not included since it is only used in the room it spawn in in both cases
     # "First Pickup - Wind-up Key": {
+    # "First Pickup - Wind-up Key": {
     #     LOCATION_ID_KEY: get_room_location_id("Campsite", 37), # Doesn't spawn there, but putting it there and adding spawn locations as requirements
     #     LOCATION_ROOM_KEY: "Campsite",
     #     LOCATION_ITEM_KEY: "Wind-up Key",
