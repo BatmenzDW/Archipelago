@@ -126,11 +126,11 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         ])
 
     for k, v in rooms.items():
-        if world.options.goal_type.value <= 1:
-            if k in [TREASURE_TROVE, GIFT_SHOP] \
-                or (world.options.trophy_sanity == False and k == TROPHY_ROOM):
+        # if world.options.goal_type.value <= 1:
+        #     if k in [TREASURE_TROVE, GIFT_SHOP] \
+        #         or (world.options.trophy_sanity == False and k == TROPHY_ROOM):
 
-                continue
+        #         continue
         
         regions.append(Region(k, world.player, world.multiworld))
 
@@ -154,7 +154,12 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         if world.options.goal_type.value <= 1:
             if k in [TREASURE_TROVE, GIFT_SHOP] \
                 or (world.options.trophy_sanity == False and k == TROPHY_ROOM):
-        
+                room = world.get_region(k)
+                entrance_hall.connect(
+                                    room,
+                                    f"Entrance Hall {k}",
+                                    CanReachPickPosition(k) & Has("Does it never end?"),
+                                )
                 continue
         
         room = world.get_region(k)
@@ -285,13 +290,13 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
                 entrance_hall.connect(
                     room,
                     "Entrance Hall Throne Room",
-                    Or(
-                        And(
-                            CanReachPickPosition(THRONE_ROOM), 
+                    And(
+                        CanReachPickPosition(THRONE_ROOM), 
+                        Or(
+                            can_see_for_ut,
                             CanReachLocation("Floorplan - Throne Room", parent_region_name=ORINDIAN_RUINS)
-                        ), # This is a lie to prevent the Throne Room from being placed early in logic, which was forcing the other routes much later in logic.
-                        can_see_for_ut
-                    ),
+                        )
+                    ), # This is a lie to prevent the Throne Room from being placed early in logic, which was forcing the other routes much later in logic.
                 )
             elif k == ENTRANCE_HALL:
                 continue

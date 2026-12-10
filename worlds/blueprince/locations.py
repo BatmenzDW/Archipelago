@@ -8,7 +8,7 @@ from rule_builder.rules import *
 from BaseClasses import CollectionState, ItemClassification, Location, LocationProgressType, Region, Region
 from worlds.blueprince import world
 from Fill import FillError
-# from .rules import *
+from .rules import *
 
 from .options import GoalType, ItemLogicMode
 
