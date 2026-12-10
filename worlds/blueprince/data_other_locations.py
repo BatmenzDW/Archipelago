@@ -1495,7 +1495,6 @@ doors_walls_and_gates = {
     "Break Basement to Sealed Entrance Wall": {
         LOCATION_ID_KEY: all_areas[SEALED_ENTRANCE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: SEALED_ENTRANCE,
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Only found a hook for one side of sealed entrance
     },
     "Break Weight Room Wall": {
         LOCATION_ID_KEY: all_areas[WEIGHT_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1526,11 +1525,14 @@ doors_walls_and_gates = {
     "Break Precipice Wall": {
         LOCATION_ID_KEY: all_areas[THE_PRECIPICE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: THE_PRECIPICE,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER)
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER),
+        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Not currently hooked on the mod side
     },
     "Break Tunnel Wall": {
         LOCATION_ID_KEY: all_areas[TUNNEL_AREA_PAST_SEALED_DOOR][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: TUNNEL_AREA_PAST_SEALED_DOOR,
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER),
+        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Not currently hooked on the mod side
     },
     "Unlock Basement Door The Foundation": {
         LOCATION_ID_KEY: all_areas[THE_FOUNDATION][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
@@ -1545,7 +1547,7 @@ doors_walls_and_gates = {
     "Unlock Basement Door Tunnel Area": {
         LOCATION_ID_KEY: all_areas[TUNNEL_AREA_PAST_BASEMENT_KEY_DOOR][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: TUNNEL_AREA_PAST_BASEMENT_KEY_DOOR,
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Know how to hook it, but haven't gotten around to it since its so lategame
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY)
     },
     "Solve Tomb Puzzle 1": {
         LOCATION_ID_KEY: all_areas[CATACOMBS][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1554,7 +1556,6 @@ doors_walls_and_gates = {
     "Solve Tomb Puzzle 2": {
         LOCATION_ID_KEY: all_areas[CATACOMBS][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: CATACOMBS,
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Didn't see a hook for the second solution
     },
     "Open the Torch Chamber Shortcut": {
         LOCATION_ID_KEY: all_areas[TORCH_CHAMBER][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
@@ -1563,7 +1564,6 @@ doors_walls_and_gates = {
             CanReachItemLocation(BURNING_GLASS),
             CanReachItemLocation(TORCH)
         ),
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
     },
     "Open Deposit Box 053": {
         LOCATION_ID_KEY: all_areas[VAULT][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
@@ -1605,7 +1605,7 @@ misc_locations = {
             CanReachItemLocation(SLEDGE_HAMMER),
             CanReachItemLocation(MORNING_STAR)
         ),
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Needs a goal past 46 as you need to be able to buy coffers from Gift Shop
     },
     "Gasline Valve - Orchard": {
         LOCATION_ID_KEY: all_areas[APPLE_ORCHARD][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
