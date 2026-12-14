@@ -1,0 +1,233 @@
+{
+  "main": {
+    "id": "ad7dc2832f39b5af",
+    "type": "split",
+    "children": [
+      {
+        "id": "702979dc45f0904b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "18a5a7b4537ff960",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "rooms-and-areas/Vault.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Vault"
+            }
+          },
+          {
+            "id": "b63e5992c3a7c3a8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "knowledge-notes.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "knowledge-notes"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "eec2df89cf6412e2",
+    "type": "split",
+    "children": [
+      {
+        "id": "4e161831a35aec22",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fb7429c96667c92f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "7949a502176da6cc",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "567fc8f1d41ce09d",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 328.5
+  },
+  "right": {
+    "id": "f2948bc6bdef1c55",
+    "type": "split",
+    "children": [
+      {
+        "id": "738a3e24c460cf01",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c594c4a0f9c036f8",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "knowledge-notes.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for knowledge-notes"
+            }
+          },
+          {
+            "id": "abb1ff01a9315618",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "rooms-and-areas/Dormitory.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Dormitory"
+            }
+          },
+          {
+            "id": "8ac8a16ace40cc42",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "47e0ee76bb957fce",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "adfe8669541315c3",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "rooms-and-areas/Dormitory.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Dormitory"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "b63e5992c3a7c3a8",
+  "lastOpenFiles": [
+    "Blue Tents.md",
+    "rooms-and-areas/Precipice.md",
+    "rooms-and-areas/Sanctums.md",
+    "rooms-and-areas/Grounds.md",
+    "rooms-and-areas/Underground.md",
+    "rooms-and-areas/Room 46.md",
+    "rooms-and-areas/Office.md",
+    "rooms-and-areas/Pantry.md",
+    "rooms-and-areas/Attic.md",
+    "rooms-and-areas/Maid's Chamber.md",
+    "puzzles/Natural Order.md",
+    "puzzles/8 Realms.md",
+    "puzzles/CASTLE Cipher.md",
+    "books/A New Clue.md",
+    "books/A New Clue (Manuscript).md",
+    "rooms-and-areas/Vault.md",
+    "rooms-and-areas/Archives.md",
+    "rooms-and-areas/Aquarium.md",
+    "knowledge-notes.md",
+    "rooms-and-areas/Classroom.md",
+    "rooms-and-areas/Mail Room.md",
+    "puzzles/Ascend The Throne.md",
+    "rooms-and-areas/Freezer.md",
+    "rooms-and-areas/Patio.md",
+    "rooms-and-areas/Clocktower.md",
+    "rooms-and-areas/Workshop.md",
+    "books",
+    "puzzles",
+    "rooms-and-areas"
+  ]
+}

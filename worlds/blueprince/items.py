@@ -299,7 +299,33 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
                 return "5 Permanent Steps"
             case "10_permanent_steps":
                 return "10 Permanent Steps"
+            case "1_permanent_dice":
+                return "1 Permanent Dice"
+            case "2_permanent_dice":
+                return "2 Permanent Dice"
+            case "1_permanent_gems":
+                return "1 Permanent Gems"
+            case "2_permanent_gems":
+                return "2 Permanent Gems"
+            case "1_permanent_keys":
+                return "1 Permanent Keys"
+            case "2_permanent_keys":
+                return "2 Permanent Keys"
+            case "1_permanent_luck":
+                return "1 Permanent Luck"
+            case "2_permanent_luck":
+                return "2 Permanent Luck"
+            case "5_permanent_steps":
+                return "5 Permanent Steps"
+            case "10_permanent_steps":
+                return "10 Permanent Steps"
 
+            case "1_steps":
+                return "1 Steps"
+            case "2_steps":
+                return "2 Steps"
+            case "5_steps":
+                return "5 Steps"
             case "1_steps":
                 return "1 Steps"
             case "2_steps":
@@ -395,6 +421,8 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
 
 def create_item_with_correct_classification(world: BluePrinceWorld, name: str) -> BluePrinceItem:
+    if name == world.glitches_item_name:
+        return BluePrinceItem(name, ItemClassification.progression, None, world.player)
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return BluePrinceItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 

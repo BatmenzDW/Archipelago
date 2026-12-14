@@ -1,0 +1,1 @@
+"Academia isn't only found in the mountains of Corarica" -> Corarica = Academic ([[Sigils]])

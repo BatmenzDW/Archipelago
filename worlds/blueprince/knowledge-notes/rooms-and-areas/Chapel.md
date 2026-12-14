@@ -1,0 +1,2 @@
+
+Stained Glass -> [[Tomb]] Puzzle
