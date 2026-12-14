@@ -56,17 +56,18 @@ class BluePrinceWorld(World):
     # "soft"/"glitched" location access fake item for UT
     glitches_item_name = "Does it never end?"
 
-    tracker_world: ClassVar[dict[str, Any]] = {
-        "map_page_folder": "tracker",
-        "map_page_maps": "maps/maps.json",
-        "map_page_locations": "locations/the_grounds.json",
-        "item_page_items": "items/items.json",
-        "item_page_item_layouts": {
-            "name": "Rooms",
-            "items": "Rooms",
-            "cols": 5
-        }
-    }
+    # This defines the map page file locations for ut
+    # tracker_world: ClassVar[dict[str, Any]] = {
+    #     "map_page_folder": "tracker",
+    #     "map_page_maps": "maps/maps.json",
+    #     "map_page_locations": "locations/the_grounds.json",
+    #     "item_page_items": "items/items.json",
+    #     "item_page_item_layouts": {
+    #         "name": "Rooms",
+    #         "items": "Rooms",
+    #         "cols": 5
+    #     }
+    # }
 
     # validate settings early in the generation process
     def generate_early(self) -> None:
@@ -147,11 +148,6 @@ class BluePrinceWorld(World):
 
     # This is for Universal Tracker
     # Allows UT to get the world state without needing the player yaml
-    def interpret_slot_data(self, slot_data: dict[str, Any]):
+    # def interpret_slot_data(self, slot_data: dict[str, Any]):
         
-        pass
-    # This is for Universal Tracker
-    # Allows UT to get the world state without needing the player yaml
-    def interpret_slot_data(self, slot_data: dict[str, Any]):
-        
-        pass
+    #     pass
