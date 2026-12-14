@@ -84,6 +84,8 @@ ITEM_NAME_TO_ID = (
         #
         "Trap End Day": 40501,
         #
+        "Trap Alzara": 40601,
+        #
         # Trash Item from digging. Client may interpret this freely as any of the "trash" items
         #
         "Dug Up Nothing": 50000,
@@ -164,6 +166,8 @@ DEFAULT_ITEM_CLASSIFICATIONS = (
         "Trap Lose Stars 2": ItemClassification.trap,
         "Trap Lose Stars 5": ItemClassification.trap,
         #
+        "Trap Alzara": ItemClassification.trap,
+        #
         "Trap End Day": ItemClassification.trap,
         #
         # Trash Item from digging. Client may interpret this freely as any of the "trash" items
@@ -222,6 +226,9 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
             case "eod_traps":
                 return "Trap End Day"
+
+            case "alzara_traps":
+                return "Trap Alzara"
 
             case "step_traps":
                 if count < 20:
