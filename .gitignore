@@ -203,8 +203,6 @@ _speedups.html
 Thumbs.db
 [Dd]esktop.ini
 
-.obsidian/
-knowledge-notes/
 fuzz.py
 fuzz_output/*
 collect_accessibility_test.py
