@@ -451,7 +451,8 @@ def create_all_items(world: BluePrinceWorld) -> None:
                                                     and (set(rooms[room.name][ROOM_PICK_POSITIONS_KEY]) & ENTRANCE_HALL_DRAFTABLE) 
                                                     and room.name not in [SAUNA, PUMP_ROOM, CLOSET]
                                                     and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
-                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
+                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)
+                                                    and not (world.options.throne_room_prominence.value == 2 and room.name == THRONE_ROOM)]
         world.starting_rooms = world.random.sample(valid_rooms,
             k=world.options.starting_room_amount.value,
         )

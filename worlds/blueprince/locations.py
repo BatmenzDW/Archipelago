@@ -263,11 +263,20 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
 
         if k == "Allowance Token - Outer Entrance Hall Vase" and world.options.enable_obscure_locations != 2:
             if world.options.enable_obscure_locations == 0: continue
-            location_key = k
             locs = get_location_names_with_ids(["Allowance Token - Outer Entrance Hall Vase"])
             world.get_region(v[LOCATION_ROOM_KEY]).add_locations(locs, BluePrinceLocation)
-            locations_to_setup[location_key] = get_location_rule(location_key)
+            locations_to_setup["Allowance Token - Outer Entrance Hall Vase"] = get_location_rule("Allowance Token - Outer Entrance Hall Vase")
             world.get_location("Allowance Token - Outer Entrance Hall Vase").progress_type = LocationProgressType.EXCLUDED
+            continue
+
+        if world.options.throne_room_prominence.value == 2 and k == f"Floorplan - {THRONE_ROOM}":
+            reg = world.get_region(v[LOCATION_ROOM_KEY])
+            loc = BluePrinceLocation(world.player, k, get_location_names_with_ids([k])[k], reg)
+            loc.place_locked_item(world.create_item(THRONE_ROOM))
+
+            reg.locations.append(loc)
+
+            locations_to_setup[k] = get_location_rule(k)
             continue
 
         location_key = k

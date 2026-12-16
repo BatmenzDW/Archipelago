@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import CollectionState, Entrance, Region
 from rule_builder.rules import *
-from .options import TrophySanity
+from .options import ThroneRoomProminence, TrophySanity
 
 from .data_rooms import rooms, core_rooms, classrooms, room_layout_lists
 from .data_items import sanctum_keys
@@ -285,7 +285,15 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
                 entrance_hall.connect(
                     room,
                     "Entrance Hall Throne Room",
-                    CanReachPickPosition(THRONE_ROOM) & CanReachLocation("Floorplan - Throne Room", parent_region_name=ORINDIAN_RUINS), # This is a lie to prevent the Throne Room from being placed early in logic, which was forcing the other routes much later in logic.
+                    And(
+                        CanReachPickPosition(THRONE_ROOM), 
+                        Or(
+                            can_see_for_ut,
+                            CanReachLocation("Floorplan - Throne Room", parent_region_name=ORINDIAN_RUINS), # This is a lie to prevent the Throne Room from being placed early in logic, which was forcing the other routes much later in logic.
+                            options=[OptionFilter(ThroneRoomProminence, ThroneRoomProminence.option_controlled)],
+                            filtered_resolution = True
+                        )
+                    ), 
                 )
             elif k == ENTRANCE_HALL:
                 continue

@@ -29,6 +29,27 @@ class RoomDraftSanity(Toggle):
 
     visibility = Visibility.all
 
+class ThroneRoomProminence(Choice):
+    """
+    This option controls how easy it will be to get Throne Room
+
+    - **option_full_random**: Throne Room will be in the pool like any other room.
+    - **option_controlled**: Throne Room will be in the pool, but generation will consider it as if it were placed at its floorplan. (This is how it worked prior to 0.2.1)
+    - **option_forced**: Throne Room will be placed at its floorplan.
+    """
+
+    display_name = "Throne Room Prominence"
+
+    rich_text_doc = True
+
+    option_full_random = 0
+    option_controlled = 1
+    option_forced = 2
+
+    default = 1
+
+    visibility = Visibility.all
+
 class StandardItemSanity(Toggle):
     """
     This option enables standard item sanity checks.
@@ -52,7 +73,7 @@ class WorkshopSanity(Toggle):
 
     default = False
 
-    visibility = Visibility.all
+    visibility = Visibility.none
 
 class UpgradeDiskSanity(Toggle):
     """
@@ -92,11 +113,23 @@ class SpecialShopSanity(Toggle):
 
 class TrophySanity(Toggle):
     """
+    Not Implemented - Dev Use Only.
     This option enables checks for trophies.
     Trophy sanity requires at least complex item logic.
     """
 
     display_name = "Trophy Sanity"
+
+    default = False
+
+    visibility = Visibility.none
+
+class CostRando(Toggle):
+    """
+    This option randomizes the costs of items in shops.
+    """
+
+    display_name = "Cost Randomizer"
 
     default = False
 
@@ -113,7 +146,7 @@ class LockedTrunkCommonCount(Range):
     display_name = "Common Locked Trunks"
 
     range_start = 0
-    range_end = 100
+    range_end = 46
 
     default = 0
 
@@ -125,7 +158,7 @@ class LockedTrunkRareCount(Range):
     display_name = "Rare Locked Trunks"
 
     range_start = 0
-    range_end = 100
+    range_end = 46
 
     default = 0
 
@@ -137,7 +170,7 @@ class LockedTrunkComplexCount(Range):
     display_name = "Complex Locked Trunks"
 
     range_start = 0
-    range_end = 100
+    range_end = 46
 
     default = 0
 
@@ -153,7 +186,7 @@ class TrunkCounts(OptionCounter):
     rich_text_doc = True
 
     min = 0
-    max = 100
+    max = 46
 
     default = {
         BEDROOM: 1,
@@ -307,6 +340,7 @@ class TrapTypeDistribution(OptionCounter):
     # Tax trap: Loose 10% of your gold.
     # Pickpocket trap: Loose some number of resources
     # Toll trap: Loose 1 gold per room you walk through (everywhere is chapel)
+    # Curse trap: Cursed
 
     default = {
         "freeze_traps": 50,
@@ -493,6 +527,7 @@ class DevTesting(Toggle):
 class BluePrinceOptions(PerGameCommonOptions):
 
     room_draft_sanity: RoomDraftSanity
+    throne_room_prominence: ThroneRoomProminence
     starting_room_amount: StartingRoomAmount
     locked_trunks_common: LockedTrunkCommonCount
     locked_trunks_rare: LockedTrunkRareCount
@@ -508,6 +543,7 @@ class BluePrinceOptions(PerGameCommonOptions):
     key_sanity: KeySanity
     special_shop_sanity: SpecialShopSanity
     trophy_sanity: TrophySanity
+    cost_rando: CostRando
 
     # Extra item options.
     filler_item_distribution: FillerItemDistribution
@@ -535,6 +571,7 @@ option_groups = [
         [
             RoomDraftSanity,
             StartingRoomAmount,
+            ThroneRoomProminence,
             LockedTrunkCommonCount,
             LockedTrunkRareCount,
             LockedTrunkComplexCount,
@@ -547,6 +584,7 @@ option_groups = [
             KeySanity,
             SpecialShopSanity,
             TrophySanity,
+            CostRando,
             EnableObscureLocations
         ],
     ),
@@ -569,6 +607,7 @@ option_presets = {
     "Antechamber Basic": {
         "room_draft_sanity": True,
         "starting_room_amount": StartingRoomAmount.range_start,
+        "throne_room_prominence": ThroneRoomProminence.option_controlled,
         "locked_trunks_common": 0,
         "locked_trunks_rare": 0,
         "locked_trunks_complex": 0,
@@ -583,6 +622,7 @@ option_presets = {
         "key_sanity": False,
         "special_shop_sanity": False,
         "trophy_sanity": False,
+        "cost_rando": False,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
@@ -617,6 +657,7 @@ option_presets = {
     "Room 46 Basic": {
         "room_draft_sanity": True,
         "starting_room_amount": StartingRoomAmount.range_start,
+        "throne_room_prominence": ThroneRoomProminence.option_controlled,
         "locked_trunks_common": 0,
         "locked_trunks_rare": 0,
         "locked_trunks_complex": 0,
@@ -631,6 +672,7 @@ option_presets = {
         "key_sanity": False,
         "special_shop_sanity": False,
         "trophy_sanity": False,
+        "cost_rando": False,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
