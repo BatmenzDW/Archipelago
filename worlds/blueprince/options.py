@@ -124,14 +124,52 @@ class TrophySanity(Toggle):
 
     visibility = Visibility.none
 
-class CostRando(Toggle):
+class CostRando(Choice):
     """
     This option randomizes the costs of items in shops.
+
+    - **option_off**: vanilla prices
+    - **option_shuffle**: shuffles item costs
+    - **option_randomize**: randomizes costs within a certain range
     """
+
+    rich_text_display = True
 
     display_name = "Cost Randomizer"
 
-    default = False
+    option_off = 0
+    option_shuffle = 1
+    option_randomize = 2
+
+    default = 0
+
+    visibility = Visibility.none
+
+class CostMinPercent(Range):
+    """
+    This option sets the lowest percent of base cost an item can be randomized to (minimum 1 gold)
+    """
+
+    display_name = "Cost Minimum Percentage"
+
+    range_start = 1
+    range_end = 99
+
+    default = 50
+
+    visibility = Visibility.none
+
+class CostMaxPercent(Range):
+    """
+    This option sets the highest percent of base cost an item can be randomized to
+    """
+
+    display_name = "Cost Minimum Percentage"
+
+    range_start = 100
+    range_end = 1000
+
+    default = 200
 
     visibility = Visibility.none
 
@@ -546,6 +584,8 @@ class BluePrinceOptions(PerGameCommonOptions):
     special_shop_sanity: SpecialShopSanity
     trophy_sanity: TrophySanity
     cost_rando: CostRando
+    cost_min_percent: CostMinPercent
+    cost_max_percent: CostMaxPercent
 
     # Extra item options.
     filler_item_distribution: FillerItemDistribution
@@ -587,6 +627,8 @@ option_groups = [
             SpecialShopSanity,
             TrophySanity,
             CostRando,
+            CostMinPercent,
+            CostMaxPercent,
             EnableObscureLocations
         ],
     ),
@@ -624,7 +666,7 @@ option_presets = {
         "key_sanity": False,
         "special_shop_sanity": False,
         "trophy_sanity": False,
-        "cost_rando": False,
+        "cost_rando": CostRando.option_off,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
@@ -675,7 +717,7 @@ option_presets = {
         "key_sanity": False,
         "special_shop_sanity": False,
         "trophy_sanity": False,
-        "cost_rando": False,
+        "cost_rando": CostRando.option_off,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
