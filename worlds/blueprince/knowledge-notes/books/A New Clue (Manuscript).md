@@ -1,0 +1,1 @@
+page 7 -> "Swap the king with the rook"

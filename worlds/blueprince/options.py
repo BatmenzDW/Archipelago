@@ -323,8 +323,9 @@ class TrapTypeDistribution(OptionCounter):
 
     - **Freeze Trap**: Freeze items as if the player entered a freezer.
     - **Lose Steps Trap**: Lose between one and five steps.
-    - **Lose Item Trap**: Loose an item as if the player entered the lost and found.
-    - **Lose Stars Trap**: Lose one or more stars
+    - **Lose Item Trap**: Lose an item as if the player entered the lost and found.
+    - **Lose Stars Trap**: Lose one or more stars.
+    - **Alzara Trap**: Watch an Alzara cutscene at the beginning of the next day without the option to skip.
     - **End Day Trap**: End the day immediately.
 
     Setting the trap with a number will remove that many specifically.
@@ -355,6 +356,7 @@ class TrapTypeDistribution(OptionCounter):
         "star_traps_1": 0,
         "star_traps_2": 0,
         "star_traps_5": 0,
+        "alzara_traps": 0,
         "eod_traps": 50,
     }
 
@@ -638,6 +640,7 @@ option_presets = {
         },
         "trap_type_distribution": {
             "eod_traps": 50,
+            "alzara_traps": 50,
             "freeze_traps": 50,
             "item_traps": 50,
             "step_traps": 50,
@@ -688,6 +691,7 @@ option_presets = {
         },
         "trap_type_distribution": {
             "eod_traps": 50,
+            "alzara_traps": 50,
             "freeze_traps": 50,
             "item_traps": 50,
             "step_traps": 50,

@@ -126,11 +126,11 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         ])
 
     for k, v in rooms.items():
-        if world.options.goal_type.value <= 1:
-            if k in [TREASURE_TROVE, GIFT_SHOP] \
-                or (world.options.trophy_sanity == False and k == TROPHY_ROOM):
+        # if world.options.goal_type.value <= 1:
+        #     if k in [TREASURE_TROVE, GIFT_SHOP] \
+        #         or (world.options.trophy_sanity == False and k == TROPHY_ROOM):
 
-                continue
+        #         continue
         
         regions.append(Region(k, world.player, world.multiworld))
 
@@ -154,7 +154,12 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         if world.options.goal_type.value <= 1:
             if k in [TREASURE_TROVE, GIFT_SHOP] \
                 or (world.options.trophy_sanity == False and k == TROPHY_ROOM):
-        
+                room = world.get_region(k)
+                entrance_hall.connect(
+                                    room,
+                                    f"Entrance Hall {k}",
+                                    CanReachPickPosition(k) & Has("Does it never end?"),
+                                )
                 continue
         
         room = world.get_region(k)
@@ -518,7 +523,13 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
     tunnel_area_entrance.connect(
         tunnel_area_post_crates,
         "Tunnel Area Entrance To Tunnel Area Post Crates",
-        AdvancedExperimentRule(force=True)
+        And(
+            AdvancedExperimentRule(force=True),
+            Or(
+                CanReachItemLocation(BURNING_GLASS, parent_region_name=WORKSHOP),
+                CanReachItemLocation(TORCH, parent_region_name=THE_ARMORY),
+            ),
+        ),        
     )
     tunnel_area_post_crates.connect(
         tunnel_area_post_normal_locked_door,
@@ -548,10 +559,6 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         tunnel_area_post_red_door.connect(
             tunnel_area_post_candle_door,
             "Tunnel Area Post Red Door to Tunnel Area Post Candle Door",
-            Or(
-                CanReachItemLocation(BURNING_GLASS, parent_region_name=WORKSHOP),
-                CanReachItemLocation(TORCH, parent_region_name=THE_ARMORY),
-            ),
         )
         tunnel_area_post_candle_door.connect(
             tunnel_area_post_sealed_door,
@@ -565,7 +572,7 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         tunnel_area_post_sealed_door.connect(
             tunnel_area_post_blue_door,
             "Tunnel Area Post Sealed Door to Tunnel Area Post Blue Door",
-            lambda state: state.has("Blue Door Access", world.player),
+            Has("Blue Door Access"),
             # No item called blue door access RN.
         )
 

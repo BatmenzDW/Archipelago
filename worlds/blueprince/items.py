@@ -84,6 +84,8 @@ ITEM_NAME_TO_ID = (
         #
         "Trap End Day": 40501,
         #
+        "Trap Alzara": 40601,
+        #
         # Trash Item from digging. Client may interpret this freely as any of the "trash" items
         #
         "Dug Up Nothing": 50000,
@@ -164,6 +166,8 @@ DEFAULT_ITEM_CLASSIFICATIONS = (
         "Trap Lose Stars 2": ItemClassification.trap,
         "Trap Lose Stars 5": ItemClassification.trap,
         #
+        "Trap Alzara": ItemClassification.trap,
+        #
         "Trap End Day": ItemClassification.trap,
         #
         # Trash Item from digging. Client may interpret this freely as any of the "trash" items
@@ -222,6 +226,9 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
             case "eod_traps":
                 return "Trap End Day"
+
+            case "alzara_traps":
+                return "Trap Alzara"
 
             case "step_traps":
                 if count < 20:
@@ -299,7 +306,33 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
                 return "5 Permanent Steps"
             case "10_permanent_steps":
                 return "10 Permanent Steps"
+            case "1_permanent_dice":
+                return "1 Permanent Dice"
+            case "2_permanent_dice":
+                return "2 Permanent Dice"
+            case "1_permanent_gems":
+                return "1 Permanent Gems"
+            case "2_permanent_gems":
+                return "2 Permanent Gems"
+            case "1_permanent_keys":
+                return "1 Permanent Keys"
+            case "2_permanent_keys":
+                return "2 Permanent Keys"
+            case "1_permanent_luck":
+                return "1 Permanent Luck"
+            case "2_permanent_luck":
+                return "2 Permanent Luck"
+            case "5_permanent_steps":
+                return "5 Permanent Steps"
+            case "10_permanent_steps":
+                return "10 Permanent Steps"
 
+            case "1_steps":
+                return "1 Steps"
+            case "2_steps":
+                return "2 Steps"
+            case "5_steps":
+                return "5 Steps"
             case "1_steps":
                 return "1 Steps"
             case "2_steps":
@@ -395,6 +428,8 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
 
 def create_item_with_correct_classification(world: BluePrinceWorld, name: str) -> BluePrinceItem:
+    if name == world.glitches_item_name:
+        return BluePrinceItem(name, ItemClassification.progression, None, world.player)
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return BluePrinceItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
