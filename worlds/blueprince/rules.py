@@ -27,6 +27,10 @@ def set_all_rules(world: BluePrinceWorld) -> None:
 
     set_completion_condition(world)
 
+    if world.options.cost_rando.value == 1:
+        shuffle_costs(world)
+    elif world.options.cost_rando.value == 2:
+        randomize_costs(world)
 
 def set_completion_condition(world: BluePrinceWorld) -> None:
 
@@ -589,7 +593,7 @@ class BluePrinceState(LogicMixin):
 
 def _get_cost_lookup() -> dict[str, int]:
     from .data_other_locations import locations
-    return {k: v for _, prices in locations for k, v in prices[LOCATION_SHOP_COST] if LOCATION_SHOP_COST in prices and (IMPLEMENTATION_STATUS not in prices or prices[IMPLEMENTATION_STATUS] != NOT_IMPLEMENTED)}
+    return {k: v for _, prices in locations.items() if LOCATION_SHOP_COST in prices for k, v in prices[LOCATION_SHOP_COST].items() if IMPLEMENTATION_STATUS not in prices or prices[IMPLEMENTATION_STATUS] != NOT_IMPLEMENTED}
 
 def _get_item_cost(shop_item_key: str) -> int:
     from .data_other_locations import locations

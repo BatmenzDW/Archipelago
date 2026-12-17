@@ -30,6 +30,7 @@ trophies = {
     "Trophy of Wealth": {
         LOCATION_ID_KEY: all_areas[SHOWROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: SHOWROOM,
+        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
         LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("Trophy of Wealth"), 
         LOCATION_SHOP_COST: {f"{SHOWROOM} - Trophy of Wealth": 300} # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom.
         # Will need to be reworked with cost rando to be the cost + the min cost to buy out showroom
