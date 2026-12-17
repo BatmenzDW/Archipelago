@@ -145,6 +145,7 @@ class BluePrinceWorld(World):
         )
         slot_data["starting_rooms"] = [room.name for room in self.starting_rooms]
         slot_data["shop_item_prices"] = self.shop_item_prices
+        slot_data["dares"] = self.dares
         slot_data["world_version"] = self.world_version
         return slot_data
 

@@ -111,6 +111,8 @@ LOCATION_ROOM_KEY = "location_room"
 LOCATION_ITEM_KEY = "location_item"
 LOCATION_SANITY_TYPE_KEY = "sanity_type"
 
+LOCATION_SHOP_COST = "location_shop_cost"
+
 #####################
 # CONTROL CONSTANTS #
 #####################

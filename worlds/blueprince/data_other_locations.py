@@ -30,7 +30,9 @@ trophies = {
     "Trophy of Wealth": {
         LOCATION_ID_KEY: all_areas[SHOWROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: SHOWROOM,
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(300), # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("Trophy of Wealth"), 
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - Trophy of Wealth": 300} # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom.
+        # Will need to be reworked with cost rando to be the cost + the min cost to buy out showroom
     },
     "Inheritance Trophy": {
         LOCATION_ID_KEY: all_areas[ROOM_46][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -381,6 +383,8 @@ bookshop_items = {
         LOCATION_ROOM_KEY: BOOKSHOP,
         NONSANITY_LOCATION_KEY: HISTORY_OF_ORINDIA_1ST_ED,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        LOCATION_RULE_SIMPLE_COMMON: HasCoins(f"{BOOKSHOP} - The History of Orindia (1st ed.)"),
+        LOCATION_SHOP_COST: {f"{BOOKSHOP} - The History of Orindia (1st ed.)": 20}
     },
     "Bookshop - A New Clue": {
         LOCATION_ID_KEY: all_areas[BOOKSHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
@@ -550,9 +554,10 @@ standard_item_pickup = {
                 CanReachRegion(DEN), 
                 CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)])
             ),
-            other_children= TrunkRule() | AdvancedExperimentRule() | CommissaryRule(COMPASS, 6) |
+            other_children= TrunkRule() | AdvancedExperimentRule() | CommissaryRule(COMPASS) |
                 UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_TERRACE)
         ),
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {COMPASS}": 6}
         
     },
     "First Pickup - COUPON BOOK": {
@@ -703,9 +708,9 @@ standard_item_pickup = {
                 CanReachRegion(DEN), 
                 CanReachRegion(DRAWING_ROOM),
             ),
-            other_children= CarTrunkRule() | AdvancedExperimentRule() | CommissaryRule(MAGNIFYING_GLASS, 4) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER)
+            other_children= CarTrunkRule() | AdvancedExperimentRule() | CommissaryRule(MAGNIFYING_GLASS) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER)
         ),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {MAGNIFYING_GLASS}": 4}
     },
     "First Pickup - METAL DETECTOR": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 12, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -733,9 +738,9 @@ standard_item_pickup = {
                 CanReachRegion(GARAGE), 
                 CanReachRegion(BOILER_ROOM)
             ),
-            other_children= AdvancedExperimentRule() | CommissaryRule(METAL_DETECTOR, 10) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA)
+            other_children= AdvancedExperimentRule() | CommissaryRule(METAL_DETECTOR) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA)
         ),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {METAL_DETECTOR}": 10}
     },
     "First Pickup - REPELLENT": {
         LOCATION_ID_KEY: all_areas[LOST_AND_FOUND][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
@@ -763,9 +768,9 @@ standard_item_pickup = {
                 ]]
             ),
             rare_children=CanReachRegion(GARAGE),
-            other_children= AdvancedExperimentRule() | CommissaryRule(RUNNING_SHOES, 8) | UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS)
+            other_children= AdvancedExperimentRule() | CommissaryRule(RUNNING_SHOES) | UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS)
         ),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {RUNNING_SHOES}": 8}
     },
     "First Pickup - SALT SHAKER": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 15, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -785,9 +790,9 @@ standard_item_pickup = {
                 CanReachRegion(PANTRY), 
                 CanReachRegion(KITCHEN)
             ),
-            other_children= AdvancedExperimentRule() | CommissaryRule(SALT_SHAKER, 5) |TradingPostRule(SALT_SHAKER) | SpiralOfStarsRule()
+            other_children= AdvancedExperimentRule() | CommissaryRule(SALT_SHAKER) |TradingPostRule(SALT_SHAKER) | SpiralOfStarsRule()
         ),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {SALT_SHAKER}": 5}
     },
     "First Pickup - SHOVEL": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 16, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -825,10 +830,10 @@ standard_item_pickup = {
                 ]],
                 CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)]),
             ),
-            other_children= TradingPostRule(SHOVEL) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SHOVEL, 6) | # Also from AdvancedExperimentRule, but that requires SHOVEL
+            other_children= TradingPostRule(SHOVEL) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SHOVEL) | # Also from AdvancedExperimentRule, but that requires SHOVEL
             UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_GREENROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_PATIO) | UpgradedRoomRule(SPARE_ROOM, SPARE_VERANDA) | UpgradedRoomRule(SPARE_ROOM, SPARE_TERRACE)
         ),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {SHOVEL}": 6}
     },
     "First Pickup - SLEDGE HAMMER": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 17, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -859,10 +864,10 @@ standard_item_pickup = {
                 ]],
                 CanReachRegion(TROPHY_ROOM, options=[OptionFilter(TrophySanity, True)])
             ),
-            other_children= AdvancedExperimentRule() | TradingPostRule(SLEDGE_HAMMER) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SLEDGE_HAMMER, 8) |
+            other_children= AdvancedExperimentRule() | TradingPostRule(SLEDGE_HAMMER) | SpiralOfStarsRule() | And(ShelteredRule(), CanReachRegion(FURNACE)) | CommissaryRule(SLEDGE_HAMMER) |
                 UpgradedRoomRule(MAIL_ROOM, FREIGHT_MAIL) | UpgradedRoomRule(SPARE_ROOM, SPARE_FOYER) | UpgradedRoomRule(SPARE_ROOM, "Spare Hall")
         ),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {SLEDGE_HAMMER}": 8}
     },
     "First Pickup - SLEEPING MASK": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 18, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -878,9 +883,9 @@ standard_item_pickup = {
                 WALK_IN_CLOSET,
                 # MAIL_ROOM, # Packages # Freight Shipping would be problematic
             ]]
-        ) | AdvancedExperimentRule() | SpiralOfStarsRule() | CommissaryRule(SLEEPING_MASK, 8) |
+        ) | AdvancedExperimentRule() | SpiralOfStarsRule() | CommissaryRule(SLEEPING_MASK) |
         UpgradedRoomRule(SPARE_ROOM, HER_LADYSHIPS_SPARE_ROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_MASTER_BEDROOM) | UpgradedRoomRule(SPARE_ROOM, SPARE_SERVANTS_QUARTERS),
-        
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - {SLEEPING_MASK}": 8}
     },
     "First Pickup - STOPWATCH": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 19, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -1094,43 +1099,43 @@ showroom_item_pickup = {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 40, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         # LOCATION_ITEM_KEY: "CHRONOGRAPH",
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(30) | SpiralOfStarsRule(),
-        
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("CHRONOGRAPH") | SpiralOfStarsRule(),
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - CHRONOGRAPH": 30}
     },
     "First Pickup - EMERALD BRACELET": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 41, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         # LOCATION_ITEM_KEY: "EMERALD BRACELET",
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(60) | SpiralOfStarsRule(),
-        
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("EMERALD BRACELET") | SpiralOfStarsRule(),
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - EMERALD BRACELET": 60}
     },
     "First Pickup - MASTER KEY": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 42, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         # LOCATION_ITEM_KEY: "MASTER KEY",
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(80) | SpiralOfStarsRule(),
-        
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("MASTER KEY") | SpiralOfStarsRule(),
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - MASTER KEY": 80}
     },
     "First Pickup - MOON PENDANT": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 43, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         # LOCATION_ITEM_KEY: "MOON PENDANT",
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(20) | SpiralOfStarsRule(),
-        
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("MOON PENDANT") | SpiralOfStarsRule(),
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - MOON PENDANT": 20}
     },
     "First Pickup - ORNATE COMPASS": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 44, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         # LOCATION_ITEM_KEY: "ORNATE COMPASS",
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(50) | SpiralOfStarsRule(),
-        
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("ORNATE COMPASS") | SpiralOfStarsRule(),
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - ORNATE COMPASS": 50}
     },
     "First Pickup - SILVER SPOON": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 45, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
         LOCATION_ROOM_KEY: CAMPSITE,
         # LOCATION_ITEM_KEY: "SILVER SPOON",
-        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule(30) | SpiralOfStarsRule(),
-        
+        LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("SILVER SPOON") | SpiralOfStarsRule(),
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - SILVER SPOON": 30}
     },
 }
 
@@ -1149,7 +1154,7 @@ unique_item_pickup = {
             Or(
                 CanReachItemLocation(SLEDGE_HAMMER), CanReachItemLocation(MORNING_STAR)
             ),
-            CanReachRegion(GIFT_SHOP)
+            CanReachRegion(GIFT_SHOP) # Remove this dependency one gift shop items are implemented
         ),
     },
     "First Pickup - DIARY KEY": {
@@ -1171,7 +1176,9 @@ unique_item_pickup = {
         LOCATION_ID_KEY: all_areas[DINING_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: DINING_ROOM,
         LOCATION_ITEM_KEY: LUNCH_BOX,
-        LOCATION_RULE_SIMPLE_COMMON: And(CanReachRegion(GIFT_SHOP), HasCoins(15)),
+        LOCATION_RULE_SIMPLE_COMMON: And(CanReachRegion(GIFT_SHOP), HasCoins(f"{GIFT_SHOP} - {LUNCH_BOX}")),
+        # Remove gift shop dependency once gift shop items are implemented
+        LOCATION_SHOP_COST: {f"{GIFT_SHOP} - {LUNCH_BOX}": 15}
     },
     "First Pickup - MICROCHIP 1": {
         LOCATION_ID_KEY: all_areas[WEST_PATH][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1316,7 +1323,8 @@ upgrade_disks = {
         LOCATION_ID_KEY: all_areas[COMMISSARY][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: COMMISSARY,
         LOCATION_ITEM_KEY: UPGRADE_DISK_COMMISSARY,
-        LOCATION_RULE_SIMPLE_COMMON: CommissaryRule("Upgrade Disk - Commissary", 15)
+        LOCATION_RULE_SIMPLE_COMMON: CommissaryRule("Upgrade Disk"),
+        LOCATION_SHOP_COST: {f"{COMMISSARY} - Upgrade Disk": 15}
     },
     "Upgrade Disk - Garage": {
         LOCATION_ID_KEY: all_areas[GARAGE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1399,7 +1407,13 @@ upgrade_disks = {
                     MASTER_KEY,
                 ]
             ], options=[OptionFilter(SpecialShopSanity, True)]),
-            ShowroomRule(50, options=[OptionFilter(SpecialShopSanity, False)]),
+            Or(*[
+                ShowroomRule(x) for x in [
+                    ORNATE_COMPASS,
+                    EMERALD_BRACELET,
+                    MASTER_KEY,
+                ]
+            ], options=[OptionFilter(SpecialShopSanity, False)]),
             And(
                 CanReachItemLocation(CURSED_EFFIGY),
                 CanReachItemLocation("Moon Pendant"),

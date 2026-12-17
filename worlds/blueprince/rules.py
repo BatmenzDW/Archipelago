@@ -27,6 +27,7 @@ def set_all_rules(world: BluePrinceWorld) -> None:
 
     set_completion_condition(world)
 
+
 def set_completion_condition(world: BluePrinceWorld) -> None:
 
     world.set_completion_rule(Has("Victory"))
@@ -586,19 +587,56 @@ class BluePrinceState(LogicMixin):
         new_state.has_coins_lock = dict(self.has_coins_lock) # type: ignore
         return new_state
 
+def _get_cost_lookup() -> dict[str, int]:
+    from .data_other_locations import locations
+    return {k: v for _, prices in locations for k, v in prices[LOCATION_SHOP_COST] if LOCATION_SHOP_COST in prices and (IMPLEMENTATION_STATUS not in prices or prices[IMPLEMENTATION_STATUS] != NOT_IMPLEMENTED)}
+
+def _get_item_cost(shop_item_key: str) -> int:
+    from .data_other_locations import locations
+    for _, prices in locations.items(): 
+        if LOCATION_SHOP_COST not in prices:
+            continue
+        
+        for k, v in prices[LOCATION_SHOP_COST].items():
+            if k == shop_item_key:
+                return v
+    
+    raise KeyError(f"{shop_item_key} not found as a shop key for any location.")
+
+def shuffle_costs(world: BluePrinceWorld):
+    cost_lookup = _get_cost_lookup()
+    items = list(cost_lookup.keys())
+    costs = list(cost_lookup.values())
+    world.random.shuffle(costs)
+
+    for i in range(len(items)):
+        cost_lookup[items[i]] = costs[i]
+
+    world.shop_item_prices = cost_lookup
+
+def randomize_costs(world: BluePrinceWorld):
+    cost_lookup = _get_cost_lookup()
+    min_perc, max_perc = world.options.cost_min_percent.value, world.options.cost_max_percent.value
+
+    for k, cost in cost_lookup.items():
+        mult = world.random.randint(min_perc, max_perc) / 100
+        cost_lookup[k] = int(mult * cost)
+    
+    world.shop_item_prices = cost_lookup
+
 @dataclasses.dataclass()
 class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player has access to a certain amount of coins.
     """
-    amount: int
+    shop_item_key: str
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
-        return self.Resolved(self.amount, lategame=world.options.goal_type.value > 1, complex=world.options.item_logic_mode.value >= 2, workshop=world.options.workshop_sanity.value == 1, player=world.player)
+        return self.Resolved(self.shop_item_key, lategame=world.options.goal_type.value > 1, complex=world.options.item_logic_mode.value >= 2, workshop=world.options.workshop_sanity.value == 1, player=world.player)
 
     class Resolved(Rule.Resolved):
-        amount: int
+        shop_item_key: str
         lategame: bool = False
         complex: bool = False
         workshop: bool = False
@@ -607,12 +645,12 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         def _evaluate(self, state: CollectionState) -> bool:
             if state.has_coins_lock.get(self.player, False): # type: ignore
                 return False
-            
+
             state.has_coins_lock[self.player] = True # type: ignore
             coins = self.calculate_reachable_coins(state)
             state.has_coins_lock[self.player] = False # type: ignore
 
-            return coins >= self.amount
+            return coins >= _get_item_cost(self.shop_item_key)
 
         @override
         def __str__(self) -> str:
@@ -625,8 +663,8 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
                 coins = self.calculate_reachable_coins(state, log_sources=True)
 
             if state is not None and self._evaluate(state):
-                return f"Reachable coins: {coins} / {self.amount}. Sources: {coin_sources} (sufficient)"
-            return f"Reachable coins: {coins} / {self.amount}. Sources: {coin_sources} (insufficient), has_coins_lock: {state.has_coins_lock.get(self.player, False) if state else False}" # type: ignore
+                return f"Reachable coins: {coins} / {_get_item_cost(self.shop_item_key)}. Sources: {coin_sources} (sufficient)"
+            return f"Reachable coins: {coins} / {_get_item_cost(shop_item_key)}. Sources: {coin_sources} (insufficient), has_coins_lock: {state.has_coins_lock.get(self.player, False) if state else False}" # type: ignore
 
         @override
         def explain_json(self, state: CollectionState | None = None) -> list[JSONMessagePart]:
@@ -634,9 +672,9 @@ class HasCoins(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
             if state is not None:
                 coins = self.calculate_reachable_coins(state, log_sources=True)
 
-            res : list[JSONMessagePart] = [{"type": "text", "text": f"Reachable coins: {coins} / {self.amount}. Sources: {coin_sources}"}]
+            res : list[JSONMessagePart] = [{"type": "text", "text": f"Reachable coins: {coins} / {_get_item_cost(self.shop_item_key)}. Sources: {coin_sources}"}]
 
-            if coins >= self.amount:
+            if coins >= _get_item_cost(self.shop_item_key):
                 res.append({"type": "text", "text": " (sufficient)"})
             else:
                 res.append({"type": "text", "text": " (insufficient)"})
@@ -721,12 +759,12 @@ class ShowroomRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if the player can get money to buy items from the Showroom.
     """
-    amount: int
+    item : str
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
         return (
-            CanReachRegion(SHOWROOM) & HasCoins(self.amount)
+            CanReachRegion(SHOWROOM) & HasCoins(f"{SHOWROOM} - {self.item}")
         ).resolve(world)
 
 @dataclasses.dataclass()
@@ -1105,7 +1143,6 @@ class CommissaryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
 
     item: str
-    cost: int
 
     @override
     def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
@@ -1125,7 +1162,7 @@ class CommissaryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
             for select in selections.values():
                 rule &= Or(*[CanReachItemLocation(s) for s in select])
 
-            return And(HasCoins(self.cost), rule).resolve(world)
+            return And(HasCoins(f"Commissary - {self.item}"), rule).resolve(world)
         
         prev_commissary.add(self.item)
         rule = False_()
@@ -1146,7 +1183,7 @@ class CommissaryRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         
         prev_commissary.remove(self.item)
         
-        return And(HasCoins(self.cost), rule).resolve(world)
+        return And(HasCoins(f"Commissary - {self.item}"), rule).resolve(world)
 
 @dataclasses.dataclass()
 class SeenRule(Rule["BluePrinceWorld"], game="Blue Prince"):
