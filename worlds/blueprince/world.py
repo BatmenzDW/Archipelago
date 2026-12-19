@@ -45,14 +45,14 @@ class BluePrinceWorld(World):
     # We will have to rework this when we add dare mode
     origin_region_name = CAMPSITE
 
-    starting_rooms = []  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
-    shop_item_prices = {} # populated in ??? if cost_rando is on, otherwise remains empty and unused
+    starting_rooms : List  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
+    shop_item_prices : dict[str, int] # populated in ??? if cost_rando is on, otherwise remains empty and unused
 
     item_name_groups = ITEMS_BY_GROUPS
     location_name_groups = LOCATIONS_BY_GROUPS
 
     # Dares for dares mode
-    dares : Set[str] = set()
+    dares : Set[str]
 
     # "soft"/"glitched" location access fake item for UT
     glitches_item_name = "Does it never end?"
