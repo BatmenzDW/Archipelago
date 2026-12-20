@@ -46,7 +46,8 @@ class BluePrinceWorld(World):
     origin_region_name = CAMPSITE
 
     starting_rooms : List  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
-    shop_item_prices : dict[str, int] # populated in ??? if cost_rando is on, otherwise remains empty and unused
+    shop_item_prices : dict[str, int] # populated in rules.py based on CostRando option
+    morajai_box_color_codes : dict[str, str] # populated in rules.py based on MoraJaiRando option
 
     item_name_groups = ITEMS_BY_GROUPS
     location_name_groups = LOCATIONS_BY_GROUPS
@@ -145,6 +146,7 @@ class BluePrinceWorld(World):
         )
         slot_data["starting_rooms"] = [room.name for room in self.starting_rooms]
         slot_data["shop_item_prices"] = self.shop_item_prices
+        slot_data["mora_jai_box_color_codes"] = self.morajai_box_color_codes
         slot_data["dares"] = self.dares
         slot_data["world_version"] = self.world_version
         return slot_data

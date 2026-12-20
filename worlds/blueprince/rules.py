@@ -32,6 +32,12 @@ def set_all_rules(world: BluePrinceWorld) -> None:
     elif world.options.cost_rando.value == 2:
         randomize_costs(world)
 
+    from . import morajai_randomizer
+    if world.options.mora_jai_rando.value == 1:
+        morajai_randomizer.shuffle_vanilla_puzzles(world)
+    elif world.options.mora_jai_rando.value == 2:
+        morajai_randomizer.randomize_morajai_puzzles(world)
+
 def set_completion_condition(world: BluePrinceWorld) -> None:
 
     world.set_completion_rule(Has("Victory"))
@@ -1198,25 +1204,25 @@ class SeenRule(Rule["BluePrinceWorld"], game="Blue Prince"):
     normal_children: NestedRule["BluePrinceWorld"]
     """The normal children rules this rule's logic is based on"""
 
-    rare_children: NestedRule["BluePrinceWorld"]
+    rare_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None
     """The rare children rules this rule's logic is based on"""
 
-    complex_children: NestedRule["BluePrinceWorld"]
+    complex_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None
     """The complex children rules this rule's logic is based on"""
 
-    extreme_children: NestedRule["BluePrinceWorld"]
+    extreme_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None
     """The extreme children rules this rule's logic is based on"""
 
-    other_children: NestedRule["BluePrinceWorld"]
+    other_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None
     """Any other children rules this rule's logic is based on, will be treated as normal"""
 
     def __init__(
         self,
         normal_children: NestedRule["BluePrinceWorld"],
-        rare_children: NestedRule["BluePrinceWorld"] = None,
-        complex_children: NestedRule["BluePrinceWorld"] = None,
-        extreme_children: NestedRule["BluePrinceWorld"] = None,
-        other_children: NestedRule["BluePrinceWorld"] = None,
+        rare_children: NestedRule["BluePrinceWorld"] | None = None,
+        complex_children: NestedRule["BluePrinceWorld"] | None = None,
+        extreme_children: NestedRule["BluePrinceWorld"] | None = None,
+        other_children: NestedRule["BluePrinceWorld"] | None = None,
         options: Iterable[OptionFilter] = (),
         filtered_resolution: bool = False,
     ) -> None:
@@ -1247,19 +1253,19 @@ class SeenRule(Rule["BluePrinceWorld"], game="Blue Prince"):
         seen = And(
             can_see_for_ut,
             Or(
-                Filtered(self.rare_children, options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_complex], operator="in")]),
-                Filtered(self.complex_children, options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]),
-                Filtered(self.extreme_children, options=[OptionFilter(ItemLogicMode, ItemLogicMode.option_extreme, operator="ne")])
+                Filtered(self.rare_children if self.rare_children is not None else False_(), options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_complex], operator="in")]),
+                Filtered(self.complex_children if self.complex_children is not None else False_(), options=[OptionFilter(ItemLogicMode, [ItemLogicMode.option_default, ItemLogicMode.option_rare], operator="in")]),
+                Filtered(self.extreme_children if self.extreme_children is not None else False_(), options=[OptionFilter(ItemLogicMode, ItemLogicMode.option_extreme, operator="ne")])
             )
         )
 
         rule = Or(
             seen,
             self.normal_children,
-            self.other_children,
-            Filtered(self.rare_children, options=rare_logic_filter),
-            Filtered(self.complex_children, options=complex_logic_filter),
-            Filtered(self.extreme_children, options=extreme_logic_filter),
+            self.other_children if self.other_children is not None else False_(),
+            Filtered(self.rare_children if self.rare_children is not None else False_(), options=rare_logic_filter),
+            Filtered(self.complex_children if self.complex_children is not None else False_(), options=complex_logic_filter),
+            Filtered(self.extreme_children if self.extreme_children is not None else False_(), options=extreme_logic_filter),
         )
         
         return rule.resolve(world)
