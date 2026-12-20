@@ -432,7 +432,6 @@ standard_item_pickup = {
                 *[CanReachRegion(region) for region in [
                     ATTIC,
                     ARCHIVES,
-                    COURTYARD,
                     LABORATORY,
                     MAIL_ROOM,
                     PATIO,
