@@ -173,6 +173,27 @@ class CostMaxPercent(Range):
 
     visibility = Visibility.none
 
+class MoraJaiRando(Choice):
+    """
+    This option randomizes the MoraJai boxes.
+
+    - **option_off**: vanilla puzzles
+    - **option_shuffle**: shuffles the puzzles
+    - **option_randomize**: generates random puzzles
+    """
+
+    rich_text_display = True
+
+    display_name = "Mora Jai Box Randomizer"
+
+    option_off = 0
+    option_shuffle = 1
+    option_randomize = 2
+
+    default = 0
+
+    visibility = Visibility.none
+
 # TODO-2 Crate Sanity?
 # TODO-2 Document full list of potential checks/locations posted in blue prince thread.
 
@@ -598,6 +619,7 @@ class BluePrinceOptions(PerGameCommonOptions):
     cost_rando: CostRando
     cost_min_percent: CostMinPercent
     cost_max_percent: CostMaxPercent
+    mora_jai_rando: MoraJaiRando
 
     # Extra item options.
     filler_item_distribution: FillerItemDistribution
@@ -642,6 +664,7 @@ option_groups = [
             CostRando,
             CostMinPercent,
             CostMaxPercent,
+            MoraJaiRando,
             EnableObscureLocations
         ],
     ),
@@ -680,6 +703,7 @@ option_presets = {
         "special_shop_sanity": False,
         "trophy_sanity": False,
         "cost_rando": CostRando.option_off,
+        "mora_jai_rando": MoraJaiRando.default,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
@@ -731,6 +755,7 @@ option_presets = {
         "special_shop_sanity": False,
         "trophy_sanity": False,
         "cost_rando": CostRando.option_off,
+        "mora_jai_rando": MoraJaiRando.default,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
