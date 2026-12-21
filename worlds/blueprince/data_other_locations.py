@@ -5,7 +5,7 @@ from .constants import *
 from .data_rooms import rooms, core_rooms, classrooms, room_layout_lists, all_areas
 from .data_items import *
 from .rules import CanReachItemLocation, CanReachRegionsFromList, ShowroomRule, CanReachAllLocations, SeenRule, MechanariumDoorRule,  DarkRoomRule, CarTrunkRule, AdvancedExperimentRule, TradingPostRule, UpgradedRoomRule, DigSpotRule, LavatoryRule, TrunkRule, CommissaryRule, SpiralOfStarsRule, ShelteredRule, PlanetariumRule, complex_logic_filter, HasCoins, ComboItemRule, rare_logic_filter, SledgeHammerNotFromToolshedRule
-from .options import GoalType, TrophySanity, SpecialShopSanity
+from .options import GoalType, TrophySanity, SpecialShopSanity, SanctumsShuffled
 
 directory_rooms = [x for x in rooms if x not in core_rooms and x not in [SECRET_GARDEN, ROOM_8] and x not in classrooms] + ["Progressive Classroom"]
 
@@ -30,7 +30,7 @@ trophies = {
     "Trophy of Wealth": {
         LOCATION_ID_KEY: all_areas[SHOWROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: SHOWROOM,
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        # IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
         LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("Trophy of Wealth"), 
         LOCATION_SHOP_COST: {f"{SHOWROOM} - Trophy of Wealth": 300} # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom.
         # Will need to be reworked with cost rando to be the cost + the min cost to buy out showroom
@@ -59,7 +59,7 @@ trophies = {
     "Trophy of Sigils": {
         LOCATION_ID_KEY: all_areas[ENTRANCE_HALL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
         LOCATION_ROOM_KEY: ENTRANCE_HALL,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(ORINDA_ARIES_SANCTUM) & CanReachRegion(FENN_ARIES_SANCTUM) & CanReachRegion(ARCH_ARIES_SANCTUM) & CanReachRegion(ERAJA_SANCTUM) & CanReachRegion(CORARICA_SANCTUM) & CanReachRegion(MORA_JAI_SANCTUM) & CanReachRegion(VERRA_SANCTUM) & CanReachRegion(NUANCE_SANCTUM),
+        LOCATION_RULE_SIMPLE_COMMON: Filtered(CanReachAllLocations(*[f"Sanctum Solve - {s}" for s in SANCTUMS]), options=[OptionFilter(SanctumsShuffled, True)]) | Filtered(CanReachAllLocations(*[f"Sanctum Solve - Sanctum {i+1}" for i in range(8)]), options=[OptionFilter(SanctumsShuffled, False)]),
     },
     "Diploma Trophy": {
         LOCATION_ID_KEY: all_areas[ENTRANCE_HALL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3,
@@ -202,41 +202,57 @@ mora_jai_boxes = {
         LOCATION_ID_KEY: all_areas[ARCH_ARIES_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ARCH_ARIES_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Corarica Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[CORARICA_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: CORARICA_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Eraja Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[ERAJA_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ERAJA_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Fenn Aries Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[FENN_ARIES_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: FENN_ARIES_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Mora Jai Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[MORA_JAI_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: MORA_JAI_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Orinda Aries Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[ORINDA_ARIES_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ORINDA_ARIES_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Verra Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[VERRA_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: VERRA_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     },
     "Nuance Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[NUANCE_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: NUANCE_SANCTUM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
     }
 } | aries_court_mora_jai_boxes
 # not adding atelier boxes, since they are basically already at the latest goal
@@ -1558,6 +1574,26 @@ file_cabinet_keys = {
 
 keys = vault_keys | sanctum_keys | file_cabinet_keys | special_key_pickup
 
+shuffled_sanctum_solves = {
+    f"Sanctum Solve - {SANCTUMS[i]}": {
+        LOCATION_ID_KEY: all_areas[SANCTUMS[i]][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
+        LOCATION_ROOM_KEY: SANCTUMS[i],
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled,
+    }
+    for i in range(len(SANCTUMS))
+}
+
+progressive_sanctum_solves = {
+    f"Sanctum Solve - Sanctum {i + 1}": {
+        LOCATION_ID_KEY: all_areas[f"Sanctum {i + 1}"][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
+        LOCATION_ROOM_KEY: f"Sanctum {i + 1}",
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive,
+    }
+    for i in range(8)
+}
+
 doors_walls_and_gates = {
     "West Gate": {
         LOCATION_ID_KEY: all_areas[WEST_PATH][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
@@ -1809,13 +1845,14 @@ misc_locations = {
 # Pool Drained
 # Room Upgrades
 
+# Chess Puzzle (Pieces + Castling)
+
 # Possible locations that are currently Events:
-# Sanctum Solves
 # Ascend the Throne
 # Unseal Blue Doors
 # Levers
 
-locations = trophies | safes_and_small_gates | mora_jai_boxes | floorplans | shop_items | upgrade_disks | keys | misc_locations | item_pickups | workshop_contraptions | doors_walls_and_gates
+locations = trophies | safes_and_small_gates | mora_jai_boxes | floorplans | shop_items | upgrade_disks | keys | shuffled_sanctum_solves | progressive_sanctum_solves | misc_locations | item_pickups | workshop_contraptions | doors_walls_and_gates
 
 LOCATIONS_BY_GROUPS |= {
     "Trophies": set(trophies),
@@ -1825,6 +1862,7 @@ LOCATIONS_BY_GROUPS |= {
     "Shop Items": set(shop_items),
     "Upgrade Disks": set(upgrade_disks),
     "Keys": set(keys),
+    "Sanctums": set(shuffled_sanctum_solves) | set(progressive_sanctum_solves),
     "Miscellaneous": set(misc_locations),
     "Item Pickups": set(item_pickups),
     "Workshop Contraptions": set(workshop_contraptions),

@@ -528,6 +528,18 @@ class GoalSanctumSolves(Range):
     range_end = 8
     default = 8
 
+class SanctumsShuffled(Toggle):
+    """
+    This determines whether sanctums will be progressive or shuffled.
+
+    If progressive, sanctum keys will be needed to open each door, and solving sanctums will give progressive locations (Sanctum Solve N)
+    If shuffled, sanctum unlocks are added to the itempool, and solving sanctums will give a specific location for each one (Sanctum Solve - Sanctum Region)
+    """
+
+    display_name = "Sanctums Shuffled"
+
+    default = False
+
 class StartingRoomAmount(Range):
     """
     This is the number of starting rooms the player begins with in their inventory, randomly pulled from those that can be drafted from the Entrance Hall. This only applies when room draft sanity is on. Will not choose any that are already in the starting inventory. Closet is always added in addition due to technical limitations.
@@ -601,6 +613,7 @@ class BluePrinceOptions(PerGameCommonOptions):
 
     # Goal Options
     goal_type: GoalType
+    sanctums_shuffled: SanctumsShuffled
     goal_sanctum_solves: GoalSanctumSolves
 
     dev_testing: DevTesting
@@ -642,7 +655,7 @@ option_groups = [
     ),
     OptionGroup(
         "Goal Options",
-        [GoalType, GoalSanctumSolves],
+        [GoalType, SanctumsShuffled, GoalSanctumSolves],
     ),
 ]
 

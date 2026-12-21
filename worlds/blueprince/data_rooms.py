@@ -1953,6 +1953,11 @@ other_areas = {
     FOUNDATION_ELEVATOR: {
         ROOM_ITEM_ID_KEY: 932,
     },
+} | {
+    f"Sanctum {i + 1}": {
+        ROOM_ITEM_ID_KEY: 933 + i,
+    }
+    for i in range(8)
 }
 
 all_areas = rooms | other_areas

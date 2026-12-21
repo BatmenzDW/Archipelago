@@ -885,6 +885,56 @@ class CanReachRegionsFromList(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAM
             return False
 
 @dataclasses.dataclass()
+class CanReachLocationsFromList(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
+    """
+    Check if the player can reach at least count regions from the list
+    """
+    targets: tuple[str, ...]
+    count : int = 1
+
+    def __init__(
+            self,
+            *targets: str,
+            count: int = 1,
+            options: Iterable[OptionFilter] = (),
+            filtered_resolution: bool = False,
+        ) -> None:
+        super().__init__(options=options, filtered_resolution=filtered_resolution)
+        if len(targets) > 0 and isinstance(targets[0], dict):
+            targets = tuple(targets[0].keys())
+        if count == 1 and len(targets) > 1 and isinstance(targets[-1], int):
+            count = targets[-1]
+            targets = targets[:-1]
+        self.targets = tuple(sorted(set(targets)))
+        self.count = count
+
+    @override
+    def _instantiate(self, world: "BluePrinceWorld") -> Rule.Resolved:
+        if len(self.targets) == 0:
+            return False_().resolve(world)
+        if len(self.targets) == 1:
+            return CanReachLocation(self.targets[0]).resolve(world)
+        if self.count == 1:
+            return Or(*[CanReachLocation(target) for target in self.targets]).resolve(world)
+        return self.Resolved(self.targets, self.count, player=world.player)
+        
+    class Resolved(Rule.Resolved):
+        targets: tuple[str, ...]
+        count : int = 1
+
+        @override
+        def _evaluate(self, state: CollectionState) -> bool:
+            reachable_count = 0
+            for target in self.targets:
+                if state.can_reach_location(target, self.player):
+                    reachable_count += 1
+
+                if reachable_count >= self.count:
+                    return True
+
+            return False
+
+@dataclasses.dataclass()
 class SledgeHammerNotFromToolshedRule(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
     """
     Check if Sledge Hammer pickup can be reached at any region besides toolshed

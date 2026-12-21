@@ -1,5 +1,6 @@
 from .constants import *
 
+from . import utils
 from BaseClasses import Item, ItemClassification
 
 # TODO: Maybe replace these with a single progressive item
@@ -92,42 +93,60 @@ sanctum_keys = {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9001,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_VAULT: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9002,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_CLOCK_TOWER: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9003,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_RESERVOIR: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9004,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_THRONE_ROOM: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_SAFEHOUSE: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_MUSIC_ROOM: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9007,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
     SANCTUM_KEY_MECHANARIUM: {
         ITEM_ELEMENT_INDEX_KEY: 9,
         ITEM_ID_KEY: 9008,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_progressive
     },
+}
+
+sanctum_unlocks = {
+    f"Sanctum Unlock - {SANCTUMS[i]}": {
+        ITEM_ID_KEY: 9011 + i,
+        ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_sanctums_shuffled
+    }
+    for i in range(len(SANCTUMS))
 }
 
 keys = {
@@ -155,6 +174,7 @@ keys = {
         ITEM_ELEMENT_INDEX_KEY: 0,
         ITEM_ID_KEY: 10000,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        MIN_GOAL: ROOM46_GOAL
     },
     VAULT_KEY_149: {
         ITEM_ELEMENT_INDEX_KEY: 22,
@@ -385,16 +405,19 @@ other_items = {
         ITEM_ELEMENT_INDEX_KEY: 43,
         ITEM_ID_KEY: 1043,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.useful,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     CURSED_EFFIGY: {
         ITEM_ELEMENT_INDEX_KEY: 44,
         ITEM_ID_KEY: 1044,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     CROWN: {
         ITEM_ELEMENT_INDEX_KEY: 47,
         ITEM_ID_KEY: 1047,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        MIN_GOAL: ASCEND_GOAL,
     },
     PAPER_CROWN: {
         ITEM_ELEMENT_INDEX_KEY: 48,
@@ -405,6 +428,7 @@ other_items = {
         ITEM_ELEMENT_INDEX_KEY: 49,
         ITEM_ID_KEY: 1049,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
+        MIN_GOAL: ASCEND_GOAL,
     },
     GEAR_WRENCH: {
         ITEM_ELEMENT_INDEX_KEY: 33,
@@ -588,7 +612,7 @@ permanent_unlocks = {
         ITEM_ID_KEY: 6005,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
     },
-}
+} | sanctum_unlocks
 
 shop_items = gift_shop_items | bookshop_items | showroom_items | armory_items
 

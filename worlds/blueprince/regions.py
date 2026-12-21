@@ -39,6 +39,7 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
     mora_jai_sanctum = Region(MORA_JAI_SANCTUM, world.player, world.multiworld)
     verra_sanctum = Region(VERRA_SANCTUM, world.player, world.multiworld)
     nuance_sanctum = Region(NUANCE_SANCTUM, world.player, world.multiworld)
+    sanctums = [Region(f"Sanctum {i+1}", world.player, world.multiworld) for i in range(8)]
 
     the_precipice = Region(THE_PRECIPICE, world.player, world.multiworld)
     reservoir_gear_side = Region("Reservoir Gear Side", world.player, world.multiworld)
@@ -79,14 +80,6 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         basement,
         catacombs,
         inner_sanctum,
-        orinda_aries_sanctum,
-        fenn_aries_sanctum,
-        arch_aries_sanctum,
-        eraja_sanctum,
-        corarica_sanctum,
-        mora_jai_sanctum,
-        verra_sanctum,
-        nuance_sanctum,
         the_precipice,
         reservoir_gear_side,
         reservoir_fountain_side,
@@ -113,6 +106,20 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         tunnel_area_post_normal_locked_door,
     ]
 
+    if (utils.is_sanctums_shuffled(world)):
+        regions.extend([
+            orinda_aries_sanctum,
+            fenn_aries_sanctum,
+            arch_aries_sanctum,
+            eraja_sanctum,
+            corarica_sanctum,
+            mora_jai_sanctum,
+            verra_sanctum,
+            nuance_sanctum,
+        ])
+    else:
+        regions.extend(sanctums)
+        
     if world.options.goal_type.value > 0:
         regions.extend([
             tunnel_area_post_basement_key_door,
@@ -399,46 +406,56 @@ def create_and_connect_regions(world: BluePrinceWorld) -> None:
         "The Underpass To Inner Sanctum",
     )
 
-    inner_sanctum.connect(
-        orinda_aries_sanctum,
-        "Inner Sanctum To Orinda Aries Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=1),
-    )
-    inner_sanctum.connect(
-        fenn_aries_sanctum,
-        "Inner Sanctum To Fenn Aries Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=2),
-    )
-    inner_sanctum.connect(
-        arch_aries_sanctum,
-        "Inner Sanctum To Arch Aries Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=3),
-    )
-    inner_sanctum.connect(
-        eraja_sanctum,
-        "Inner Sanctum To Eraja Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=4),
-    )
-    inner_sanctum.connect(
-        corarica_sanctum,
-        "Inner Sanctum To Corarica Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=5),
-    )
-    inner_sanctum.connect(
-        mora_jai_sanctum,
-        "Inner Sanctum To Mora Jai Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=6),
-    )
-    inner_sanctum.connect(
-        verra_sanctum,
-        "Inner Sanctum To Verra Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=7),
-    )
-    inner_sanctum.connect(
-        nuance_sanctum,
-        "Inner Sanctum To Nuance Sanctum",
-        CanReachItemLocationsFromList(*sanctum_keys, count=8),
-    )
+    if (utils.is_sanctums_progressive(world)):
+        for i in range(len(sanctums)):
+            inner_sanctum.connect(
+                sanctums[i],
+                f"Inner Sanctum To Sanctum {i + 1}",
+                CanReachItemLocationsFromList(*sanctum_keys, count=i+1),
+            )
+    else:
+        inner_sanctum.connect(
+            orinda_aries_sanctum,
+            "Inner Sanctum To Orinda Aries Sanctum",
+            Has(f"Sanctum Unlock - {ORINDA_ARIES_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            fenn_aries_sanctum,
+            "Inner Sanctum To Fenn Aries Sanctum",
+            Has(f"Sanctum Unlock - {FENN_ARIES_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            arch_aries_sanctum,
+            "Inner Sanctum To Arch Aries Sanctum",
+            Has(f"Sanctum Unlock - {ARCH_ARIES_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            eraja_sanctum,
+            "Inner Sanctum To Eraja Sanctum",
+            Has(f"Sanctum Unlock - {ERAJA_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            corarica_sanctum,
+            "Inner Sanctum To Corarica Sanctum",
+            Has(f"Sanctum Unlock - {CORARICA_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            mora_jai_sanctum,
+            "Inner Sanctum To Mora Jai Sanctum",
+            Has(f"Sanctum Unlock - {MORA_JAI_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            verra_sanctum,
+            "Inner Sanctum To Verra Sanctum",
+            Has(f"Sanctum Unlock - {VERRA_SANCTUM}"),
+        )
+        inner_sanctum.connect(
+            nuance_sanctum,
+            "Inner Sanctum To Nuance Sanctum",
+            Has(f"Sanctum Unlock - {NUANCE_SANCTUM}"),
+        )
+
+
     abandoned_mine.connect(
         excavation_tunnel,
         "Abandoned Mine To Excavation Tunnel",
