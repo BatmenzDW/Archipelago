@@ -7,6 +7,6 @@ jobs:
   release:
     uses: Eijebong/ap-actions/.github/workflows/release-apworld.yml@main
     with:
-      apworld-path: worlds/pokemon_crystal
-      ap-version: '0.6.1'
+      apworld-path: worlds/blueprince
+      ap-version: 'latest'
       python-version: '3.12'

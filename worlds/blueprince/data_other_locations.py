@@ -35,7 +35,7 @@ trophies = {
         LOCATION_ROOM_KEY: SHOWROOM,
         LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("Trophy of Wealth"), 
         LOCATION_SHOP_COST: {f"{SHOWROOM} - Trophy of Wealth": 300}, # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom.
-        OPTIONS_REQUIREMENT: lambda world: utils.is_trophy_sanity(world) and world.options.item_logic_mode.value <= 1,
+        OPTIONS_REQUIREMENT: lambda world: utils.is_trophy_sanity(world) and world.options.item_logic_mode.value > 1,
         # Will need to be reworked with cost rando to be the cost + the min cost to buy out showroom
     },
     "Inheritance Trophy": {
