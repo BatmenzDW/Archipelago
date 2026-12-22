@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from random import random
 from typing import TYPE_CHECKING
 
 from .room_min_pieces import ENTRANCE_HALL_DRAFTABLE
@@ -8,7 +7,7 @@ from .room_min_pieces import ENTRANCE_HALL_DRAFTABLE
 from .data_rooms import rooms, core_rooms, classrooms
 from .data_items import *
 from .constants import *
-from . import data_rooms
+from . import data_rooms, utils
 
 from BaseClasses import Item, ItemClassification
 
@@ -36,61 +35,63 @@ ITEM_NAME_TO_ID = (
         ONE_GEMS: 10501,
         TWO_GEMS: 10502,
         #
-        "1 Keys": 10601,
-        "2 Keys": 10602,
-        "3 Keys": 10603,
+        ONE_KEYS: 10601,
+        TWO_KEYS: 10602,
+        THREE_KEYS: 10603,
         #
-        "1 Steps": 10701,
-        "2 Steps": 10702,
-        "5 Steps": 10703,
+        ONE_STEPS: 10701,
+        TWO_STEPS: 10702,
+        FIVE_STEPS: 10703,
         #
-        "1 Permanent Dice": 10801,
-        "2 Permanent Dice": 10802,
+        ONE_PERMANENT_DICE: 10801,
+        TWO_PERMANENT_DICE: 10802,
         #
-        "1 Permanent Gems": 10901,
-        "2 Permanent Gems": 10902,
+        ONE_PERMANENT_GEMS: 10901,
+        TWO_PERMANENT_GEMS: 10902,
         #
-        "1 Permanent Keys": 11001,
-        "2 Permanent Keys": 11002,
+        ONE_PERMANENT_KEYS: 11001,
+        TWO_PERMANENT_KEYS: 11002,
         #
-        "1 Permanent Luck": 11101,
-        "2 Permanent Luck": 11102,
+        ONE_PERMANENT_LUCK: 11101,
+        TWO_PERMANENT_LUCK: 11102,
         #
-        "1 Permanent Steps": 11201,
-        "2 Permanent Steps": 11202,
-        "5 Permanent Steps": 11203,
-        "10 Permanent Steps": 11204,
+        ONE_PERMANENT_STEPS: 11201,
+        TWO_PERMANENT_STEPS: 11202,
+        FIVE_PERMANENT_STEPS: 11203,
+        TEN_PERMANENT_STEPS: 11204,
         #
-        "1 Stars": 11301,
-        "2 Stars": 11302,
-        "5 Stars": 11303,
+        ONE_STARS: 11301,
+        TWO_STARS: 11302,
+        FIVE_STARS: 11303,
         #
         # Traps
         #
-        "Trap Freeze Items": 40101,
+        TRAP_FREEZE_ITEMS: 40101,
         #
-        "Trap Take Steps 1": 40201,
-        "Trap Take Steps 2": 40202,
-        "Trap Take Steps 5": 40203,
+        TRAP_TAKE_STEPS_1: 40201,
+        TRAP_TAKE_STEPS_2: 40202,
+        TRAP_TAKE_STEPS_5: 40203,
         #
-        "Trap Set Steps 1": 41201,
-        "Trap Set Steps 10": 41202,
+        TRAP_SET_STEPS_1: 41201,
+        TRAP_SET_STEPS_10: 41202,
         #
-        "Trap Lose Item": 40301,
+        TRAP_LOSE_ITEM: 40301,
         #
-        "Trap Lose Stars 1": 40401,
-        "Trap Lose Stars 2": 40402,
-        "Trap Lose Stars 5": 40405,
+        TRAP_LOSE_STARS_1: 40401,
+        TRAP_LOSE_STARS_2: 40402,
+        TRAP_LOSE_STARS_5: 40405,
         #
-        "Trap End Day": 40501,
+        TRAP_END_DAY: 40501,
+        #
+        TRAP_ALZARA: 40601,
         #
         # Trash Item from digging. Client may interpret this freely as any of the "trash" items
         #
-        "Dug Up Nothing": 50000,
+        DUG_UP_NOTHING: 50000,
         #
         # Progressive Classroom
         #
-        "Progressive Classroom": 60000,
+        PROGRESSIVE_CLASSROOM: 60000,
     }
     | {k: v[ROOM_ITEM_ID_KEY] * 100_000 for k, v in rooms.items()}
     | {k: v[ITEM_ID_KEY] * 1_000_000 for k, v in all_items.items()}
@@ -118,61 +119,63 @@ DEFAULT_ITEM_CLASSIFICATIONS = (
         ONE_GEMS: ItemClassification.filler,
         TWO_GEMS: ItemClassification.filler,
         #
-        "1 Keys": ItemClassification.filler,
-        "2 Keys": ItemClassification.filler,
-        "3 Keys": ItemClassification.filler,
+        ONE_KEYS: ItemClassification.filler,
+        TWO_KEYS: ItemClassification.filler,
+        THREE_KEYS: ItemClassification.filler,
         #
-        "1 Steps": ItemClassification.filler,
-        "2 Steps": ItemClassification.filler,
-        "5 Steps": ItemClassification.filler,
+        ONE_STEPS: ItemClassification.filler,
+        TWO_STEPS: ItemClassification.filler,
+        FIVE_STEPS: ItemClassification.filler,
         #
-        "1 Permanent Dice": ItemClassification.filler,
-        "2 Permanent Dice": ItemClassification.filler,
+        ONE_PERMANENT_DICE: ItemClassification.filler,
+        TWO_PERMANENT_DICE: ItemClassification.filler,
         #
-        "1 Permanent Gems": ItemClassification.filler,
-        "2 Permanent Gems": ItemClassification.filler,
+        ONE_PERMANENT_GEMS: ItemClassification.filler,
+        TWO_PERMANENT_GEMS: ItemClassification.filler,
         #
-        "1 Permanent Keys": ItemClassification.filler,
-        "2 Permanent Keys": ItemClassification.filler,
+        ONE_PERMANENT_KEYS: ItemClassification.filler,
+        TWO_PERMANENT_KEYS: ItemClassification.filler,
         #
-        "1 Permanent Luck": ItemClassification.filler,
-        "2 Permanent Luck": ItemClassification.filler,
+        ONE_PERMANENT_LUCK: ItemClassification.filler,
+        TWO_PERMANENT_LUCK: ItemClassification.filler,
         #
-        "1 Permanent Steps": ItemClassification.filler,
-        "2 Permanent Steps": ItemClassification.filler,
-        "5 Permanent Steps": ItemClassification.filler,
-        "10 Permanent Steps": ItemClassification.filler,
+        ONE_PERMANENT_STEPS: ItemClassification.filler,
+        TWO_PERMANENT_STEPS: ItemClassification.filler,
+        FIVE_PERMANENT_STEPS: ItemClassification.filler,
+        TEN_PERMANENT_STEPS: ItemClassification.filler,
         #
-        "1 Stars": ItemClassification.filler,
-        "2 Stars": ItemClassification.filler,
-        "5 Stars": ItemClassification.filler,
+        ONE_STARS: ItemClassification.filler,
+        TWO_STARS: ItemClassification.filler,
+        FIVE_STARS: ItemClassification.filler,
         #
         # Traps
         #
-        "Trap Freeze Items": ItemClassification.trap,
+        TRAP_FREEZE_ITEMS: ItemClassification.trap,
         #
-        "Trap Take Steps 1": ItemClassification.trap,
-        "Trap Take Steps 2": ItemClassification.trap,
-        "Trap Take Steps 5": ItemClassification.trap,
+        TRAP_TAKE_STEPS_1: ItemClassification.trap,
+        TRAP_TAKE_STEPS_2: ItemClassification.trap,
+        TRAP_TAKE_STEPS_5: ItemClassification.trap,
         #
-        "Trap Set Steps 1": ItemClassification.trap,
-        "Trap Set Steps 10": ItemClassification.trap,
+        TRAP_SET_STEPS_1: ItemClassification.trap,
+        TRAP_SET_STEPS_10: ItemClassification.trap,
         #
-        "Trap Lose Item": ItemClassification.trap,
+        TRAP_LOSE_ITEM: ItemClassification.trap,
         #
-        "Trap Lose Stars 1": ItemClassification.trap,
-        "Trap Lose Stars 2": ItemClassification.trap,
-        "Trap Lose Stars 5": ItemClassification.trap,
+        TRAP_LOSE_STARS_1: ItemClassification.trap,
+        TRAP_LOSE_STARS_2: ItemClassification.trap,
+        TRAP_LOSE_STARS_5: ItemClassification.trap,
         #
-        "Trap End Day": ItemClassification.trap,
+        TRAP_ALZARA: ItemClassification.trap,
+        #
+        TRAP_END_DAY: ItemClassification.trap,
         #
         # Trash Item from digging. Client may interpret this freely as any of the "trash" items
         #
-        "Dug Up Nothing": ItemClassification.filler,
+        DUG_UP_NOTHING: ItemClassification.filler,
         #
         # Progressive Classroom
         #
-        "Progressive Classroom": ItemClassification.progression,
+        PROGRESSIVE_CLASSROOM: ItemClassification.progression,
     }
     | {k: v[ROOM_ITEM_CLASSIFICATION_KEY] for k, v in rooms.items()}
     | {k: v[ROOM_ITEM_CLASSIFICATION_KEY] for k, v in all_items.items()}
@@ -196,47 +199,50 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
 
         match choice:
             case "freeze_traps":
-                return "Trap Freeze Items"
+                return TRAP_FREEZE_ITEMS
 
             case "step_traps_1":
-                return "Trap Take Steps 1"
+                return TRAP_TAKE_STEPS_1
             case "step_traps_2":
-                return "Trap Take Steps 2"
+                return TRAP_TAKE_STEPS_2
             case "step_traps_5":
-                return "Trap Take Steps 5"
+                return TRAP_TAKE_STEPS_5
 
             case "step_traps_set_to_1":
-                return "Trap Set Steps 1"
+                return TRAP_SET_STEPS_1
             case "step_traps_set_to_10":
-                return "Trap Set Steps 10"
+                return TRAP_SET_STEPS_10
 
             case "star_traps_1":
-                return "Trap Lose Stars 1"
+                return TRAP_LOSE_STARS_1
             case "star_traps_2":
-                return "Trap Lose Stars 2"
+                return TRAP_LOSE_STARS_2
             case "star_traps_5":
-                return "Trap Lose Stars 5"
+                return TRAP_LOSE_STARS_5
 
             case "item_traps":
-                return "Trap Lose Item"
+                return TRAP_LOSE_ITEM
 
             case "eod_traps":
-                return "Trap End Day"
+                return TRAP_END_DAY
+
+            case "alzara_traps":
+                return TRAP_ALZARA
 
             case "step_traps":
                 if count < 20:
-                    return "Trap Take Steps 5"
+                    return TRAP_TAKE_STEPS_5
                 elif count < 60:
-                    return "Trap Take Steps 2"
+                    return TRAP_TAKE_STEPS_2
                 else:
-                    return "Trap Take Steps 1"
+                    return TRAP_TAKE_STEPS_1
             case "star_traps":
                 if count < 20:
-                    return "Trap Lose Stars 5"
+                    return TRAP_LOSE_STARS_5
                 elif count < 60:
-                    return "Trap Lose Stars 2"
+                    return TRAP_LOSE_STARS_2
                 else:
-                    return "Trap Lose Stars 1"
+                    return TRAP_LOSE_STARS_1
     else:
         choice = world.random.choices(
             list(world.options.filler_item_distribution.value.keys()),
@@ -267,47 +273,73 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
             case "2_gems":
                 return TWO_GEMS
             case "1_keys":
-                return "1 Keys"
+                return ONE_KEYS
             case "2_keys":
-                return "2 Keys"
+                return TWO_KEYS
             case "3_keys":
-                return "3 Keys"
+                return THREE_KEYS
             case "1_stars":
-                return "1 Stars"
+                return ONE_STARS
             case "2_stars":
-                return "2 Stars"
+                return TWO_STARS
             case "5_stars":
-                return "5 Stars"
+                return FIVE_STARS
 
             case "1_permanent_dice":
-                return "1 Permanent Dice"
+                return ONE_PERMANENT_DICE
             case "2_permanent_dice":
-                return "2 Permanent Dice"
+                return TWO_PERMANENT_DICE
             case "1_permanent_gems":
-                return "1 Permanent Gems"
+                return ONE_PERMANENT_GEMS
             case "2_permanent_gems":
-                return "2 Permanent Gems"
+                return TWO_PERMANENT_GEMS
             case "1_permanent_keys":
-                return "1 Permanent Keys"
+                return ONE_PERMANENT_KEYS
             case "2_permanent_keys":
-                return "2 Permanent Keys"
+                return TWO_PERMANENT_KEYS
             case "1_permanent_luck":
-                return "1 Permanent Luck"
+                return ONE_PERMANENT_LUCK
             case "2_permanent_luck":
-                return "2 Permanent Luck"
+                return TWO_PERMANENT_LUCK
             case "5_permanent_steps":
-                return "5 Permanent Steps"
+                return FIVE_PERMANENT_STEPS
             case "10_permanent_steps":
-                return "10 Permanent Steps"
+                return TEN_PERMANENT_STEPS
+            case "1_permanent_dice":
+                return ONE_PERMANENT_DICE
+            case "2_permanent_dice":
+                return TWO_PERMANENT_DICE
+            case "1_permanent_gems":
+                return ONE_PERMANENT_GEMS
+            case "2_permanent_gems":
+                return TWO_PERMANENT_GEMS
+            case "1_permanent_keys":
+                return ONE_PERMANENT_KEYS
+            case "2_permanent_keys":
+                return TWO_PERMANENT_KEYS
+            case "1_permanent_luck":
+                return ONE_PERMANENT_LUCK
+            case "2_permanent_luck":
+                return TWO_PERMANENT_LUCK
+            case "5_permanent_steps":
+                return FIVE_PERMANENT_STEPS
+            case "10_permanent_steps":
+                return TEN_PERMANENT_STEPS
 
             case "1_steps":
-                return "1 Steps"
+                return ONE_STEPS
             case "2_steps":
-                return "2 Steps"
+                return TWO_STEPS
             case "5_steps":
-                return "5 Steps"
+                return FIVE_STEPS
+            case "1_steps":
+                return ONE_STEPS
+            case "2_steps":
+                return TWO_STEPS
+            case "5_steps":
+                return FIVE_STEPS
             case "nothing":
-                return "Dug Up Nothing"
+                return DUG_UP_NOTHING
 
             case "allowance":
                 if count < 20:
@@ -339,62 +371,64 @@ def get_random_filler_item_name(world: BluePrinceWorld) -> str:
             case "keys":
 
                 if count < 10:
-                    return "3 Keys"
+                    return THREE_KEYS
                 elif count < 30:
-                    return "2 Keys"
+                    return TWO_KEYS
                 else:
-                    return "1 Keys"
+                    return ONE_KEYS
 
             case "stars":
                 if count < 20:
-                    return "5 Stars"
+                    return FIVE_STARS
                 elif count < 60:
-                    return "2 Stars"
+                    return TWO_STARS
                 else:
-                    return "1 Stars"
+                    return ONE_STARS
 
             case "permanent_dice":
                 if count < 20:
-                    return "2 Permanent Dice"
+                    return TWO_PERMANENT_DICE
                 else:
-                    return "1 Permanent Dice"
+                    return ONE_PERMANENT_DICE
 
             case "permanent_gems":
                 if count < 20:
-                    return "2 Permanent Gems"
+                    return TWO_PERMANENT_GEMS
                 else:
-                    return "1 Permanent Gems"
+                    return ONE_PERMANENT_GEMS
 
             case "permanent_keys":
                 if count < 20:
-                    return "2 Permanent Keys"
+                    return TWO_PERMANENT_KEYS
                 else:
-                    return "1 Permanent Keys"
+                    return ONE_PERMANENT_KEYS
 
             case "permanent_luck":
                 if count < 20:
-                    return "2 Permanent Luck"
+                    return TWO_PERMANENT_LUCK
                 else:
-                    return "1 Permanent Luck"
+                    return ONE_PERMANENT_LUCK
 
             case "permanent_steps":
                 if count < 20:
-                    return "10 Permanent Steps"
+                    return TEN_PERMANENT_STEPS
                 else:
-                    return "5 Permanent Steps"
+                    return FIVE_PERMANENT_STEPS
 
             case "steps":
                 if count < 20:
-                    return "5 Steps"
+                    return FIVE_STEPS
                 elif count < 60:
-                    return "2 Steps"
+                    return TWO_STEPS
                 else:
-                    return "1 Steps"
+                    return ONE_STEPS
 
     return "Dug Up Nothing"
 
 
 def create_item_with_correct_classification(world: BluePrinceWorld, name: str) -> BluePrinceItem:
+    if name == world.glitches_item_name:
+        return BluePrinceItem(name, ItemClassification.progression, None, world.player)
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return BluePrinceItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
@@ -406,9 +440,7 @@ def create_all_items(world: BluePrinceWorld) -> None:
 
     exclude = list(world.multiworld.precollected_items[world.player])
 
-    standard_item_list = [world.create_item(k) for k in other_items if (k not in [BASEMENT_KEY] or world.options.goal_type.value > 0)
-                                                                    and (k not in [LUNCH_BOX, CURSED_EFFIGY] or world.options.goal_type.value > 1) 
-                                                                    and (k not in [CROWN, ROYAL_SCEPTER] or world.options.goal_type.value > 2)]
+    standard_item_list = [world.create_item(k) for k in other_items]
     if world.options.standard_item_sanity:
         itempool += standard_item_list
     else:
@@ -451,7 +483,8 @@ def create_all_items(world: BluePrinceWorld) -> None:
                                                     and (set(rooms[room.name][ROOM_PICK_POSITIONS_KEY]) & ENTRANCE_HALL_DRAFTABLE) 
                                                     and room.name not in [SAUNA, PUMP_ROOM, CLOSET]
                                                     and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
-                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
+                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)
+                                                    and not (world.options.throne_room_prominence.value == 2 and room.name == THRONE_ROOM)]
         world.starting_rooms = world.random.sample(valid_rooms,
             k=world.options.starting_room_amount.value,
         )
@@ -478,11 +511,17 @@ def create_all_items(world: BluePrinceWorld) -> None:
 
     # remove anything that isn't implemented yet
     for item in to_precollect.copy():
-        if not is_implemented(item.name, world):
+        if (not is_implemented(item.name, world) or
+            (MIN_GOAL in all_items.get(item.name, {}) and not utils.is_at_least_goal(all_items[item.name][MIN_GOAL], world)) or
+            (OPTIONS_REQUIREMENT in all_items.get(item.name, {}) and not utils.meets_options_requirement(all_items[item.name][OPTIONS_REQUIREMENT], world))):
+            
             to_precollect.remove(item)
-
+    
     for item in itempool.copy():
-        if not is_implemented(item.name, world):
+        if (not is_implemented(item.name, world) or
+            (MIN_GOAL in all_items.get(item.name, {}) and not utils.is_at_least_goal(all_items[item.name][MIN_GOAL], world)) or
+            (OPTIONS_REQUIREMENT in all_items.get(item.name, {}) and not utils.meets_options_requirement(all_items[item.name][OPTIONS_REQUIREMENT], world))):
+            
             itempool.remove(item)
 
     # remove any items that are in starting inventory

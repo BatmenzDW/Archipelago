@@ -29,6 +29,27 @@ class RoomDraftSanity(Toggle):
 
     visibility = Visibility.all
 
+class ThroneRoomProminence(Choice):
+    """
+    This option controls how easy it will be to get Throne Room
+
+    - **option_full_random**: Throne Room will be in the pool like any other room.
+    - **option_controlled**: Throne Room will be in the pool, but generation will consider it as if it were placed at its floorplan. (This is how it worked prior to 0.2.1)
+    - **option_forced**: Throne Room will be placed at its floorplan.
+    """
+
+    display_name = "Throne Room Prominence"
+
+    rich_text_doc = True
+
+    option_full_random = 0
+    option_controlled = 1
+    option_forced = 2
+
+    default = 1
+
+    visibility = Visibility.all
+
 class StandardItemSanity(Toggle):
     """
     This option enables standard item sanity checks.
@@ -52,7 +73,7 @@ class WorkshopSanity(Toggle):
 
     default = False
 
-    visibility = Visibility.all
+    visibility = Visibility.none
 
 class UpgradeDiskSanity(Toggle):
     """
@@ -92,6 +113,7 @@ class SpecialShopSanity(Toggle):
 
 class TrophySanity(Toggle):
     """
+    Not Implemented - Dev Use Only.
     This option enables checks for trophies.
     Trophy sanity requires at least complex item logic.
     """
@@ -99,6 +121,76 @@ class TrophySanity(Toggle):
     display_name = "Trophy Sanity"
 
     default = False
+
+    visibility = Visibility.none
+
+class CostRando(Choice):
+    """
+    This option randomizes the costs of items in shops.
+
+    - **option_off**: vanilla prices
+    - **option_shuffle**: shuffles item costs
+    - **option_randomize**: randomizes costs within a certain range
+    """
+
+    rich_text_display = True
+
+    display_name = "Cost Randomizer"
+
+    option_off = 0
+    option_shuffle = 1
+    option_randomize = 2
+
+    default = 0
+
+    visibility = Visibility.none
+
+class CostMinPercent(Range):
+    """
+    This option sets the lowest percent of base cost an item can be randomized to (minimum 1 gold)
+    """
+
+    display_name = "Cost Minimum Percentage"
+
+    range_start = 1
+    range_end = 99
+
+    default = 50
+
+    visibility = Visibility.none
+
+class CostMaxPercent(Range):
+    """
+    This option sets the highest percent of base cost an item can be randomized to
+    """
+
+    display_name = "Cost Minimum Percentage"
+
+    range_start = 100
+    range_end = 1000
+
+    default = 200
+
+    visibility = Visibility.none
+
+class MoraJaiRando(Choice):
+    """
+    This option randomizes the MoraJai boxes.
+
+    - **option_off**: vanilla puzzles
+    - **option_shuffle**: shuffles the puzzles
+    - **option_randomize**: generates random puzzles
+    """
+
+    rich_text_display = True
+
+    display_name = "Mora Jai Box Randomizer"
+
+    option_off = 0
+    option_shuffle = 1
+    option_randomize = 2
+
+    default = 0
 
     visibility = Visibility.none
 
@@ -113,7 +205,7 @@ class LockedTrunkCommonCount(Range):
     display_name = "Common Locked Trunks"
 
     range_start = 0
-    range_end = 100
+    range_end = 46
 
     default = 0
 
@@ -125,7 +217,7 @@ class LockedTrunkRareCount(Range):
     display_name = "Rare Locked Trunks"
 
     range_start = 0
-    range_end = 100
+    range_end = 46
 
     default = 0
 
@@ -137,7 +229,7 @@ class LockedTrunkComplexCount(Range):
     display_name = "Complex Locked Trunks"
 
     range_start = 0
-    range_end = 100
+    range_end = 46
 
     default = 0
 
@@ -153,7 +245,7 @@ class TrunkCounts(OptionCounter):
     rich_text_doc = True
 
     min = 0
-    max = 100
+    max = 46
 
     default = {
         BEDROOM: 1,
@@ -290,8 +382,9 @@ class TrapTypeDistribution(OptionCounter):
 
     - **Freeze Trap**: Freeze items as if the player entered a freezer.
     - **Lose Steps Trap**: Lose between one and five steps.
-    - **Lose Item Trap**: Loose an item as if the player entered the lost and found.
-    - **Lose Stars Trap**: Lose one or more stars
+    - **Lose Item Trap**: Lose an item as if the player entered the lost and found.
+    - **Lose Stars Trap**: Lose one or more stars.
+    - **Alzara Trap**: Watch an Alzara cutscene at the beginning of the next day without the option to skip.
     - **End Day Trap**: End the day immediately.
 
     Setting the trap with a number will remove that many specifically.
@@ -307,6 +400,7 @@ class TrapTypeDistribution(OptionCounter):
     # Tax trap: Loose 10% of your gold.
     # Pickpocket trap: Loose some number of resources
     # Toll trap: Loose 1 gold per room you walk through (everywhere is chapel)
+    # Curse trap: Cursed
 
     default = {
         "freeze_traps": 50,
@@ -321,6 +415,7 @@ class TrapTypeDistribution(OptionCounter):
         "star_traps_1": 0,
         "star_traps_2": 0,
         "star_traps_5": 0,
+        "alzara_traps": 0,
         "eod_traps": 50,
     }
 
@@ -454,6 +549,18 @@ class GoalSanctumSolves(Range):
     range_end = 8
     default = 8
 
+class SanctumsShuffled(Toggle):
+    """
+    This determines whether sanctums will be progressive or shuffled.
+
+    If progressive, sanctum keys will be needed to open each door, and solving sanctums will give progressive locations (Sanctum Solve N)
+    If shuffled, sanctum unlocks are added to the itempool, and solving sanctums will give a specific location for each one (Sanctum Solve - Sanctum Region)
+    """
+
+    display_name = "Sanctums Shuffled"
+
+    default = False
+
 class StartingRoomAmount(Range):
     """
     This is the number of starting rooms the player begins with in their inventory, randomly pulled from those that can be drafted from the Entrance Hall. This only applies when room draft sanity is on. Will not choose any that are already in the starting inventory. Closet is always added in addition due to technical limitations.
@@ -493,6 +600,7 @@ class DevTesting(Toggle):
 class BluePrinceOptions(PerGameCommonOptions):
 
     room_draft_sanity: RoomDraftSanity
+    throne_room_prominence: ThroneRoomProminence
     starting_room_amount: StartingRoomAmount
     locked_trunks_common: LockedTrunkCommonCount
     locked_trunks_rare: LockedTrunkRareCount
@@ -508,6 +616,10 @@ class BluePrinceOptions(PerGameCommonOptions):
     key_sanity: KeySanity
     special_shop_sanity: SpecialShopSanity
     trophy_sanity: TrophySanity
+    cost_rando: CostRando
+    cost_min_percent: CostMinPercent
+    cost_max_percent: CostMaxPercent
+    mora_jai_rando: MoraJaiRando
 
     # Extra item options.
     filler_item_distribution: FillerItemDistribution
@@ -523,6 +635,7 @@ class BluePrinceOptions(PerGameCommonOptions):
 
     # Goal Options
     goal_type: GoalType
+    sanctums_shuffled: SanctumsShuffled
     goal_sanctum_solves: GoalSanctumSolves
 
     dev_testing: DevTesting
@@ -535,6 +648,7 @@ option_groups = [
         [
             RoomDraftSanity,
             StartingRoomAmount,
+            ThroneRoomProminence,
             LockedTrunkCommonCount,
             LockedTrunkRareCount,
             LockedTrunkComplexCount,
@@ -547,6 +661,10 @@ option_groups = [
             KeySanity,
             SpecialShopSanity,
             TrophySanity,
+            CostRando,
+            CostMinPercent,
+            CostMaxPercent,
+            MoraJaiRando,
             EnableObscureLocations
         ],
     ),
@@ -560,7 +678,7 @@ option_groups = [
     ),
     OptionGroup(
         "Goal Options",
-        [GoalType, GoalSanctumSolves],
+        [GoalType, SanctumsShuffled, GoalSanctumSolves],
     ),
 ]
 
@@ -569,6 +687,7 @@ option_presets = {
     "Antechamber Basic": {
         "room_draft_sanity": True,
         "starting_room_amount": StartingRoomAmount.range_start,
+        "throne_room_prominence": ThroneRoomProminence.option_controlled,
         "locked_trunks_common": 0,
         "locked_trunks_rare": 0,
         "locked_trunks_complex": 0,
@@ -583,6 +702,8 @@ option_presets = {
         "key_sanity": False,
         "special_shop_sanity": False,
         "trophy_sanity": False,
+        "cost_rando": CostRando.option_off,
+        "mora_jai_rando": MoraJaiRando.default,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
@@ -598,6 +719,7 @@ option_presets = {
         },
         "trap_type_distribution": {
             "eod_traps": 50,
+            "alzara_traps": 50,
             "freeze_traps": 50,
             "item_traps": 50,
             "step_traps": 50,
@@ -617,6 +739,7 @@ option_presets = {
     "Room 46 Basic": {
         "room_draft_sanity": True,
         "starting_room_amount": StartingRoomAmount.range_start,
+        "throne_room_prominence": ThroneRoomProminence.option_controlled,
         "locked_trunks_common": 0,
         "locked_trunks_rare": 0,
         "locked_trunks_complex": 0,
@@ -631,6 +754,8 @@ option_presets = {
         "key_sanity": False,
         "special_shop_sanity": False,
         "trophy_sanity": False,
+        "cost_rando": CostRando.option_off,
+        "mora_jai_rando": MoraJaiRando.default,
         "item_logic_mode": ItemLogicMode.default,
         "enable_obscure_locations": EnableObscureLocations.default,
         "filler_item_distribution": {
@@ -646,6 +771,7 @@ option_presets = {
         },
         "trap_type_distribution": {
             "eod_traps": 50,
+            "alzara_traps": 50,
             "freeze_traps": 50,
             "item_traps": 50,
             "step_traps": 50,

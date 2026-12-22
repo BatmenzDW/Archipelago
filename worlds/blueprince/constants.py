@@ -20,6 +20,17 @@ LOCATION_IMPLEMENTATION_STATUS = "location_implementation_status"
 NOT_IMPLEMENTED = "not_implemented"
 IMPLEMENTED = "implemented"
 
+MIN_GOAL = "min_goal"
+ANTECHAMBER_GOAL = "antechamber"
+ROOM46_GOAL = "room46"
+SANCTUMS_GOAL = "sanctums"
+ASCEND_GOAL = "ascend"
+TUNNEL_GOAL = "tunnel"
+BLUEPRINTS_GOAL = "blueprints"
+GOALS = [ANTECHAMBER_GOAL, ROOM46_GOAL, SANCTUMS_GOAL, ASCEND_GOAL, TUNNEL_GOAL, BLUEPRINTS_GOAL]
+
+OPTIONS_REQUIREMENT = "options_requirement"
+
 ######################
 # ITEM KEY CONSTANTS #
 ######################
@@ -110,6 +121,8 @@ LOCATION_RULE_EXTREME = "rule_extreme"
 LOCATION_ROOM_KEY = "location_room"
 LOCATION_ITEM_KEY = "location_item"
 LOCATION_SANITY_TYPE_KEY = "sanity_type"
+
+LOCATION_SHOP_COST = "location_shop_cost"
 
 #####################
 # CONTROL CONSTANTS #
@@ -208,6 +221,7 @@ MORA_JAI_SANCTUM = "Mora Jai Sanctum"
 ORINDA_ARIES_SANCTUM = "Orinda Aries Sanctum"
 VERRA_SANCTUM = "Verra Sanctum"
 NUANCE_SANCTUM = "Nuance Sanctum"
+SANCTUMS = [ARCH_ARIES_SANCTUM, CORARICA_SANCTUM, ERAJA_SANCTUM, FENN_ARIES_SANCTUM, MORA_JAI_SANCTUM, ORINDA_ARIES_SANCTUM, ORINDA_ARIES_SANCTUM, VERRA_SANCTUM, NUANCE_SANCTUM]
 ROTATING_GEAR = "Rotating Gear"
 ORINDIAN_RUINS = "Orindian Ruins"
 TUNNEL_AREA_PAST_CRATES = "Tunnel Area Past Crates"
@@ -479,6 +493,41 @@ TWO_DICE = "2 Dice"
 FOUR_DICE = "4 Dice"
 ONE_GEMS = "1 Gems"
 TWO_GEMS = "2 Gems"
+ONE_KEYS = "1 Keys"
+TWO_KEYS = "2 Keys"
+THREE_KEYS = "3 Keys"
+ONE_STEPS = "1 Steps"
+TWO_STEPS = "2 Steps"
+FIVE_STEPS = "5 Steps"
+ONE_PERMANENT_DICE = "1 Permanent Dice"
+TWO_PERMANENT_DICE = "2 Permanent Dice"
+ONE_PERMANENT_GEMS = "1 Permanent Gems"
+TWO_PERMANENT_GEMS = "2 Permanent Gems"
+ONE_PERMANENT_KEYS = "1 Permanent Keys"
+TWO_PERMANENT_KEYS = "2 Permanent Keys"
+ONE_PERMANENT_LUCK = "1 Permanent Luck"
+TWO_PERMANENT_LUCK = "2 Permanent Luck"
+ONE_PERMANENT_STEPS = "1 Permanent Steps"
+TWO_PERMANENT_STEPS = "2 Permanent Steps"
+FIVE_PERMANENT_STEPS = "5 Permanent Steps"
+TEN_PERMANENT_STEPS = "10 Permanent Steps"
+ONE_STARS = "1 Stars"
+TWO_STARS = "2 Stars"
+FIVE_STARS = "5 Stars"
+TRAP_FREEZE_ITEMS = "Trap Freeze Items"
+TRAP_TAKE_STEPS_1 = "Trap Take Steps 1"
+TRAP_TAKE_STEPS_2 = "Trap Take Steps 2"
+TRAP_TAKE_STEPS_5 = "Trap Take Steps 5"
+TRAP_SET_STEPS_1 = "Trap Set Steps 1"
+TRAP_SET_STEPS_10 = "Trap Set Steps 10"
+TRAP_LOSE_ITEM = "Trap Lose Item"
+TRAP_LOSE_STARS_1 = "Trap Lose Stars 1"
+TRAP_LOSE_STARS_2 = "Trap Lose Stars 2"
+TRAP_LOSE_STARS_5 = "Trap Lose Stars 5"
+TRAP_END_DAY = "Trap End Day"
+TRAP_ALZARA = "Trap Alzara"
+DUG_UP_NOTHING = "Dug Up Nothing"
+PROGRESSIVE_CLASSROOM = "Progressive Classroom"
 
 ###################
 # OTHER CONSTANTS #

@@ -12,12 +12,12 @@ from .rules import *
 
 from .options import GoalType, ItemLogicMode
 
-from . import items
+from . import items, utils
 from .constants import *
 
 from .data_rooms import rooms, blue_rooms, core_rooms
 from .data_items import armory_items
-from .data_other_locations import locations, keys, floorplans, shop_items, trophies, sanctum_keys, aries_court_mora_jai_boxes, upgrade_disks, workshop_contraptions
+from .data_other_locations import locations, keys, floorplans, shop_items, trophies, sanctum_keys, aries_court_mora_jai_boxes, upgrade_disks, workshop_contraptions, shuffled_sanctum_solves, progressive_sanctum_solves
 from .items import BluePrinceItem
 
 if TYPE_CHECKING:
@@ -73,6 +73,9 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         armory.add_locations(locs, BluePrinceLocation)
     
     for room_key, v in rooms.items():
+        if MIN_GOAL in v and not utils.is_at_least_goal(v[MIN_GOAL], world):
+            continue
+
         if world.options.goal_type.value < 2 and room_key in [ROOM_46, GIFT_SHOP, TREASURE_TROVE]:
             continue # Skip Rooms that are past or at the goal
 
@@ -151,54 +154,14 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         if IMPLEMENTATION_STATUS in v and v[IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
             continue
 
-        if world.options.goal_type.value < 4 and k in ["Ascend The Throne", "Throne of the Blue Prince Mora Jai Box"]:
+        if MIN_GOAL in v and not utils.is_at_least_goal(v[MIN_GOAL], world): # Skip locations that are at or past the goal
             continue
 
-        if world.options.goal_type.value < 3 and (k in aries_court_mora_jai_boxes or k in ["First Pickup - KEY of Aries", "First Pickup - ROYAL SCEPTER"]):
+        if OPTIONS_REQUIREMENT in v and not utils.meets_options_requirement(v[OPTIONS_REQUIREMENT], world):
             continue
 
-        if world.options.goal_type.value < 2 and (k in sanctum_keys or 
-            k in ["First Pickup - LUNCH BOX", 
-                  "First Pickup - CURSED EFFIGY", 
-                  CURSED_COFFERS, 
-                  "First Pickup - CROWN", 
-                  "Underpass Mora Jai Box", 
-                  "Floorplan - Treasure Trove",
-                  "Gift Shop - Mt. Holly Tee", 
-                  "Gift Shop - Lunch Box", 
-                  "Gift Shop - Swim Trunks", 
-                  "Gift Shop - Swim Bird Plushie", 
-                  "Gift Shop - Blue Tents", 
-                  "Gift Shop - Cursed Coffers"]
-            or k in [f"Solved {s}" for s in [
-            ORINDA_ARIES_SANCTUM,
-            FENN_ARIES_SANCTUM,
-            ARCH_ARIES_SANCTUM,
-            ERAJA_SANCTUM,
-            CORARICA_SANCTUM,
-            MORA_JAI_SANCTUM,
-            VERRA_SANCTUM,
-            NUANCE_SANCTUM,
-        ]] or k in [f"{s} Mora Jai Box" for s in [
-            ORINDA_ARIES_SANCTUM,
-            FENN_ARIES_SANCTUM,
-            ARCH_ARIES_SANCTUM,
-            ERAJA_SANCTUM,
-            CORARICA_SANCTUM,
-            MORA_JAI_SANCTUM,
-            VERRA_SANCTUM,
-            NUANCE_SANCTUM,
-        ]]):
-            continue 
-
-        if world.options.goal_type.value < 1 and (k in ["First Pickup - BASEMENT KEY", "Break Tunnel Wall"] or "Unlock Basement Door" in k):
-            continue # Skip locations that are past or at the goal
-
-        if world.options.trophy_sanity == False and (k in trophies or k in ["Gift Shop - Blue Tents"]):
+        if world.options.trophy_sanity == False and k in trophies:
             continue # Skip placing trophies when trophy sanity is off
-
-        if world.options.item_logic_mode.value <= 1 and k == "Trophy of Wealth":
-            continue # Trophy of Wealth is impractical on basic item logic
 
         if not is_implemented(k, world):
             continue
@@ -263,11 +226,20 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
 
         if k == "Allowance Token - Outer Entrance Hall Vase" and world.options.enable_obscure_locations != 2:
             if world.options.enable_obscure_locations == 0: continue
-            location_key = k
             locs = get_location_names_with_ids(["Allowance Token - Outer Entrance Hall Vase"])
             world.get_region(v[LOCATION_ROOM_KEY]).add_locations(locs, BluePrinceLocation)
-            locations_to_setup[location_key] = get_location_rule(location_key)
+            locations_to_setup["Allowance Token - Outer Entrance Hall Vase"] = get_location_rule("Allowance Token - Outer Entrance Hall Vase")
             world.get_location("Allowance Token - Outer Entrance Hall Vase").progress_type = LocationProgressType.EXCLUDED
+            continue
+
+        if world.options.throne_room_prominence.value == 2 and k == f"Floorplan - {THRONE_ROOM}":
+            reg = world.get_region(v[LOCATION_ROOM_KEY])
+            loc = BluePrinceLocation(world.player, k, get_location_names_with_ids([k])[k], reg)
+            loc.place_locked_item(world.create_item(THRONE_ROOM))
+
+            reg.locations.append(loc)
+
+            locations_to_setup[k] = get_location_rule(k)
             continue
 
         location_key = k
@@ -362,7 +334,10 @@ def get_location_rule(location_key: str) -> Rule:
     if isinstance(rule, Rule): # Added this because pylance was showing an error
         return rule
 
-    raise Exception(f"Invalid rule for location {location_key}: {rule}")
+    if callable(rule):
+        return rule
+
+    raise TypeError(f"Invalid rule for location {location_key}: {rule}")
 
 def create_events(world: BluePrinceWorld) -> None:
 
@@ -400,39 +375,30 @@ def create_events(world: BluePrinceWorld) -> None:
 
     # Set Victory as opening X Sanctums.
     if world.options.goal_type.value == GoalType.option_sanctum:
-        # Generate the necessary events for the solve count.
-        for region in [
-            ORINDA_ARIES_SANCTUM,
-            FENN_ARIES_SANCTUM,
-            ARCH_ARIES_SANCTUM,
-            ERAJA_SANCTUM,
-            CORARICA_SANCTUM,
-            MORA_JAI_SANCTUM,
-            VERRA_SANCTUM,
-            NUANCE_SANCTUM,
-        ]:
-            world.get_region(region).add_event(
-                f"Solved {region}",
-                "Sanctum Solve",
+        # Add solve count victory condition.
+        if utils.is_sanctums_shuffled(world):
+            campsite.add_event(
+                "Solved Sanctums",
+                "Victory",
+                rule=CanReachLocationsFromList(shuffled_sanctum_solves, count=world.options.goal_sanctum_solves.value),
                 location_type=BluePrinceLocation,
                 item_type=items.BluePrinceItem,
             )
-
-        # Add solve count victory condition.
-        campsite.add_event(
-            "Solved Sanctums",
-            "Victory",
-            rule=lambda state: state.has("Sanctum Solve", world.player, world.options.goal_sanctum_solves.value),
-            location_type=BluePrinceLocation,
-            item_type=items.BluePrinceItem,
-        )
+        else:
+            campsite.add_event(
+                "Solved Sanctums",
+                "Victory",
+                rule=CanReachLocationsFromList(progressive_sanctum_solves, count=world.options.goal_sanctum_solves.value),
+                location_type=BluePrinceLocation,
+                item_type=items.BluePrinceItem,
+            )
 
     # Set Victory as ascending to the throne
     if world.options.goal_type.value == GoalType.option_ascend:
         throne_room.add_event(
             "Ascend The Throne Victory",
             "Victory",
-            lambda state: state.has("Ascend The Throne", world.player),
+            Has("Ascend The Throne"),
             location_type=BluePrinceLocation,
             item_type=items.BluePrinceItem,
         )

@@ -1,5 +1,7 @@
 from collections.abc import Mapping
-from typing import Any, List, Set
+from typing import Any, List, Set, ClassVar
+import warnings
+from typing import Any, List, Set, ClassVar
 import warnings
 
 # Imports of base Archipelago modules must be absolute.
@@ -40,14 +42,34 @@ class BluePrinceWorld(World):
     item_name_to_id = items.ITEM_NAME_TO_ID
 
     # Technically, Simon starts in the Entrance Hall, but for lore reasons, Starting at The Campsite is also acceptable, and is not a "room"
+    # We will have to rework this when we add dare mode
     origin_region_name = CAMPSITE
 
-    starting_rooms = []  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
+    starting_rooms : List  # populated in items.py if room_draft_sanity is on, otherwise remains empty and unused
+    shop_item_prices : dict[str, int] # populated in rules.py based on CostRando option
+    morajai_box_color_codes : dict[str, str] # populated in rules.py based on MoraJaiRando option
 
     item_name_groups = ITEMS_BY_GROUPS
     location_name_groups = LOCATIONS_BY_GROUPS
 
-    dares : Set[str] = set()
+    # Dares for dares mode
+    dares : Set[str]
+
+    # "soft"/"glitched" location access fake item for UT
+    glitches_item_name = "Does it never end?"
+
+    # This defines the map page file locations for ut
+    # tracker_world: ClassVar[dict[str, Any]] = {
+    #     "map_page_folder": "tracker",
+    #     "map_page_maps": "maps/maps.json",
+    #     "map_page_locations": "locations/the_grounds.json",
+    #     "item_page_items": "items/items.json",
+    #     "item_page_item_layouts": {
+    #         "name": "Rooms",
+    #         "items": "Rooms",
+    #         "cols": 5
+    #     }
+    # }
 
     # validate settings early in the generation process
     def generate_early(self) -> None:
@@ -79,7 +101,7 @@ class BluePrinceWorld(World):
     def create_items(self) -> None:
         items.create_all_items(self)
 
-    def create_item(self, name: str) -> items.BluePrinceItem:
+    def create_item(self, name: str) -> items.BluePrinceItem:    
         return items.create_item_with_correct_classification(self, name)
 
     def get_filler_item_name(self) -> str:
@@ -123,5 +145,14 @@ class BluePrinceWorld(World):
             "start_inventory",
         )
         slot_data["starting_rooms"] = [room.name for room in self.starting_rooms]
+        slot_data["shop_item_prices"] = self.shop_item_prices
+        slot_data["mora_jai_box_color_codes"] = self.morajai_box_color_codes
+        slot_data["dares"] = self.dares
         slot_data["world_version"] = self.world_version
         return slot_data
+
+    # This is for Universal Tracker
+    # Allows UT to get the world state without needing the player yaml
+    # def interpret_slot_data(self, slot_data: dict[str, Any]):
+        
+    #     pass
