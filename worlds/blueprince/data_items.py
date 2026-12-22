@@ -543,6 +543,7 @@ gift_shop_items = {
         ITEM_ID_KEY: 4006,
         ITEM_ITEM_CLASSIFICATION_KEY: ItemClassification.progression,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
 }
 

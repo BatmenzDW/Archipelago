@@ -22,3 +22,6 @@ def is_sanctums_shuffled(world: "BluePrinceWorld") -> bool:
 
 def is_sanctums_progressive(world: "BluePrinceWorld") -> bool:
     return not world.options.sanctums_shuffled
+
+def is_trophy_sanity(world: "BluePrinceWorld") -> bool:
+    return world.options.trophy_sanity

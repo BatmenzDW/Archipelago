@@ -154,60 +154,14 @@ def create_regular_locations(world: BluePrinceWorld) -> None:
         if IMPLEMENTATION_STATUS in v and v[IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
             continue
 
-        if MIN_GOAL in v and not utils.is_at_least_goal(v[MIN_GOAL], world):
+        if MIN_GOAL in v and not utils.is_at_least_goal(v[MIN_GOAL], world): # Skip locations that are at or past the goal
             continue
 
         if OPTIONS_REQUIREMENT in v and not utils.meets_options_requirement(v[OPTIONS_REQUIREMENT], world):
             continue
 
-        if world.options.goal_type.value < 4 and k in ["Ascend The Throne", "Throne of the Blue Prince Mora Jai Box"]:
-            continue
-
-        if world.options.goal_type.value < 3 and (k in aries_court_mora_jai_boxes or k in ["First Pickup - KEY of Aries", "First Pickup - ROYAL SCEPTER"]):
-            continue
-
-        if world.options.goal_type.value < 2 and (k in sanctum_keys or 
-            k in ["First Pickup - LUNCH BOX", 
-                  "First Pickup - CURSED EFFIGY", 
-                  CURSED_COFFERS, 
-                  "First Pickup - CROWN", 
-                  "Underpass Mora Jai Box", 
-                  "Floorplan - Treasure Trove",
-                  "Gift Shop - Mt. Holly Tee", 
-                  "Gift Shop - Lunch Box", 
-                  "Gift Shop - Swim Trunks", 
-                  "Gift Shop - Swim Bird Plushie", 
-                  "Gift Shop - Blue Tents", 
-                  "Gift Shop - Cursed Coffers"]
-            or k in [f"Solved {s}" for s in [
-            ORINDA_ARIES_SANCTUM,
-            FENN_ARIES_SANCTUM,
-            ARCH_ARIES_SANCTUM,
-            ERAJA_SANCTUM,
-            CORARICA_SANCTUM,
-            MORA_JAI_SANCTUM,
-            VERRA_SANCTUM,
-            NUANCE_SANCTUM,
-        ]] or k in [f"{s} Mora Jai Box" for s in [
-            ORINDA_ARIES_SANCTUM,
-            FENN_ARIES_SANCTUM,
-            ARCH_ARIES_SANCTUM,
-            ERAJA_SANCTUM,
-            CORARICA_SANCTUM,
-            MORA_JAI_SANCTUM,
-            VERRA_SANCTUM,
-            NUANCE_SANCTUM,
-        ]]):
-            continue 
-
-        if world.options.goal_type.value < 1 and (k in ["First Pickup - BASEMENT KEY", "Break Tunnel Wall"] or "Unlock Basement Door" in k):
-            continue # Skip locations that are past or at the goal
-
-        if world.options.trophy_sanity == False and (k in trophies or k in ["Gift Shop - Blue Tents"]):
+        if world.options.trophy_sanity == False and k in trophies:
             continue # Skip placing trophies when trophy sanity is off
-
-        if world.options.item_logic_mode.value <= 1 and k == "Trophy of Wealth":
-            continue # Trophy of Wealth is impractical on basic item logic
 
         if not is_implemented(k, world):
             continue

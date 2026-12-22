@@ -14,56 +14,67 @@ trophies = {
     "Full House Trophy": {
         LOCATION_ID_KEY: all_areas[ENTRANCE_HALL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ENTRANCE_HALL,
-        LOCATION_RULE_SIMPLE_COMMON: HasFromList(*(directory_rooms + [SECRET_GARDEN_KEY, KEY_8]), count=43)
+        LOCATION_RULE_SIMPLE_COMMON: HasFromList(*(directory_rooms + [SECRET_GARDEN_KEY, KEY_8]), count=43),
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Trophy of Invention": {
         LOCATION_ID_KEY: all_areas[WORKSHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: WORKSHOP,
         LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BURNING_GLASS) & CanReachItemLocation(DETECTOR_SHOVEL) & CanReachItemLocation(DOWSING_ROD) & CanReachItemLocation(ELECTROMAGNET) & CanReachItemLocation(JACK_HAMMER) & CanReachItemLocation(LUCKY_PURSE) & CanReachItemLocation(PICK_SOUND_AMPLIFIER) & CanReachItemLocation(POWER_HAMMER),
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Trophy of Drafting": {
         LOCATION_ID_KEY: all_areas[MAIL_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: MAIL_ROOM,
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegionsFromList(*[x for x in rooms if rooms[x][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_D and not rooms[x][OUTER_ROOM_KEY] and x not in core_rooms and x not in [MECHANARIUM]], count=20), # Mechanarium is a dead end for pathing, but doesn't count for the trophy
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
         # TODO: Needs a certain number of Ts/Xs; Secret Passage also counts as a dead end and would reduce the required number of Ts by 1 or Xs by 0.5
     },
     "Trophy of Wealth": {
         LOCATION_ID_KEY: all_areas[SHOWROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: SHOWROOM,
         LOCATION_RULE_SIMPLE_COMMON: ShowroomRule("Trophy of Wealth"), 
-        LOCATION_SHOP_COST: {f"{SHOWROOM} - Trophy of Wealth": 300} # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom.
+        LOCATION_SHOP_COST: {f"{SHOWROOM} - Trophy of Wealth": 300}, # for now, this is an estimate on the amount of money needed to buy this and all other items from the Showroom.
+        OPTIONS_REQUIREMENT: lambda world: utils.is_trophy_sanity(world) and world.options.item_logic_mode.value <= 1,
         # Will need to be reworked with cost rando to be the cost + the min cost to buy out showroom
     },
     "Inheritance Trophy": {
         LOCATION_ID_KEY: all_areas[ROOM_46][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ROOM_46,
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Bullseye Trophy": {
         LOCATION_ID_KEY: all_areas[BILLIARD_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: BILLIARD_ROOM,
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "A Logical Trophy": {
         LOCATION_ID_KEY: all_areas[PARLOR][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: PARLOR,
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Trophy 8": {
         LOCATION_ID_KEY: all_areas[ROOM_8][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ROOM_8,
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Explorer's Trophy": {
         LOCATION_ID_KEY: all_areas[ENTRANCE_HALL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: ENTRANCE_HALL,
         LOCATION_RULE_SIMPLE_COMMON:  CanReachRegionsFromList(*[x for x in room_layout_lists[INNER_ROOM_KEY] if x not in core_rooms], count=(len(room_layout_lists[INNER_ROOM_KEY]) - len(core_rooms))),
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Trophy of Sigils": {
         LOCATION_ID_KEY: all_areas[ENTRANCE_HALL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
         LOCATION_ROOM_KEY: ENTRANCE_HALL,
         LOCATION_RULE_SIMPLE_COMMON: Filtered(CanReachAllLocations(*[f"Sanctum Solve - {s}" for s in SANCTUMS]), options=[OptionFilter(SanctumsShuffled, True)]) | Filtered(CanReachAllLocations(*[f"Sanctum Solve - Sanctum {i+1}" for i in range(8)]), options=[OptionFilter(SanctumsShuffled, False)]),
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Diploma Trophy": {
         LOCATION_ID_KEY: all_areas[ENTRANCE_HALL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3,
         LOCATION_ROOM_KEY: ENTRANCE_HALL,
         LOCATION_RULE_SIMPLE_COMMON: Has("Progressive Classroom", count=9),
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     }
 
     # For if we add new game+ trophies, mostly here for completeness sake
@@ -150,6 +161,7 @@ aries_court_mora_jai_boxes = {
         LOCATION_ID_KEY: all_areas[ARIES_COURT][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + n,
         LOCATION_ROOM_KEY: ARIES_COURT,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: ASCEND_GOAL,
     } for n in range(1, 9)
 }
 
@@ -167,6 +179,7 @@ mora_jai_boxes = {
         LOCATION_ROOM_KEY: THE_UNDERPASS,
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(BOILER_ROOM),
         # lambda state, world: state.can_reach_region(BOILER_ROOM, world.player) and can_reach_with_dares(world, BOILER_ROOM, "Region")
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Tomb Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[TOMB][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -195,7 +208,8 @@ mora_jai_boxes = {
     "Throne of the Blue Prince Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[THRONE_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: THRONE_ROOM,
-        LOCATION_RULE_SIMPLE_COMMON: Has("Ascend The Throne", options=[OptionFilter(GoalType, GoalType.option_blueprints, "ge")]),
+        LOCATION_RULE_SIMPLE_COMMON: Has("Ascend The Throne"),
+        MIN_GOAL: TUNNEL_GOAL,
     },
     "Arch Aries Sanctum Mora Jai Box": {
         LOCATION_ID_KEY: all_areas[ARCH_ARIES_SANCTUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -315,7 +329,8 @@ found_floorplans = {
         LOCATION_ROOM_KEY: THE_UNDERPASS,
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(BOILER_ROOM),
         # lambda state, world: state.can_reach_region(BOILER_ROOM, world.player) and can_reach_with_dares(world, BOILER_ROOM, "Region"),
-        NONSANITY_LOCATION_KEY: TREASURE_TROVE
+        NONSANITY_LOCATION_KEY: TREASURE_TROVE,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Floorplan - Throne Room": {
         LOCATION_ID_KEY: all_areas[ORINDIAN_RUINS][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -358,24 +373,28 @@ gift_shop_items = {
         LOCATION_ROOM_KEY: GIFT_SHOP,
         NONSANITY_LOCATION_KEY: MT_HOLLY_TEE,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Gift Shop - Lunch Box": {
         LOCATION_ID_KEY: all_areas[GIFT_SHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: GIFT_SHOP,
         NONSANITY_LOCATION_KEY: GIFT_SHOP_LUNCH_BOX,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Gift Shop - Swim Trunks": {
         LOCATION_ID_KEY: all_areas[GIFT_SHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 2,
         LOCATION_ROOM_KEY: GIFT_SHOP,
         NONSANITY_LOCATION_KEY: SWIM_TRUNKS,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Gift Shop - Swim Bird Plushie": {
         LOCATION_ID_KEY: all_areas[GIFT_SHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 3,
         LOCATION_ROOM_KEY: GIFT_SHOP,
         NONSANITY_LOCATION_KEY: SWIM_BIRD_PLUSHIE,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Gift Shop - Blue Tents": {
         LOCATION_ID_KEY: all_areas[GIFT_SHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 4,
@@ -383,6 +402,8 @@ gift_shop_items = {
         LOCATION_RULE_SIMPLE_COMMON: CanReachAllLocations(*list(trophies)),
         NONSANITY_LOCATION_KEY: BLUE_TENTS,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
+        OPTIONS_REQUIREMENT: utils.is_trophy_sanity,
     },
     "Gift Shop - Cursed Coffers": {
         LOCATION_ID_KEY: all_areas[GIFT_SHOP][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 5,
@@ -390,6 +411,7 @@ gift_shop_items = {
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(SHRINE) | (Has(THE_CURSE_OF_BLACK_BRIDGE) & CanReachRegion(LIBRARY)),
         NONSANITY_LOCATION_KEY: CURSED_COFFERS,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     }
 }
 
@@ -977,7 +999,7 @@ special_key_pickup = {
         LOCATION_ROOM_KEY: CAMPSITE,
         LOCATION_ITEM_KEY: BASEMENT_KEY,
         LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(ANTECHAMBER) | SpiralOfStarsRule(),
-        
+        MIN_GOAL: ROOM46_GOAL,
     },
     "First Pickup - CAR KEYS": {
         LOCATION_ID_KEY: all_areas[CAMPSITE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 31, # Doesn't spawn there, but putting it there and adding spawn locations as requirements
@@ -1159,7 +1181,7 @@ unique_item_pickup = {
         LOCATION_ID_KEY: all_areas[ROOM_46][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 6,
         LOCATION_ROOM_KEY: ROOM_46,
         LOCATION_ITEM_KEY: CROWN,
-        
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - CURSED EFFIGY": {
         LOCATION_ID_KEY: all_areas[SHRINE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1171,6 +1193,7 @@ unique_item_pickup = {
             ),
             CanReachRegion(GIFT_SHOP) # Remove this dependency one gift shop items are implemented
         ),
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - DIARY KEY": {
         LOCATION_ID_KEY: all_areas[TOMB][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 101,
@@ -1185,7 +1208,8 @@ unique_item_pickup = {
         LOCATION_ID_KEY: all_areas[ARIES_COURT][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: ARIES_COURT,
         LOCATION_ITEM_KEY: KEY_OF_ARIES,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(OBSERVATORY)
+        LOCATION_RULE_SIMPLE_COMMON: CanReachRegion(OBSERVATORY),
+        MIN_GOAL: ASCEND_GOAL,
     },
     "First Pickup - LUNCH BOX": {
         LOCATION_ID_KEY: all_areas[DINING_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1193,7 +1217,8 @@ unique_item_pickup = {
         LOCATION_ITEM_KEY: LUNCH_BOX,
         LOCATION_RULE_SIMPLE_COMMON: And(CanReachRegion(GIFT_SHOP), HasCoins(f"{GIFT_SHOP} - {LUNCH_BOX}")),
         # Remove gift shop dependency once gift shop items are implemented
-        LOCATION_SHOP_COST: {f"{GIFT_SHOP} - {LUNCH_BOX}": 15}
+        LOCATION_SHOP_COST: {f"{GIFT_SHOP} - {LUNCH_BOX}": 15},
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - MICROCHIP 1": {
         LOCATION_ID_KEY: all_areas[WEST_PATH][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1241,6 +1266,7 @@ unique_item_pickup = {
                 CanReachRegion(COAT_CHECK)
             )
         ),
+        MIN_GOAL: ASCEND_GOAL,
     }
 }
 
@@ -1500,6 +1526,7 @@ sanctum_keys = {
         LOCATION_ROOM_KEY: ROOM_46,
         LOCATION_ITEM_KEY: SANCTUM_KEY_ANTECHAMBER,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Vault": {
         LOCATION_ID_KEY: all_areas[VAULT][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
@@ -1507,36 +1534,42 @@ sanctum_keys = {
         LOCATION_ITEM_KEY: SANCTUM_KEY_VAULT,
         LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(VAULT_KEY_370),
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Clock Tower": {
         LOCATION_ID_KEY: all_areas[CLOCK_TOWER][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: CLOCK_TOWER,
         LOCATION_ITEM_KEY: SANCTUM_KEY_CLOCK_TOWER,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Reservoir Bottom": {
         LOCATION_ID_KEY: all_areas[RESERVOIR_BOTTOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: RESERVOIR_BOTTOM,
         LOCATION_ITEM_KEY: SANCTUM_KEY_RESERVOIR,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Throne Room": {
         LOCATION_ID_KEY: all_areas[THRONE_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: THRONE_ROOM,
         LOCATION_ITEM_KEY: SANCTUM_KEY_THRONE_ROOM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Safehouse": {
         LOCATION_ID_KEY: all_areas[SAFEHOUSE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: SAFEHOUSE,
         LOCATION_ITEM_KEY: SANCTUM_KEY_SAFEHOUSE,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Music Room": {
         LOCATION_ID_KEY: all_areas[MUSIC_ROOM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: MUSIC_ROOM,
         LOCATION_ITEM_KEY: SANCTUM_KEY_MUSIC_ROOM,
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "First Pickup - Sanctum Key - Mechanarium": {
         LOCATION_ID_KEY: all_areas[MECHANARIUM][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
@@ -1544,6 +1577,7 @@ sanctum_keys = {
         LOCATION_ITEM_KEY: SANCTUM_KEY_MECHANARIUM,
         LOCATION_RULE_SIMPLE_COMMON: MechanariumDoorRule(4),
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED,
+        MIN_GOAL: SANCTUMS_GOAL,
     }
 }
 
@@ -1643,21 +1677,25 @@ doors_walls_and_gates = {
         LOCATION_ROOM_KEY: TUNNEL_AREA_PAST_SEALED_DOOR,
         LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER),
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Not currently hooked on the mod side
+        MIN_GOAL: ROOM46_GOAL,
     },
     "Unlock Basement Door The Foundation": {
         LOCATION_ID_KEY: all_areas[THE_FOUNDATION][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 1,
         LOCATION_ROOM_KEY: THE_FOUNDATION,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY)
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY),
+        MIN_GOAL: ROOM46_GOAL,
     },
     "Unlock Basement Door The Well": {
         LOCATION_ID_KEY: all_areas[THE_WELL][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: THE_WELL,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY)
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY),
+        MIN_GOAL: ROOM46_GOAL,
     },
     "Unlock Basement Door Tunnel Area": {
         LOCATION_ID_KEY: all_areas[TUNNEL_AREA_PAST_BASEMENT_KEY_DOOR][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: TUNNEL_AREA_PAST_BASEMENT_KEY_DOOR,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY)
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(BASEMENT_KEY),
+        MIN_GOAL: ROOM46_GOAL,
     },
     "Solve Tomb Puzzle 1": {
         LOCATION_ID_KEY: all_areas[CATACOMBS][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
@@ -1716,6 +1754,7 @@ misc_locations = {
             CanReachItemLocation(MORNING_STAR)
         ),
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Needs a goal past 46 as you need to be able to buy coffers from Gift Shop
+        MIN_GOAL: SANCTUMS_GOAL,
     },
     "Gasline Valve - Orchard": {
         LOCATION_ID_KEY: all_areas[APPLE_ORCHARD][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
