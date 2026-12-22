@@ -1666,17 +1666,15 @@ doors_walls_and_gates = {
         ),
         IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Not sure if this gets hooked anywhere since its not persistent
     },
-    "Break Precipice Wall": {
+    "Break The Precipice Wall": {
         LOCATION_ID_KEY: all_areas[THE_PRECIPICE][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: THE_PRECIPICE,
-        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER),
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Not currently hooked on the mod side
+        LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER)
     },
-    "Break Tunnel Wall": {
+    "Break Tunnel Area Wall": {
         LOCATION_ID_KEY: all_areas[TUNNEL_AREA_PAST_SEALED_DOOR][ROOM_ITEM_ID_KEY] * ROOM_MULTIPLIER + 100,
         LOCATION_ROOM_KEY: TUNNEL_AREA_PAST_SEALED_DOOR,
         LOCATION_RULE_SIMPLE_COMMON: CanReachItemLocation(POWER_HAMMER),
-        IMPLEMENTATION_STATUS: NOT_IMPLEMENTED, # Not currently hooked on the mod side
         MIN_GOAL: ROOM46_GOAL,
     },
     "Unlock Basement Door The Foundation": {
