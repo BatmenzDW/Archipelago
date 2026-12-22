@@ -6,6 +6,7 @@
 # allowing for a chance for that meta to not take effect
 
 Blue Prince:
+  progression_balancing: 50
   filler_item_distribution:
     nothing: 1
   
