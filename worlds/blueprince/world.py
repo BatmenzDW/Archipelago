@@ -5,7 +5,7 @@ from typing import Any, List, Set, ClassVar
 import warnings
 
 # Imports of base Archipelago modules must be absolute.
-from BaseClasses import Item, Location
+from BaseClasses import Item, Location, MultiWorld
 from worlds.AutoWorld import World
 
 from Options import OptionError
@@ -71,7 +71,8 @@ class BluePrinceWorld(World):
     #     }
     # }
 
-    def __init__(self):
+    def __init__(self, multiworld: "MultiWorld", player: int):
+        super().__init__(multiworld, player)
         self.starting_rooms = []
         self.shop_item_prices = {}
         self.morajai_box_color_codes = {}
