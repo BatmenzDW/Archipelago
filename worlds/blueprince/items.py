@@ -489,6 +489,7 @@ def create_all_items(world: BluePrinceWorld) -> None:
             k=world.options.starting_room_amount.value,
         )
         world.starting_rooms += [r for r in room_item_list if r.name == CLOSET]
+        print("Blue Prince starting rooms: ", [room.name for room in world.starting_rooms])
         itempool += [room for room in room_item_list if room not in world.starting_rooms 
                      and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
                      and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
