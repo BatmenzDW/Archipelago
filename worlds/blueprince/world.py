@@ -71,6 +71,12 @@ class BluePrinceWorld(World):
     #     }
     # }
 
+    def __init__(self):
+        self.starting_rooms = []
+        self.shop_item_prices = {}
+        self.morajai_box_color_codes = {}
+        self.dares = set()
+
     # validate settings early in the generation process
     def generate_early(self) -> None:
         if sum(self.options.filler_item_distribution.value.values()) == 0:
