@@ -2,7 +2,13 @@
     {
         "name": "The Foundation",
         "type": "toggle",
-        "img": "images/rooms/The_Foundation.png",
+        "img": "images/items/thefoundation-n.png",
         "codes": "The Foundation"
+    },
+    {
+        "name": "Spare Room",
+        "type": "toggle",
+        "img": "images/items/spareroom-n_0.png",
+        "codes": "Spare Room"
     }
 ]

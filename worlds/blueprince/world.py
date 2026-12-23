@@ -59,17 +59,17 @@ class BluePrinceWorld(World):
     glitches_item_name = "Does it never end?"
 
     # This defines the map page file locations for ut
-    # tracker_world: ClassVar[dict[str, Any]] = {
-    #     "map_page_folder": "tracker",
-    #     "map_page_maps": "maps/maps.json",
-    #     "map_page_locations": "locations/the_grounds.json",
-    #     "item_page_items": "items/items.json",
-    #     "item_page_item_layouts": {
-    #         "name": "Rooms",
-    #         "items": "Rooms",
-    #         "cols": 5
-    #     }
-    # }
+    tracker_world: ClassVar[dict[str, Any]] = {
+        # "map_page_folder": "tracker",
+        # "map_page_maps": "maps/maps.json",
+        # "map_page_locations": "locations/the_grounds.json",
+        "item_page_items": "items/items.json",
+        "item_page_item_layouts": {
+            "name": "Rooms",
+            "items": "Rooms",
+            "cols": 5
+        }
+    }
 
     def __init__(self, multiworld: "MultiWorld", player: int):
         super().__init__(multiworld, player)
