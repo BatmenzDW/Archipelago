@@ -3,9 +3,7 @@
         "name": "Orchard",
         "children": [
             {
-                "name": "Orchard Gate",
-                "x": 0,
-                "y": 0
+                "name": "Orchard Gate"
             }
         ]
     }

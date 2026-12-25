@@ -2,6 +2,56 @@ from BaseClasses import ItemClassification
 
 from .constants import *
 
+# region _build_tracker_data stuff
+
+# from enum import IntFlag 
+# from constants import *
+
+# class ItemClassification(IntFlag):
+#     filler = 0b00000
+#     """ aka trash, as in filler items like ammo, currency etc """
+
+#     progression = 0b00001
+#     """ Item that is logically relevant.
+#     Protects this item from being placed on excluded or unreachable locations. """
+
+#     useful = 0b00010
+#     """ Item that is especially useful.
+#     Protects this item from being placed on excluded or unreachable locations.
+#     When combined with another flag like "progression", it means "an especially useful progression item". """
+
+#     trap = 0b00100
+#     """ Item that is detrimental in some way. """
+
+#     skip_balancing = 0b01000
+#     """ should technically never occur on its own
+#     Item that is logically relevant, but progression balancing should not touch.
+
+#     Possible reasons for why an item should not be pulled ahead by progression balancing:
+#     1. This item is quite insignificant, so pulling it earlier doesn't help (currency/etc.)
+#     2. It is important for the player experience that this item is evenly distributed in the seed (e.g. goal items) """
+
+#     deprioritized = 0b10000
+#     """ Should technically never occur on its own.
+#     Will not be considered for priority locations,
+#     unless Priority Locations Fill runs out of regular progression items before filling all priority locations.
+
+#     Should be used for items that would feel bad for the player to find on a priority location.
+#     Usually, these are items that are plentiful or insignificant. """
+
+#     progression_deprioritized_skip_balancing = 0b11001
+#     """ Since a common case of both skip_balancing and deprioritized is "insignificant progression",
+#     these items often want both flags. """
+
+#     progression_skip_balancing = 0b01001  # only progression gets balanced
+#     progression_deprioritized = 0b10001  # only progression can be placed during priority fill
+
+#     def as_flag(self) -> int:
+#         """As Network API flag int."""
+#         return int(self & 0b00111)
+
+# endregion _build_tracker_data stuff
+
 core_rooms = {
     ANTECHAMBER: {
         ROOM_ITEM_ID_KEY: 45,
@@ -1990,6 +2040,7 @@ ITEMS_BY_GROUPS |= {
     "Dead End Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_D and room not in core_rooms],
     "Straight Rooms": [room for room in rooms if rooms[room][ROOM_LAYOUT_TYPE_KEY] == ROOM_LAYOUT_TYPE_I and room not in core_rooms],
     "Rooms": [room for room in rooms if room not in core_rooms and room not in classrooms and room not in [ROOM_8, SECRET_GARDEN, BOOKSHOP]] + [KEY_8, SECRET_GARDEN_KEY, "Progressive Classroom"],
+    "All Rooms": list(rooms),
 }
 
 LOCATIONS_BY_GROUPS |= {

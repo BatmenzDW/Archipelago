@@ -6,9 +6,702 @@
         "codes": "The Foundation"
     },
     {
+        "name": "Entrance Hall",
+        "type": "static",
+        "img": "images/items/entrancehall-4_0.png",
+        "codes": "Entrance Hall"
+    },
+    {
         "name": "Spare Room",
         "type": "toggle",
         "img": "images/items/spareroom-n_0.png",
         "codes": "Spare Room"
+    },
+    {
+        "name": "Rotunda",
+        "type": "toggle",
+        "img": "images/items/rotunda-n_0.png",
+        "codes": "Rotunda"
+    },
+    {
+        "name": "Parlor",
+        "type": "toggle",
+        "img": "images/items/parlor-n_0.png",
+        "codes": "Parlor"
+    },
+    {
+        "name": "Billiard Room",
+        "type": "toggle",
+        "img": "images/items/billiardroom-n_0.png",
+        "codes": "Billiard Room"
+    },
+    {
+        "name": "Gallery",
+        "type": "toggle",
+        "img": "images/items/gallery-n_0.png",
+        "codes": "Gallery"
+    },
+    {
+        "name": "Room 8",
+        "type": "toggle",
+        "img": "images/items/room8-w_0.png",
+        "codes": "Room 8"
+    },
+    {
+        "name": "Closet",
+        "type": "toggle",
+        "img": "images/items/closet-n_0.png",
+        "codes": "Closet"
+    },
+    {
+        "name": "Walk-In Closet",
+        "type": "toggle",
+        "img": "images/items/walkincloset-n.png",
+        "codes": "Walk-In Closet"
+    },
+    {
+        "name": "Attic",
+        "type": "toggle",
+        "img": "images/items/attic-n.png",
+        "codes": "Attic"
+    },
+    {
+        "name": "Storeroom",
+        "type": "toggle",
+        "img": "images/items/storeroom-n_0.png",
+        "codes": "Storeroom"
+    },
+    {
+        "name": "Nook",
+        "type": "toggle",
+        "img": "images/items/nook-n.png",
+        "codes": "Nook"
+    },
+    {
+        "name": "Garage",
+        "type": "toggle",
+        "img": "images/items/garage-n_0.png",
+        "codes": "Garage"
+    },
+    {
+        "name": "Music Room",
+        "type": "toggle",
+        "img": "images/items/musicroom-n.png",
+        "codes": "Music Room"
+    },
+    {
+        "name": "Locker Room",
+        "type": "toggle",
+        "img": "images/items/lockerroom-n.png",
+        "codes": "Locker Room"
+    },
+    {
+        "name": "Den",
+        "type": "toggle",
+        "img": "images/items/den-n_0.png",
+        "codes": "Den"
+    },
+    {
+        "name": "Wine Cellar",
+        "type": "toggle",
+        "img": "images/items/winecellar-n_0.png",
+        "codes": "Wine Cellar"
+    },
+    {
+        "name": "Trophy Room",
+        "type": "toggle",
+        "img": "images/items/trophyroom-n_0.png",
+        "codes": "Trophy Room"
+    },
+    {
+        "name": "Ballroom",
+        "type": "toggle",
+        "img": "images/items/ballroom-n.png",
+        "codes": "Ballroom"
+    },
+    {
+        "name": "Pantry",
+        "type": "toggle",
+        "img": "images/items/pantry-n.png",
+        "codes": "Pantry"
+    },
+    {
+        "name": "Rumpus Room",
+        "type": "toggle",
+        "img": "images/items/rumpusroom-n_0.png",
+        "codes": "Rumpus Room"
+    },
+    {
+        "name": "Vault",
+        "type": "toggle",
+        "img": "images/items/vault-n.png",
+        "codes": "Vault"
+    },
+    {
+        "name": "Office",
+        "type": "toggle",
+        "img": "images/items/office-n.png",
+        "codes": "Office"
+    },
+    {
+        "name": "Drawing Room",
+        "type": "toggle",
+        "img": "images/items/drawingroom-n.png",
+        "codes": "Drawing Room"
+    },
+    {
+        "name": "Study",
+        "type": "toggle",
+        "img": "images/items/study-n.png",
+        "codes": "Study"
+    },
+    {
+        "name": "Library",
+        "type": "toggle",
+        "img": "images/items/library-n.png",
+        "codes": "Library"
+    },
+    {
+        "name": "Chamber of Mirrors",
+        "type": "toggle",
+        "img": "images/items/chamberofmirrors-4_0.png",
+        "codes": "Chamber of Mirrors"
+    },
+    {
+        "name": "The Pool",
+        "type": "toggle",
+        "img": "images/items/thepool-n_0.png",
+        "codes": "The Pool"
+    },
+    {
+        "name": "Drafting Studio",
+        "type": "toggle",
+        "img": "images/items/draftingstudio-n.png",
+        "codes": "Drafting Studio"
+    },
+    {
+        "name": "Utility Closet",
+        "type": "toggle",
+        "img": "images/items/utilitycloset-n_0.png",
+        "codes": "Utility Closet"
+    },
+    {
+        "name": "Boiler Room",
+        "type": "toggle",
+        "img": "images/items/boilerroom-n.png",
+        "codes": "Boiler Room"
+    },
+    {
+        "name": "Pump Room",
+        "type": "toggle",
+        "img": "images/items/pumproom-n.png",
+        "codes": "Pump Room"
+    },
+    {
+        "name": "Security",
+        "type": "toggle",
+        "img": "images/items/security-n_0.png",
+        "codes": "Security"
+    },
+    {
+        "name": "Workshop",
+        "type": "toggle",
+        "img": "images/items/workshop-n.png",
+        "codes": "Workshop"
+    },
+    {
+        "name": "Laboratory",
+        "type": "toggle",
+        "img": "images/items/laboratory-n.png",
+        "codes": "Laboratory"
+    },
+    {
+        "name": "Sauna",
+        "type": "toggle",
+        "img": "images/items/sauna-n_0.png",
+        "codes": "Sauna"
+    },
+    {
+        "name": "Coat Check",
+        "type": "toggle",
+        "img": "images/items/coatcheck-n_0.png",
+        "codes": "Coat Check"
+    },
+    {
+        "name": "Mail Room",
+        "type": "toggle",
+        "img": "images/items/mailroom-n_0.png",
+        "codes": "Mail Room"
+    },
+    {
+        "name": "Freezer",
+        "type": "toggle",
+        "img": "images/items/freezer-n.png",
+        "codes": "Freezer"
+    },
+    {
+        "name": "Dining Room",
+        "type": "toggle",
+        "img": "images/items/diningroom-n_0.png",
+        "codes": "Dining Room"
+    },
+    {
+        "name": "Observatory",
+        "type": "toggle",
+        "img": "images/items/observatory-n.png",
+        "codes": "Observatory"
+    },
+    {
+        "name": "Conference Room",
+        "type": "toggle",
+        "img": "images/items/conferenceroom-n.png",
+        "codes": "Conference Room"
+    },
+    {
+        "name": "Aquarium",
+        "type": "toggle",
+        "img": "images/items/aquarium-n_0.png",
+        "codes": "Aquarium"
+    },
+    {
+        "name": "Antechamber",
+        "type": "static",
+        "img": "images/items/antechamber_0.png",
+        "codes": "Antechamber"
+    },
+    {
+        "name": "Room 46",
+        "type": "static",
+        "img": "images/items/room46-n_0.png",
+        "codes": "Room 46"
+    },
+    {
+        "name": "Classroom",
+        "type": "progressive",
+        "stages": [
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            },
+            {
+                "img": "images/items/classroom-n_0.png",
+                "codes": "Progressive Classroom",
+                "inherit_codes": true
+            }
+        ]
+    },
+    {
+        "name": "Dovecote",
+        "type": "toggle",
+        "img": "images/items/dovecote-n_0.png",
+        "codes": "Dovecote"
+    },
+    {
+        "name": "The Kennel",
+        "type": "toggle",
+        "img": "images/items/thekennel-n_0.png",
+        "codes": "The Kennel"
+    },
+    {
+        "name": "Clock Tower",
+        "type": "toggle",
+        "img": "images/items/clocktower-n_0.png",
+        "codes": "Clock Tower"
+    },
+    {
+        "name": "Planetarium",
+        "type": "toggle",
+        "img": "images/items/planetarium-n_0.png",
+        "codes": "Planetarium"
+    },
+    {
+        "name": "Mechanarium",
+        "type": "toggle",
+        "img": "images/items/mechanarium-n_0.png",
+        "codes": "Mechanarium"
+    },
+    {
+        "name": "Toolshed",
+        "type": "toggle",
+        "img": "images/items/toolshed-n_0.png",
+        "codes": "Toolshed"
+    },
+    {
+        "name": "Shelter",
+        "type": "toggle",
+        "img": "images/items/shelter-n.png",
+        "codes": "Shelter"
+    },
+    {
+        "name": "Schoolhouse",
+        "type": "toggle",
+        "img": "images/items/schoolhouse-n.png",
+        "codes": "Schoolhouse"
+    },
+    {
+        "name": "Shrine",
+        "type": "toggle",
+        "img": "images/items/shrine-n_0.png",
+        "codes": "Shrine"
+    },
+    {
+        "name": "Dormitory",
+        "type": "toggle",
+        "img": "images/items/dormitory-n_0.png",
+        "codes": "Dormitory"
+    },
+    {
+        "name": "Hovel",
+        "type": "toggle",
+        "img": "images/items/hovel-n_0.png",
+        "codes": "Hovel"
+    },
+    {
+        "name": "Bedroom",
+        "type": "toggle",
+        "img": "images/items/masterbedroom-n.png",
+        "codes": "Bedroom"
+    },
+    {
+        "name": "Boudoir",
+        "type": "toggle",
+        "img": "images/items/boudoir-n_0.png",
+        "codes": "Boudoir"
+    },
+    {
+        "name": "Guest Bedroom",
+        "type": "toggle",
+        "img": "images/items/guestbedroom-n.png",
+        "codes": "Guest Bedroom"
+    },
+    {
+        "name": "Nursery",
+        "type": "toggle",
+        "img": "images/items/nursery-n_0.png",
+        "codes": "Nursery"
+    },
+    {
+        "name": "Servant's Quarters",
+        "type": "toggle",
+        "img": "images/items/servantsquarters-n_0.png",
+        "codes": "Servant's Quarters"
+    },
+    {
+        "name": "Bunk Room",
+        "type": "toggle",
+        "img": "images/items/bunkroom-n_0.png",
+        "codes": "Bunk Room"
+    },
+    {
+        "name": "Her Ladyship's Chamber",
+        "type": "toggle",
+        "img": "images/items/herladyshipschamber-n.png",
+        "codes": "Her Ladyship's Chamber"
+    },
+    {
+        "name": "Master Bedroom",
+        "type": "toggle",
+        "img": "images/items/masterbedroom-n.png",
+        "codes": "Master Bedroom"
+    },
+    {
+        "name": "Vestibule",
+        "type": "toggle",
+        "img": "images/items/vestibule-4.png",
+        "codes": "Vestibule"
+    },
+    {
+        "name": "Tunnel",
+        "type": "toggle",
+        "img": "images/items/tunnel-n_0.png",
+        "codes": "Tunnel"
+    },
+    {
+        "name": "Hallway",
+        "type": "toggle",
+        "img": "images/items/hallway-n.png",
+        "codes": "Hallway"
+    },
+    {
+        "name": "West Wing Hall",
+        "type": "toggle",
+        "img": "images/items/westwinghall-n.png",
+        "codes": "West Wing Hall"
+    },
+    {
+        "name": "East Wing Hall",
+        "type": "toggle",
+        "img": "images/items/eastwinghall-n.png",
+        "codes": "East Wing Hall"
+    },
+    {
+        "name": "Corridor",
+        "type": "toggle",
+        "img": "images/items/corridor-ns_0.png",
+        "codes": "Corridor"
+    },
+    {
+        "name": "Passageway",
+        "type": "toggle",
+        "img": "images/items/passageway-4_0.png",
+        "codes": "Passageway"
+    },
+    {
+        "name": "Secret Passage",
+        "type": "toggle",
+        "img": "images/items/secretpassage-n_0.png",
+        "codes": "Secret Passage"
+    },
+    {
+        "name": "Foyer",
+        "type": "toggle",
+        "img": "images/items/foyer-ns_0.png",
+        "codes": "Foyer"
+    },
+    {
+        "name": "Great Hall",
+        "type": "toggle",
+        "img": "images/items/greathall-ns.png",
+        "codes": "Great Hall"
+    },
+    {
+        "name": "Solarium",
+        "type": "toggle",
+        "img": "images/items/solarium-n_0.png",
+        "codes": "Solarium"
+    },
+    {
+        "name": "Conservatory",
+        "type": "toggle",
+        "img": "images/items/conservatory-n.png",
+        "codes": "Conservatory"
+    },
+    {
+        "name": "Root Cellar",
+        "type": "toggle",
+        "img": "images/items/rootcellar-n.png",
+        "codes": "Root Cellar"
+    },
+    {
+        "name": "Terrace",
+        "type": "toggle",
+        "img": "images/items/terrace-n_0.png",
+        "codes": "Terrace"
+    },
+    {
+        "name": "Patio",
+        "type": "toggle",
+        "img": "images/items/patio-n_0.png",
+        "codes": "Patio"
+    },
+    {
+        "name": "Courtyard",
+        "type": "toggle",
+        "img": "images/items/courtyard-n_0.png",
+        "codes": "Courtyard"
+    },
+    {
+        "name": "Cloister",
+        "type": "toggle",
+        "img": "images/items/cloister-4_0.png",
+        "codes": "Cloister"
+    },
+    {
+        "name": "Veranda",
+        "type": "toggle",
+        "img": "images/items/veranda-n.png",
+        "codes": "Veranda"
+    },
+    {
+        "name": "Greenhouse",
+        "type": "toggle",
+        "img": "images/items/greenhouse-n.png",
+        "codes": "Greenhouse"
+    },
+    {
+        "name": "Morning Room",
+        "type": "toggle",
+        "img": "images/items/morningroom-n.png",
+        "codes": "Morning Room"
+    },
+    {
+        "name": "Secret Garden",
+        "type": "toggle",
+        "img": "images/items/secretgarden-n_0.png",
+        "codes": "Secret Garden"
+    },
+    {
+        "name": "Casino",
+        "type": "toggle",
+        "img": "images/items/casino-ne_0.png",
+        "codes": "Casino"
+    },
+    {
+        "name": "Trading Post",
+        "type": "toggle",
+        "img": "images/items/tradingpost-n_0.png",
+        "codes": "Trading Post"
+    },
+    {
+        "name": "Commissary",
+        "type": "toggle",
+        "img": "images/items/commissary-n.png",
+        "codes": "Commissary"
+    },
+    {
+        "name": "Kitchen",
+        "type": "toggle",
+        "img": "images/items/kitchen-n.png",
+        "codes": "Kitchen"
+    },
+    {
+        "name": "Locksmith",
+        "type": "toggle",
+        "img": "images/items/locksmith-n.png",
+        "codes": "Locksmith"
+    },
+    {
+        "name": "Showroom",
+        "type": "toggle",
+        "img": "images/items/showroom-ns_0.png",
+        "codes": "Showroom"
+    },
+    {
+        "name": "Laundry Room",
+        "type": "toggle",
+        "img": "images/items/laundryroom-n.png",
+        "codes": "Laundry Room"
+    },
+    {
+        "name": "Bookshop",
+        "type": "toggle",
+        "img": "images/items/bookshop-n_0.png",
+        "codes": "Bookshop"
+    },
+    {
+        "name": "The Armory",
+        "type": "toggle",
+        "img": "images/items/thearmory-n.png",
+        "codes": "The Armory"
+    },
+    {
+        "name": "Gift Shop",
+        "type": "toggle",
+        "img": "images/items/giftshop-n.png",
+        "codes": "Gift Shop"
+    },
+    {
+        "name": "Lost & Found",
+        "type": "toggle",
+        "img": "images/items/lost&found-nw_0.png",
+        "codes": "Lost & Found"
+    },
+    {
+        "name": "Closed Exhibit",
+        "type": "toggle",
+        "img": "images/items/closedexhibit-n.png",
+        "codes": "Closed Exhibit"
+    },
+    {
+        "name": "Lavatory",
+        "type": "toggle",
+        "img": "images/items/lavatory-n_0.png",
+        "codes": "Lavatory"
+    },
+    {
+        "name": "Chapel",
+        "type": "toggle",
+        "img": "images/items/chapel-n_0.png",
+        "codes": "Chapel"
+    },
+    {
+        "name": "Maid's Chamber",
+        "type": "toggle",
+        "img": "images/items/maidschambers-n_0.png",
+        "codes": "Maid's Chamber"
+    },
+    {
+        "name": "Archives",
+        "type": "toggle",
+        "img": "images/items/archives-4_0.png",
+        "codes": "Archives"
+    },
+    {
+        "name": "Gymnasium",
+        "type": "toggle",
+        "img": "images/items/gymnasium-n.png",
+        "codes": "Gymnasium"
+    },
+    {
+        "name": "Darkroom",
+        "type": "toggle",
+        "img": "images/items/darkroom-n_0.png",
+        "codes": "Darkroom"
+    },
+    {
+        "name": "Weight Room",
+        "type": "toggle",
+        "img": "images/items/weightroom-4_0.png",
+        "codes": "Weight Room"
+    },
+    {
+        "name": "Furnace",
+        "type": "toggle",
+        "img": "images/items/furnace-n_0.png",
+        "codes": "Furnace"
+    },
+    {
+        "name": "Treasure Trove",
+        "type": "toggle",
+        "img": "images/items/treasuretrove-n.png",
+        "codes": "Treasure Trove"
+    },
+    {
+        "name": "Throne Room",
+        "type": "toggle",
+        "img": "images/items/throneroom-n.png",
+        "codes": "Throne Room"
+    },
+    {
+        "name": "Tomb",
+        "type": "toggle",
+        "img": "images/items/tomb-n_0.png",
+        "codes": "Tomb"
     }
 ]
