@@ -64,16 +64,15 @@ class StandardItemSanity(Toggle):
 
 class WorkshopSanity(Toggle):
     """
-    Not Implemented - Dev Use Only.
     This option enables workshop item sanity checks.
     That is, workshop crafted items can not be crafted until they are unlocked.
     """
 
-    display_name = "Dev: Workshop Sanity"
+    display_name = "Workshop Sanity"
 
     default = False
 
-    visibility = Visibility.none
+    visibility = Visibility.all
 
 class UpgradeDiskSanity(Toggle):
     """

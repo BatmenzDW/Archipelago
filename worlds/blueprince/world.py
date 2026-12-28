@@ -9,7 +9,7 @@ from BaseClasses import Item, Location, MultiWorld
 from worlds.AutoWorld import World
 
 from Options import OptionError
-from .constants import CAMPSITE, ITEMS_BY_GROUPS, LOCATIONS_BY_GROUPS
+from .constants import ATTIC, CAMPSITE, CLOSET, ENTRANCE_HALL, ITEMS_BY_GROUPS, LOCATIONS_BY_GROUPS, PARLOR, ROTUNDA, SPARE_ROOM, STOREROOM, THE_FOUNDATION, BILLIARD_ROOM, GALLERY, ROOM_8, WALK_IN_CLOSET
 # Imports of your world's files must be relative.
 from . import items, locations, regions, rules, web_world
 from . import (
@@ -62,7 +62,14 @@ class BluePrinceWorld(World):
     tracker_world: ClassVar[dict[str, Any]] = {
         "map_page_folder": "tracker",
         "map_page_maps": "maps/maps.json",
-        "map_page_locations": "locations/the_grounds.json",
+        "map_page_locations": "locations/locations.json",
+        "map_page_item_layouts_right": [
+            {
+                "name": "ROOMS 001-012", "orientation": "lr", "cols": 4, 
+                "items": [THE_FOUNDATION, ENTRANCE_HALL, SPARE_ROOM, ROTUNDA, PARLOR, BILLIARD_ROOM, GALLERY, ROOM_8, CLOSET, WALK_IN_CLOSET, ATTIC, STOREROOM],
+                "item_size": (64, 64)
+            }
+        ],
         "item_page_items": "items/items.json",
         "item_page_item_layouts": {
             "name": "Rooms",

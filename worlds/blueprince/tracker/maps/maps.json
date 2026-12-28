@@ -1,6 +1,50 @@
 [
     {
-        "name": "The Grounds",
-        "img": "images/maps/The_Grounds.png"
+        "name": "ROOMS 001-012",
+        "img": "images/maps/Rooms 001-012.png"
+    },
+    {
+        "name": "ROOMS 013-024",
+        "img": "images/maps/Rooms 013-024.png"
+    },
+    {
+        "name": "ROOMS 025-036",
+        "img": "images/maps/Rooms 025-036.png"
+    },
+    {
+        "name": "ROOMS 037-046",
+        "img": "images/maps/Rooms 037-046.png"
+    },
+    {
+        "name": "Bedrooms",
+        "img": "images/maps/Bedrooms.png"
+    },
+    {
+        "name": "Hallways",
+        "img": "images/maps/Hallways.png"
+    },
+    {
+        "name": "Green Rooms",
+        "img": "images/maps/Green Rooms.png"
+    },
+    {
+        "name": "Shops",
+        "img": "images/maps/Shops.png"
+    },
+    {
+        "name": "Red Rooms",
+        "img": "images/maps/Red Rooms.png"
+    },
+    {
+        "name": "Studio Additions",
+        "img": "images/maps/Studio Additions.png"
+    },
+    {
+        "name": "Found Floorplans",
+        "img": "images/maps/Found Floorplans.png"
+    },
+    {
+        "name": "Outer Rooms",
+        "img": "images/maps/Outer Rooms.png"
     }
 ]
