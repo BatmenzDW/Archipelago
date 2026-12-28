@@ -1,0 +1,174 @@
+[
+    {
+        "name": "Bedroom",
+        "children": [
+            {
+                "name": "Bedroom",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Bedroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Boudoir",
+        "children": [
+            {
+                "name": "Boudoir",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Boudoir",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Guest Bedroom",
+        "children": [
+            {
+                "name": "Guest Bedroom",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Guest Bedroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Nursery",
+        "children": [
+            {
+                "name": "Nursery",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Nursery",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Servant's Quarters",
+        "children": [
+            {
+                "name": "Servant's Quarters",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Servant's Quarters",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Bunk Room",
+        "children": [
+            {
+                "name": "Bunk Room",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Bunk Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Bunk Room 2",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Her Ladyship's Chamber",
+        "children": [
+            {
+                "name": "Her Ladyship's Chamber",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Her Ladyship's Chamber",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Master Bedroom",
+        "children": [
+            {
+                "name": "Master Bedroom",
+                "map_locations": [
+                    {
+                        "map": "Bedrooms",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Master Bedroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

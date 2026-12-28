@@ -1,0 +1,170 @@
+[
+    {
+        "name": "Hallway",
+        "children": [
+            {
+                "name": "Hallway",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Hallway",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "West Wing Hall",
+        "children": [
+            {
+                "name": "West Wing Hall",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - West Wing Hall",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "East Wing Hall",
+        "children": [
+            {
+                "name": "East Wing Hall",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - East Wing Hall",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Corridor",
+        "children": [
+            {
+                "name": "Corridor",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Corridor",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Passageway",
+        "children": [
+            {
+                "name": "Passageway",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Passageway",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Secret Passage",
+        "children": [
+            {
+                "name": "Secret Passage",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Secret Passage",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Foyer",
+        "children": [
+            {
+                "name": "Foyer",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Foyer",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Great Hall",
+        "children": [
+            {
+                "name": "Great Hall",
+                "map_locations": [
+                    {
+                        "map": "Hallways",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Great Hall",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

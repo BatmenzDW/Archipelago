@@ -1,0 +1,170 @@
+[
+    {
+        "name": "Toolshed",
+        "children": [
+            {
+                "name": "Toolshed",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Toolshed",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Shelter",
+        "children": [
+            {
+                "name": "Shelter",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Shelter",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Schoolhouse",
+        "children": [
+            {
+                "name": "Schoolhouse",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Schoolhouse",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Shrine",
+        "children": [
+            {
+                "name": "Shrine",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Shrine",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Root Cellar",
+        "children": [
+            {
+                "name": "Root Cellar",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Root Cellar",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Hovel",
+        "children": [
+            {
+                "name": "Hovel",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Hovel",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Trading Post",
+        "children": [
+            {
+                "name": "Trading Post",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Trading Post",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Tomb",
+        "children": [
+            {
+                "name": "Tomb",
+                "map_locations": [
+                    {
+                        "map": "Outer Rooms",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Tomb",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

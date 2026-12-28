@@ -1,0 +1,170 @@
+[
+    {
+        "name": "Planetarium",
+        "children": [
+            {
+                "name": "Planetarium",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Planetarium",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Mechanarium",
+        "children": [
+            {
+                "name": "Mechanarium",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Mechanarium",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Treasure Trove",
+        "children": [
+            {
+                "name": "Treasure Trove",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Treasure Trove",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Throne Room",
+        "children": [
+            {
+                "name": "Throne Room",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Throne Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Tunnel",
+        "children": [
+            {
+                "name": "Tunnel",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Tunnel",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Conservatory",
+        "children": [
+            {
+                "name": "Conservatory",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Conservatory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Lost & Found",
+        "children": [
+            {
+                "name": "Lost & Found",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Lost & Found",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Closed Exhibit",
+        "children": [
+            {
+                "name": "Closed Exhibit",
+                "map_locations": [
+                    {
+                        "map": "Found Floorplans",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Closed Exhibit",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

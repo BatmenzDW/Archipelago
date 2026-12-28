@@ -1,0 +1,270 @@
+[
+    {
+        "name": "The Foundation",
+        "children": [
+            {
+                "name": "The Foundation",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - The Foundation",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Lower The Foundation Elevator",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Entrance Hall",
+        "children": [
+            {
+                "name": "Entrance Hall",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Entrance Hall East Vase",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Entrance Hall West Vase",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Locked Trunk - Entrance Hall - 1",
+                        "item_count": 46
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Spare Room",
+        "children": [
+            {
+                "name": "Spare Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Spare Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Rotunda",
+        "children": [
+            {
+                "name": "Rotunda",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Rotunda",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Parlor",
+        "children": [
+            {
+                "name": "Parlor",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Parlor",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Billiard Room",
+        "children": [
+            {
+                "name": "Billiard Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Billiard Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Gallery",
+        "children": [
+            {
+                "name": "Gallery",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Gallery",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEY 8",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Room 8",
+        "children": [
+            {
+                "name": "Room 8",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Room 8",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Closet",
+        "children": [
+            {
+                "name": "Closet",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 774,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Closet",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Walk-In Closet",
+        "children": [
+            {
+                "name": "Walk-In Closet",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 1229,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Walk-In Closet",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Attic",
+        "children": [
+            {
+                "name": "Attic",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 1686,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Attic",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Storeroom",
+        "children": [
+            {
+                "name": "Storeroom",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 001-012",
+                        "x": 2145,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Storeroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

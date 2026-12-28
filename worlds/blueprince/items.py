@@ -435,6 +435,8 @@ def create_item_with_correct_classification(world: BluePrinceWorld, name: str) -
 # Create the items For the world
 def create_all_items(world: BluePrinceWorld) -> None:
 
+    is_fake = getattr(world.multiworld, "generation_is_fake",False)
+
     itempool: list[Item] = []
     to_precollect: list[Item] = []
 
@@ -478,21 +480,24 @@ def create_all_items(world: BluePrinceWorld) -> None:
 
     room_item_list = [world.create_item(room) for room in rooms if room not in core_rooms and room not in [SECRET_GARDEN, ROOM_8, BOOKSHOP] and room not in classrooms]
     if world.options.room_draft_sanity:
-        valid_rooms = [room for room in room_item_list 
-                                                    if ROOM_PICK_POSITIONS_KEY in rooms[room.name] 
-                                                    and (set(rooms[room.name][ROOM_PICK_POSITIONS_KEY]) & ENTRANCE_HALL_DRAFTABLE) 
-                                                    and room.name not in [SAUNA, PUMP_ROOM, CLOSET]
-                                                    and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
-                                                    and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)
-                                                    and not (world.options.throne_room_prominence.value == 2 and room.name == THRONE_ROOM)]
-        world.starting_rooms = world.random.sample(valid_rooms,
-            k=world.options.starting_room_amount.value,
-        )
-        world.starting_rooms += [r for r in room_item_list if r.name == CLOSET]
-        itempool += [room for room in room_item_list if room not in world.starting_rooms 
-                     and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
-                     and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
-        to_precollect += world.starting_rooms
+        if not is_fake:
+            valid_rooms = [room for room in room_item_list 
+                                                        if ROOM_PICK_POSITIONS_KEY in rooms[room.name] 
+                                                        and (set(rooms[room.name][ROOM_PICK_POSITIONS_KEY]) & ENTRANCE_HALL_DRAFTABLE) 
+                                                        and room.name not in [SAUNA, PUMP_ROOM, CLOSET]
+                                                        and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
+                                                        and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)
+                                                        and not (world.options.throne_room_prominence.value == 2 and room.name == THRONE_ROOM)]
+            world.starting_rooms = world.random.sample(valid_rooms,
+                k=world.options.starting_room_amount.value,
+            )
+            world.starting_rooms += [r for r in room_item_list if r.name == CLOSET]
+            itempool += [room for room in room_item_list if room not in world.starting_rooms 
+                        and not (room.name in [TREASURE_TROVE, GIFT_SHOP] and world.options.goal_type.value <= 1)
+                        and not (world.options.trophy_sanity == False and world.options.goal_type.value <= 1 and room.name == TROPHY_ROOM)]
+            to_precollect += world.starting_rooms
+        else:
+            itempool += list(room_item_list)
     else:
         # Precollects all room items, except for those that should be at their in-game locations, which are handled in locations.py
         to_precollect += [room for room in room_item_list if (NONSANITY_LOCATION_KEY not in rooms[room.name] 

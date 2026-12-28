@@ -1,0 +1,170 @@
+[
+    {
+        "name": "Lavatory",
+        "children": [
+            {
+                "name": "Lavatory",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Lavatory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Chapel",
+        "children": [
+            {
+                "name": "Chapel",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Chapel",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Maid's Chamber",
+        "children": [
+            {
+                "name": "Maid's Chamber",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Maid's Chamber",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Archives",
+        "children": [
+            {
+                "name": "Archives",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Archives",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Gymnasium",
+        "children": [
+            {
+                "name": "Gymnasium",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Gymnasium",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Darkroom",
+        "children": [
+            {
+                "name": "Darkroom",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Darkroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Weight Room",
+        "children": [
+            {
+                "name": "Weight Room",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Weight Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Furnace",
+        "children": [
+            {
+                "name": "Furnace",
+                "map_locations": [
+                    {
+                        "map": "Red Rooms",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Furnace",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

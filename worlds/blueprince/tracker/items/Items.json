@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Apple Orchard",
+        "type": "toggle",
+        "img": "images/items/permanent_additions/Addition Apple.png",
+        "codes": "Apple Orchard"
+    },
+    {
+        "name": "West Gate Path",
+        "type": "toggle",
+        "img": "images/items/permanent_additions/Addition West.png",
+        "codes": "West Gate Path"
+    },
+    {
+        "name": "Gemstone Caverns",
+        "type": "toggle",
+        "img": "images/items/permanent_additions/Addition Gem.png",
+        "codes": "Gemstone Caverns"
+    },
+    {
+        "name": "Blackbridge Grotto",
+        "type": "toggle",
+        "img": "images/items/permanent_additions/Addition Grotto.png",
+        "codes": "Blackbridge Grotto"
+    },
+    {
+        "name": "Satellite Dish",
+        "type": "toggle",
+        "img": "images/items/permanent_additions/Addition Sdish.png",
+        "codes": "Satellite Dish"
+    },
+    {
+        "name": "Blue Tents",
+        "type": "toggle",
+        "img": "images/items/permanent_additions/Addition Blueprince.png",
+        "codes": "Blue Tents"
+    }
+]

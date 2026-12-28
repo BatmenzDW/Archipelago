@@ -1,0 +1,170 @@
+[
+    {
+        "name": "Commissary",
+        "children": [
+            {
+                "name": "Commissary",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Commissary",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Kitchen",
+        "children": [
+            {
+                "name": "Kitchen",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Kitchen",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Locksmith",
+        "children": [
+            {
+                "name": "Locksmith",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Locksmith",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Showroom",
+        "children": [
+            {
+                "name": "Showroom",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Showroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Laundry Room",
+        "children": [
+            {
+                "name": "Laundry Room",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Laundry Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Bookshop",
+        "children": [
+            {
+                "name": "Bookshop",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Bookshop",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "The Armory",
+        "children": [
+            {
+                "name": "The Armory",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - The Armory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Gift Shop",
+        "children": [
+            {
+                "name": "Gift Shop",
+                "map_locations": [
+                    {
+                        "map": "Shops",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Gift Shop",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

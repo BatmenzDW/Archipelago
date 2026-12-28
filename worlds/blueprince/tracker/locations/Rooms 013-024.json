@@ -1,0 +1,254 @@
+[
+    {
+        "name": "Nook",
+        "children": [
+            {
+                "name": "Nook",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Nook",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Garage",
+        "children": [
+            {
+                "name": "Garage",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Garage",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Music Room",
+        "children": [
+            {
+                "name": "Music Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Music Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Locker Room",
+        "children": [
+            {
+                "name": "Locker Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Locker Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Den",
+        "children": [
+            {
+                "name": "Den",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Den",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Wine Cellar",
+        "children": [
+            {
+                "name": "Wine Cellar",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Wine Cellar",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Trophy Room",
+        "children": [
+            {
+                "name": "Trophy Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Trophy Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Ballroom",
+        "children": [
+            {
+                "name": "Ballroom",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Ballroom",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Pantry",
+        "children": [
+            {
+                "name": "Pantry",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 774,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Pantry",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Rumpus Room",
+        "children": [
+            {
+                "name": "Rumpus Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 1229,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Rumpus Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Vault",
+        "children": [
+            {
+                "name": "Vault",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 1686,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Vault",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Office",
+        "children": [
+            {
+                "name": "Office",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 013-024",
+                        "x": 2145,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Office",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

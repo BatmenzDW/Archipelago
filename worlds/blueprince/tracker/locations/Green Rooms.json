@@ -1,0 +1,170 @@
+[
+    {
+        "name": "Terrace",
+        "children": [
+            {
+                "name": "Terrace",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Terrace",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Patio",
+        "children": [
+            {
+                "name": "Patio",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Patio",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Courtyard",
+        "children": [
+            {
+                "name": "Courtyard",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Courtyard",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Cloister",
+        "children": [
+            {
+                "name": "Cloister",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Cloister",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Veranda",
+        "children": [
+            {
+                "name": "Veranda",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Veranda",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Greenhouse",
+        "children": [
+            {
+                "name": "Greenhouse",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Greenhouse",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Morning Room",
+        "children": [
+            {
+                "name": "Morning Room",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Morning Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Secret Garden",
+        "children": [
+            {
+                "name": "Secret Garden",
+                "map_locations": [
+                    {
+                        "map": "Green Rooms",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Secret Garden",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

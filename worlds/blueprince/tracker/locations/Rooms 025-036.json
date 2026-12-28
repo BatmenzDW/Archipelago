@@ -1,0 +1,258 @@
+[
+    {
+        "name": "Drawing Room",
+        "children": [
+            {
+                "name": "Drawing Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Drawing Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Study",
+        "children": [
+            {
+                "name": "Study",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Study",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Library",
+        "children": [
+            {
+                "name": "Library",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Library",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Chamber of Mirrors",
+        "children": [
+            {
+                "name": "Chamber of Mirrors",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Chamber of Mirrors",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "The Pool",
+        "children": [
+            {
+                "name": "The Pool",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - The Pool",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Drafting Studio",
+        "children": [
+            {
+                "name": "Drafting Studio",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Drafting Studio",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Utility Closet",
+        "children": [
+            {
+                "name": "Utility Closet",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Utility Closet",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "VAC Controls",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Boiler Room",
+        "children": [
+            {
+                "name": "Boiler Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Boiler Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Pump Room",
+        "children": [
+            {
+                "name": "Pump Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 774,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Pump Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Security",
+        "children": [
+            {
+                "name": "Security",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 1229,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Security",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Workshop",
+        "children": [
+            {
+                "name": "Workshop",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 1686,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Workshop",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Laboratory",
+        "children": [
+            {
+                "name": "Laboratory",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 025-036",
+                        "x": 2145,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Laboratory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

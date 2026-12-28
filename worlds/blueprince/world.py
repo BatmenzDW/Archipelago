@@ -9,7 +9,7 @@ from BaseClasses import Item, Location, MultiWorld
 from worlds.AutoWorld import World
 
 from Options import OptionError
-from .constants import ATTIC, CAMPSITE, CLOSET, ENTRANCE_HALL, ITEMS_BY_GROUPS, LOCATIONS_BY_GROUPS, PARLOR, ROTUNDA, SPARE_ROOM, STOREROOM, THE_FOUNDATION, BILLIARD_ROOM, GALLERY, ROOM_8, WALK_IN_CLOSET
+from .constants import *
 # Imports of your world's files must be relative.
 from . import items, locations, regions, rules, web_world
 from . import (
@@ -62,15 +62,93 @@ class BluePrinceWorld(World):
     tracker_world: ClassVar[dict[str, Any]] = {
         "map_page_folder": "tracker",
         "map_page_maps": "maps/maps.json",
-        "map_page_locations": "locations/locations.json",
+        "map_page_locations": [
+            "locations/Rooms 001-012.json",
+            "locations/Rooms 013-024.json",
+            "locations/Rooms 025-036.json",
+            "locations/Rooms 037-046.json",
+            "locations/Bedrooms.json",
+            "locations/Hallways.json",
+            "locations/Green Rooms.json",
+            "locations/Shops.json",
+            "locations/Red Rooms.json",
+            "locations/Studio Additions.json",
+            "locations/Found Floorplans.json",
+            "locations/Outer Rooms.json"
+        ],
         "map_page_item_layouts_right": [
             {
                 "name": "ROOMS 001-012", "orientation": "lr", "cols": 4, 
                 "items": [THE_FOUNDATION, ENTRANCE_HALL, SPARE_ROOM, ROTUNDA, PARLOR, BILLIARD_ROOM, GALLERY, ROOM_8, CLOSET, WALK_IN_CLOSET, ATTIC, STOREROOM],
                 "item_size": (64, 64)
+            },
+            {
+                "name": "ROOMS 013-024", "orientation": "lr", "cols": 4,
+                "items": [NOOK, GARAGE, MUSIC_ROOM, LOCKER_ROOM, DEN, WINE_CELLAR, TROPHY_ROOM, BALLROOM, PANTRY, RUMPUS_ROOM, VAULT, OFFICE],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "ROOMS 025-036", "orientation": "lr", "cols": 4,
+                "items": [DRAWING_ROOM, STUDY, LIBRARY, CHAMBER_OF_MIRRORS, THE_POOL, DRAFTING_STUDIO, UTILITY_CLOSET, BOILER_ROOM, PUMP_ROOM, SECURITY, WORKSHOP, LABORATORY],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "ROOMS 037-046", "orientation": "lr", "cols": 4,
+                "items": [SAUNA, COAT_CHECK, MAIL_ROOM, FREEZER, DINING_ROOM, OBSERVATORY, CONFERENCE_ROOM, AQUARIUM, ANTECHAMBER, ROOM_46],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "BEDROOMS", "orientation": "lr", "cols": 4,
+                "items": [BEDROOM, BOUDOIR, GUEST_BEDROOM, NURSERY, SERVANTS_QUARTERS, BUNK_ROOM, HER_LADYSHIPS_CHAMBER, MASTER_BEDROOM],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "HALLWAYS", "orientation": "lr", "cols": 4,
+                "items": [HALLWAY, WEST_WING_HALL, EAST_WING_HALL, CORRIDOR, PASSAGEWAY, SECRET_PASSAGE, FOYER, GREAT_HALL],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "GREEN ROOMS", "orientation": "lr", "cols": 4,
+                "items": [TERRACE, PATIO, COURTYARD, CLOISTER, VERANDA, GREENHOUSE, MORNING_ROOM, SECRET_GARDEN],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "SHOPS", "orientation": "lr", "cols": 4,
+                "items": [COMMISSARY, KITCHEN, LOCKSMITH, SHOWROOM, LAUNDRY_ROOM, BOOKSHOP, THE_ARMORY, GIFT_SHOP],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "RED ROOMS", "orientation": "lr", "cols": 4,
+                "items": [LAVATORY, CHAPEL, MAIDS_CHAMBER, ARCHIVES, GYMNASIUM, DARKROOM, WEIGHT_ROOM, FURNACE],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "STUDIO ADDITIONS", "orientation": "lr", "cols": 4,
+                "items": [DOVECOTE, THE_KENNEL, CLOCK_TOWER, PROGRESSIVE_CLASSROOM, SOLARIUM, DORMITORY, VESTIBULE, CASINO],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "FOUND FLOORPLANS", "orientation": "lr", "cols": 4,
+                "items": [PLANETARIUM, MECHANARIUM, TREASURE_TROVE, THRONE_ROOM, TUNNEL, CONSERVATORY, LOST_AND_FOUND, CLOSED_EXHIBIT],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "OUTER ROOMS", "orientation": "lr", "cols": 4,
+                "items": [TOOLSHED, SHELTER, SCHOOLHOUSE, SHRINE, ROOT_CELLAR, HOVEL, TRADING_POST, TOMB],
+                "item_size": (64, 64)
             }
         ],
-        "item_page_items": "items/items.json",
+        "map_page_item_layouts_bottom": [
+            {
+                "name": "Permanent Additions", "orientation": "ud", "rows": 1,
+                "items": [WEST_GATE_PATH, GEMSTONE_CAVERNS, APPLE_ORCHARD, BLACKBRIDGE_GROTTO, SATELLITE_DISH], # TODO: Add Blue Tents to this list
+                "item_size": (64, 64)
+            }
+        ],
+        "item_page_items": [
+            "items/Rooms.json",
+            "items/Items.json"
+        ],
         "item_page_item_layouts": {
             "name": "Rooms",
             "items": "Rooms",

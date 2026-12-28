@@ -1,0 +1,212 @@
+[
+    {
+        "name": "Sauna",
+        "children": [
+            {
+                "name": "Sauna",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Sauna",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Coat Check",
+        "children": [
+            {
+                "name": "Coat Check",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Coat Check",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Mail Room",
+        "children": [
+            {
+                "name": "Mail Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Mail Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Freezer",
+        "children": [
+            {
+                "name": "Freezer",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Freezer",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Dining Room",
+        "children": [
+            {
+                "name": "Dining Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Dining Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Observatory",
+        "children": [
+            {
+                "name": "Observatory",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Observatory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Conference Room",
+        "children": [
+            {
+                "name": "Conference Room",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Conference Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Aquarium",
+        "children": [
+            {
+                "name": "Aquarium",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Aquarium",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Antechamber",
+        "children": [
+            {
+                "name": "Antechamber",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 774,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Antechamber",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Room 46",
+        "children": [
+            {
+                "name": "Room 46",
+                "map_locations": [
+                    {
+                        "map": "ROOMS 037-046",
+                        "x": 1229,
+                        "y": 1311
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Room 46",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

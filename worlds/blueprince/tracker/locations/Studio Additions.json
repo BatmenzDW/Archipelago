@@ -1,0 +1,202 @@
+[
+    {
+        "name": "Dovecote",
+        "children": [
+            {
+                "name": "Dovecote",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 774,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Dovecote",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "The Kennel",
+        "children": [
+            {
+                "name": "The Kennel",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 1229,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - The Kennel",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Clock Tower",
+        "children": [
+            {
+                "name": "Clock Tower",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 1686,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Clock Tower",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Classroom",
+        "children": [
+            {
+                "name": "Classroom",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 2145,
+                        "y": 417
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Classroom 1",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 2",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 3",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 4",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 5",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 6",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 7",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom 8",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Draft - Classroom Exam",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Solarium",
+        "children": [
+            {
+                "name": "Solarium",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 774,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Solarium",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Dormitory",
+        "children": [
+            {
+                "name": "Dormitory",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 1229,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Dormitory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Vestibule",
+        "children": [
+            {
+                "name": "Vestibule",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 1686,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Vestibule",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Casino",
+        "children": [
+            {
+                "name": "Casino",
+                "map_locations": [
+                    {
+                        "map": "Studio Additions",
+                        "x": 2145,
+                        "y": 863
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Draft - Casino",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]
