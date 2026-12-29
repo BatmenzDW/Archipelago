@@ -162,6 +162,10 @@
                     {
                         "name": "First Draft - Great Hall",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Great Hall",
+                        "item_count": 1
                     }
                 ]
             }

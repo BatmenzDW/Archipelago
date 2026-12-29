@@ -15,6 +15,30 @@
                     {
                         "name": "First Draft - Sauna",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEEPING MASK",
+                        "item_count": 1
                     }
                 ]
             }
@@ -57,6 +81,34 @@
                     {
                         "name": "First Draft - Mail Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
                     }
                 ]
             }
@@ -77,6 +129,14 @@
                 "sections": [
                     {
                         "name": "First Draft - Freezer",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Freezer",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - PRISM KEY_0",
                         "item_count": 1
                     }
                 ]
@@ -99,6 +159,22 @@
                     {
                         "name": "First Draft - Dining Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -119,6 +195,22 @@
                 "sections": [
                     {
                         "name": "First Draft - Observatory",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Planetarium",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
                         "item_count": 1
                     }
                 ]
@@ -141,6 +233,18 @@
                     {
                         "name": "First Draft - Conference Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 304",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
                     }
                 ]
             }
@@ -162,6 +266,18 @@
                     {
                         "name": "First Draft - Aquarium",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
                     }
                 ]
             }
@@ -182,6 +298,10 @@
                 "sections": [
                     {
                         "name": "First Draft - Antechamber",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BASEMENT KEY",
                         "item_count": 1
                     }
                 ]

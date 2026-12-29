@@ -801,7 +801,6 @@ standard_item_pickup = {
                     WALK_IN_CLOSET,
                     WEIGHT_ROOM,
                     DORMITORY,
-                    LOCKER_ROOM,
                 ]]
             ),
             rare_children=CanReachRegion(GARAGE),
@@ -827,7 +826,7 @@ standard_item_pickup = {
                 CanReachRegion(PANTRY), 
                 CanReachRegion(KITCHEN)
             ),
-            other_children= AdvancedExperimentRule() | CommissaryRule(SALT_SHAKER) |TradingPostRule(SALT_SHAKER) | SpiralOfStarsRule()
+            other_children= AdvancedExperimentRule() | CommissaryRule(SALT_SHAKER) | TradingPostRule(SALT_SHAKER) | SpiralOfStarsRule()
         ),
         LOCATION_SHOP_COST: {f"{COMMISSARY} - {SALT_SHAKER}": 5}
     },

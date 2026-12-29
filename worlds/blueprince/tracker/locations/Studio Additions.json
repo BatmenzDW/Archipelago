@@ -57,6 +57,26 @@
                     {
                         "name": "First Draft - Clock Tower",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - STOPWATCH",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
                     }
                 ]
             }
@@ -110,6 +130,14 @@
                     {
                         "name": "First Draft - Classroom Exam",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - HALL PASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
                     }
                 ]
             }
@@ -131,6 +159,14 @@
                     {
                         "name": "First Draft - Solarium",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Solarium Mora Jai Box",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
                     }
                 ]
             }
@@ -151,6 +187,18 @@
                 "sections": [
                     {
                         "name": "First Draft - Dormitory",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - HALL PASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
                         "item_count": 1
                     }
                 ]

@@ -15,6 +15,30 @@
                     {
                         "name": "First Draft - Toolshed",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - GEAR WRENCH",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - WATERING CAN",
+                        "item_count": 1
                     }
                 ]
             }
@@ -36,6 +60,10 @@
                     {
                         "name": "First Draft - Shelter",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Red Letter VII",
+                        "item_count": 1
                     }
                 ]
             }
@@ -56,6 +84,10 @@
                 "sections": [
                     {
                         "name": "First Draft - Schoolhouse",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Gasline Valve - Schoolhouse",
                         "item_count": 1
                     }
                 ]
@@ -120,6 +152,26 @@
                     {
                         "name": "First Draft - Hovel",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 304",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Gasline Valve - Hovel",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - WATERING CAN",
+                        "item_count": 1
                     }
                 ]
             }
@@ -141,6 +193,18 @@
                     {
                         "name": "First Draft - Trading Post",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Trading Post Mora Jai Box",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Trading Post Dynamite",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Trading Post Trade",
+                        "item_count": 1
                     }
                 ]
             }
@@ -161,6 +225,22 @@
                 "sections": [
                     {
                         "name": "First Draft - Tomb",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Tomb Mora Jai Box",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Solve Tomb Puzzle 1",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Tomb",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - DIARY KEY",
                         "item_count": 1
                     }
                 ]

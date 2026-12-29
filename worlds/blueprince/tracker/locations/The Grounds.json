@@ -1,0 +1,288 @@
+[
+    {
+        "name": "White Trees",
+        "children": [
+            {
+                "name": "White Trees",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 890,
+                        "y": 250
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Floorplan - Conservatory",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Orchard Gate",
+        "children": [
+            {
+                "name": "Orchard Gate",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 1015,
+                        "y": 240
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Orchard Gate",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Tunnel Area",
+        "children": [
+            {
+                "name": "Tunnel Area",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 582,
+                        "y": 160
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Floorplan - Tunnel",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - File Cabinet Key - Tunnel Area Past Crates",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Break Tunnel Area Wall",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Unlock Basement Door Tunnel Area",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Apple Orchard Gasline",
+        "children": [
+            {
+                "name": "Apple Orchard",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 1100,
+                        "y": 240
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Gasline Valve - Orchard",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Apple Orchard Sundial",
+        "children": [
+            {
+                "name": "Apple Orchard",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 1160,
+                        "y": 240
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Scorch Sundial",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Raise Satellite",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Gemstone Cavern",
+        "children": [
+            {
+                "name": "Gemstone Cavern",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 1065,
+                        "y": 90
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Gasline Valve - Gemstone Cavern",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "West Bridge",
+        "children": [
+            {
+                "name": "West Bridge",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 150,
+                        "y": 150
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Pickup - MICROCHIP 1",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "West Path",
+        "children": [
+            {
+                "name": "West Path",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 275,
+                        "y": 155
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "West Gate",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Blackbridge Grotto",
+        "children": [
+            {
+                "name": "Blackbridge Grotto",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 650,
+                        "y": 100
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "First Pickup - MICROCHIP 3",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Throne Room",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Sealed Entrance",
+        "children": [
+            {
+                "name": "Sealed Entrance",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 445,
+                        "y": 285
+                    },
+                    {
+                        "map": "Underground",
+                        "x": 653,
+                        "y": 680
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Break Grounds to Sealed Entrance Wall",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Break Basement to Sealed Entrance Wall",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "The Precipice",
+        "children": [
+            {
+                "name": "The Precipice",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 505,
+                        "y": 360
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Break The Precipice Wall",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "The Well",
+        "children": [
+            {
+                "name": "The Well",
+                "map_locations": [
+                    {
+                        "map": "The Grounds",
+                        "x": 395,
+                        "y": 203
+                    },
+                    {
+                        "map": "Underground",
+                        "x": 560,
+                        "y": 676
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Unlock Basement Door The Well",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1268,7 +1268,7 @@ class SeenRule(Rule["BluePrinceWorld"], game="Blue Prince"):
         self,
         normal_children: NestedRule["BluePrinceWorld"],
         rare_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None = None,
-        complex_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"]    | None = None,
+        complex_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None = None,
         extreme_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None = None,
         other_children: NestedRule["BluePrinceWorld"] | Rule["BluePrinceWorld"] | None = None,
         options: Iterable[OptionFilter] = (),

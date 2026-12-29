@@ -36,6 +36,18 @@
                     {
                         "name": "First Draft - Mechanarium",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Mechanarium",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SILVER KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
                     }
                 ]
             }
@@ -78,6 +90,14 @@
                     {
                         "name": "First Draft - Throne Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
                     }
                 ]
             }
@@ -98,6 +118,18 @@
                 "sections": [
                     {
                         "name": "First Draft - Tunnel",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Tunnel Mora Jai Box",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
                         "item_count": 1
                     }
                 ]
@@ -120,6 +152,14 @@
                     {
                         "name": "First Draft - Conservatory",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
                     }
                 ]
             }
@@ -141,6 +181,50 @@
                     {
                         "name": "First Draft - Lost & Found",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Lost & Found Mora Jai Box",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Lost & Found",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 370",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - PRISM KEY_0",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SECRET GARDEN KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - GEAR WRENCH",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - HALL PASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - REPELLENT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - STOPWATCH",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - WATERING CAN",
+                        "item_count": 1
                     }
                 ]
             }
@@ -161,6 +245,18 @@
                 "sections": [
                     {
                         "name": "First Draft - Closed Exhibit",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Closed Exhibit Mora Jai Box",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - PAPER CROWN",
                         "item_count": 1
                     }
                 ]

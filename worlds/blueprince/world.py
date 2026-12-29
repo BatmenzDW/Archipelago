@@ -74,7 +74,9 @@ class BluePrinceWorld(World):
             "locations/Red Rooms.json",
             "locations/Studio Additions.json",
             "locations/Found Floorplans.json",
-            "locations/Outer Rooms.json"
+            "locations/Outer Rooms.json",
+            "locations/The Grounds.json",
+            "locations/Underground.json"
         ],
         "map_page_item_layouts_right": [
             {

@@ -15,6 +15,14 @@
                     {
                         "name": "First Draft - Nook",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
                     }
                 ]
             }
@@ -35,6 +43,54 @@
                 "sections": [
                     {
                         "name": "First Draft - Garage",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Garage",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SECRET GARDEN KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
                         "item_count": 1
                     }
                 ]
@@ -57,6 +113,38 @@
                     {
                         "name": "First Draft - Music Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 149",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - PRISM KEY_0",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SECRET GARDEN KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SILVER KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -77,6 +165,30 @@
                 "sections": [
                     {
                         "name": "First Draft - Locker Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 149",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
                         "item_count": 1
                     }
                 ]
@@ -99,6 +211,30 @@
                     {
                         "name": "First Draft - Den",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
                     }
                 ]
             }
@@ -119,6 +255,34 @@
                 "sections": [
                     {
                         "name": "First Draft - Wine Cellar",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
                         "item_count": 1
                     }
                 ]
@@ -141,6 +305,18 @@
                     {
                         "name": "First Draft - Trophy Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -161,6 +337,14 @@
                 "sections": [
                     {
                         "name": "First Draft - Ballroom",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
                         "item_count": 1
                     }
                 ]
@@ -183,6 +367,14 @@
                     {
                         "name": "First Draft - Pantry",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -203,6 +395,62 @@
                 "sections": [
                     {
                         "name": "First Draft - Rumpus Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Alzara Fortune 1",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Alzara Fortune 2",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Alzara Fortune 3",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Alzara Fortune 4",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Alzara Fortune 5",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Alzara Fortune 6",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 149",
                         "item_count": 1
                     }
                 ]
@@ -225,6 +473,22 @@
                     {
                         "name": "First Draft - Vault",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Vault",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
                     }
                 ]
             }
@@ -245,6 +509,34 @@
                 "sections": [
                     {
                         "name": "First Draft - Office",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Red Letter ∞",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Office",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
                         "item_count": 1
                     }
                 ]

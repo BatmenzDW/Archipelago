@@ -40,3 +40,6 @@ class TestSeenLogic(BluePrinceTestBase):
         self.collect_by_name(THRONE_ROOM)
         print(self.multiworld.worlds[self.player].get_region(THRONE_ROOM).entrances[0].access_rule.explain_str(self.multiworld.state)) # type: ignore
         self.assertTrue(self.can_reach_region(ROOM_46))
+
+    # def test_fail(self) -> None:
+    #     self.assertFalse(True)

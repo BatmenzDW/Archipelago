@@ -335,7 +335,7 @@ def get_location_rule(location_key: str) -> Rule:
         return rule
 
     if callable(rule):
-        return rule
+        return rule # type: ignore
 
     raise TypeError(f"Invalid rule for location {location_key}: {rule}")
 

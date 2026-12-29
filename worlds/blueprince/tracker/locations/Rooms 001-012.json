@@ -19,6 +19,10 @@
                     {
                         "name": "Lower The Foundation Elevator",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Unlock Basement Door The Foundation",
+                        "item_count": 1
                     }
                 ]
             }
@@ -48,6 +52,10 @@
                     {
                         "name": "Locked Trunk - Entrance Hall - 1",
                         "item_count": 46
+                    },
+                    {
+                        "name": "First Pickup - MICROCHIP 2",
+                        "item_count": 1
                     }
                 ]
             }
@@ -68,6 +76,18 @@
                 "sections": [
                     {
                         "name": "First Draft - Spare Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
                         "item_count": 1
                     }
                 ]
@@ -111,6 +131,18 @@
                     {
                         "name": "First Draft - Parlor",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
                     }
                 ]
             }
@@ -131,6 +163,26 @@
                 "sections": [
                     {
                         "name": "First Draft - Billiard Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SECRET GARDEN KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SILVER KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
                         "item_count": 1
                     }
                 ]
@@ -156,6 +208,14 @@
                     },
                     {
                         "name": "First Pickup - KEY 8",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
                         "item_count": 1
                     }
                 ]
@@ -199,6 +259,46 @@
                     {
                         "name": "First Draft - Closet",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SILVER KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEEPING MASK",
+                        "item_count": 1
                     }
                 ]
             }
@@ -219,6 +319,54 @@
                 "sections": [
                     {
                         "name": "First Draft - Walk-In Closet",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 304",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEEPING MASK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TELESCOPE",
                         "item_count": 1
                     }
                 ]
@@ -241,6 +389,58 @@
                     {
                         "name": "First Draft - Attic",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 149",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SECRET GARDEN KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
                     }
                 ]
             }
@@ -261,6 +461,22 @@
                 "sections": [
                     {
                         "name": "First Draft - Storeroom",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
                         "item_count": 1
                     }
                 ]

@@ -46,5 +46,17 @@
     {
         "name": "Outer Rooms",
         "img": "images/maps/Outer Rooms.png"
+    },
+    {
+        "name": "The Grounds",
+        "img": "images/maps/TheGroundsMap.png",
+        "location_size": 12,
+        "location_border_thickness": 3
+    },
+    {
+        "name": "Underground",
+        "img": "images/maps/Underground.png",
+        "location_size": 12,
+        "location_border_thickness": 3
     }
 ]

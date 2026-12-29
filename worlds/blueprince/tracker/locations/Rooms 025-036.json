@@ -15,6 +15,18 @@
                     {
                         "name": "First Draft - Drawing Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Red Letter SIX",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
                     }
                 ]
             }
@@ -36,6 +48,26 @@
                     {
                         "name": "First Draft - Study",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Red Letter 2",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Closed Exhibit",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
                     }
                 ]
             }
@@ -56,6 +88,18 @@
                 "sections": [
                     {
                         "name": "First Draft - Library",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
                         "item_count": 1
                     }
                 ]
@@ -99,6 +143,18 @@
                     {
                         "name": "First Draft - The Pool",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
                     }
                 ]
             }
@@ -119,6 +175,58 @@
                 "sections": [
                     {
                         "name": "First Draft - Drafting Studio",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Red Letter 5",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Dovecote",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Kennel",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Clock Tower",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Classroom",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Solarium",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Dormitory",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Vestibule",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Floorplan - Casino",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
                         "item_count": 1
                     }
                 ]
@@ -145,6 +253,18 @@
                     {
                         "name": "VAC Controls",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -165,6 +285,14 @@
                 "sections": [
                     {
                         "name": "First Draft - Boiler Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
                         "item_count": 1
                     }
                 ]
@@ -208,6 +336,26 @@
                     {
                         "name": "First Draft - Security",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 149",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
                     }
                 ]
             }
@@ -229,6 +377,74 @@
                     {
                         "name": "First Draft - Workshop",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Burning Glass",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Detector Shovel",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Dowsing Rod",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Power Hammer",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Electromagnet",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Lucky Purse",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Jack Hammer",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Pick Sound Amplifier",
+                        "item_count": 1
                     }
                 ]
             }
@@ -249,6 +465,26 @@
                 "sections": [
                     {
                         "name": "First Draft - Laboratory",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Laboratory Puzzle",
                         "item_count": 1
                     }
                 ]

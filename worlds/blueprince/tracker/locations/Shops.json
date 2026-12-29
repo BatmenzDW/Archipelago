@@ -15,6 +15,38 @@
                     {
                         "name": "First Draft - Commissary",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEEPING MASK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Commissary",
+                        "item_count": 1
                     }
                 ]
             }
@@ -35,6 +67,14 @@
                 "sections": [
                     {
                         "name": "First Draft - Kitchen",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
                         "item_count": 1
                     }
                 ]
@@ -57,6 +97,26 @@
                     {
                         "name": "First Draft - Locksmith",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - PRISM KEY_0",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SECRET GARDEN KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SILVER KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
                     }
                 ]
             }
@@ -78,6 +138,30 @@
                     {
                         "name": "First Draft - Showroom",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CHRONOGRAPH",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - EMERALD BRACELET",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MASTER KEY",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MOON PENDANT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - ORNATE COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SILVER SPOON",
+                        "item_count": 1
                     }
                 ]
             }
@@ -98,6 +182,10 @@
                 "sections": [
                     {
                         "name": "First Draft - Laundry Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - File Cabinet Key - Laundry Room",
                         "item_count": 1
                     }
                 ]

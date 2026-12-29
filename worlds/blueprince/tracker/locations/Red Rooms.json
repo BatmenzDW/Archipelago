@@ -15,6 +15,22 @@
                     {
                         "name": "First Draft - Lavatory",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COIN PURSE",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - TREASURE MAP",
+                        "item_count": 1
                     }
                 ]
             }
@@ -35,6 +51,10 @@
                 "sections": [
                     {
                         "name": "First Draft - Chapel",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
                         "item_count": 1
                     }
                 ]
@@ -57,6 +77,10 @@
                     {
                         "name": "First Draft - Maid's Chamber",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
                     }
                 ]
             }
@@ -77,6 +101,30 @@
                 "sections": [
                     {
                         "name": "First Draft - Archives",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Archives",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
                         "item_count": 1
                     }
                 ]
@@ -99,6 +147,14 @@
                     {
                         "name": "First Draft - Gymnasium",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
                     }
                 ]
             }
@@ -119,6 +175,22 @@
                 "sections": [
                     {
                         "name": "First Draft - Darkroom",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - KEYCARD",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
                         "item_count": 1
                     }
                 ]
@@ -141,6 +213,18 @@
                     {
                         "name": "First Draft - Weight Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - RUNNING SHOES",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Break Weight Room Wall",
+                        "item_count": 1
                     }
                 ]
             }
@@ -161,6 +245,26 @@
                 "sections": [
                     {
                         "name": "First Draft - Furnace",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LOCK PICK KIT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
                         "item_count": 1
                     }
                 ]

@@ -15,6 +15,14 @@
                     {
                         "name": "First Draft - Terrace",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
                     }
                 ]
             }
@@ -35,6 +43,30 @@
                 "sections": [
                     {
                         "name": "First Draft - Patio",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - File Cabinet Key - Patio",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - CAR KEYS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BATTERY PACK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
                         "item_count": 1
                     }
                 ]
@@ -57,6 +89,22 @@
                     {
                         "name": "First Draft - Courtyard",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - MAGNIFYING GLASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -77,6 +125,22 @@
                 "sections": [
                     {
                         "name": "First Draft - Cloister",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Allowance Token - Cloister Statue",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COMPASS",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
                         "item_count": 1
                     }
                 ]
@@ -99,6 +163,18 @@
                     {
                         "name": "First Draft - Veranda",
                         "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -119,6 +195,26 @@
                 "sections": [
                     {
                         "name": "First Draft - Greenhouse",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - WATERING CAN",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Break Greenhouse Wall",
                         "item_count": 1
                     }
                 ]
@@ -141,6 +237,26 @@
                     {
                         "name": "First Draft - Morning Room",
                         "item_count": 1
+                    },
+                    {
+                        "name": "Upgrade Disk - Morning Room",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - Vault Key 233",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - COUPON BOOK",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - LUCKY RABBIT'S FOOT",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SALT SHAKER",
+                        "item_count": 1
                     }
                 ]
             }
@@ -161,6 +277,26 @@
                 "sections": [
                     {
                         "name": "First Draft - Secret Garden",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - BROKEN LEVER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - METAL DETECTOR",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SHOVEL",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "First Pickup - SLEDGE HAMMER",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Break Secret Garden Wall",
                         "item_count": 1
                     }
                 ]

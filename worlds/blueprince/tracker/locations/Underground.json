@@ -1,0 +1,153 @@
+[
+    {
+        "name": "The Underpass",
+        "children": [
+            {
+                "name": "The Underpass",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 275,
+                        "y": 65
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Red Letter 1",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Rotating Gear",
+        "children": [
+            {
+                "name": "Rotating Gear",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 405,
+                        "y": 143
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Floorplan - Mechanarium",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Basement",
+        "children": [
+            {
+                "name": "Basement",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 515,
+                        "y": 320
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Open Basement to Reservoir Door",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Basement Dig Spot",
+        "children": [
+            {
+                "name": "Basement Dig Spot",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 675,
+                        "y": 500
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Floorplan - Lost And Found",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Foundation Elevator",
+        "children": [
+            {
+                "name": "Foundation Elevator",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 537,
+                        "y": 200
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Upgrade Disk - The Foundation",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Torch Chamber",
+        "children": [
+            {
+                "name": "Torch Chamber",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 180,
+                        "y": 578
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Upgrade Disk - Abandoned Mine",
+                        "item_count": 1
+                    },
+                    {
+                        "name": "Open the Torch Chamber Shortcut",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Catacombs",
+        "children": [
+            {
+                "name": "Catacombs",
+                "map_locations": [
+                    {
+                        "map": "Underground",
+                        "x": 67,
+                        "y": 313
+                    }
+                ],
+                "sections": [
+                    {
+                        "name": "Solve Tomb Puzzle 2",
+                        "item_count": 1
+                    }
+                ]
+            }
+        ]
+    }
+]
