@@ -169,8 +169,6 @@ class CanReachItemLocation(Rule["BluePrinceWorld"], game=BLUE_PRINCE_GAME_NAME):
         if self.location in workshop_items:
             if f"First Pickup - {self.location}" in locations and IMPLEMENTATION_STATUS in locations[f"First Pickup - {self.location}"] and locations[f"First Pickup - {self.location}"][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
                 return locations[f"First Pickup - {self.location}"][LOCATION_RULE_SIMPLE_COMMON].resolve(world)
-            if f"First Pickup - {self.location}" in locations and IMPLEMENTATION_STATUS in locations[f"First Pickup - {self.location}"] and locations[f"First Pickup - {self.location}"][IMPLEMENTATION_STATUS] == NOT_IMPLEMENTED:
-                return locations[f"First Pickup - {self.location}"][LOCATION_RULE_SIMPLE_COMMON].resolve(world)
             else:
                 return (Has(self.location) & CanReachLocation(f"First Pickup - {self.location}", parent_region_name=WORKSHOP)).resolve(world)
 

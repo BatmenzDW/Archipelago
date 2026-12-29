@@ -79,7 +79,7 @@ class BluePrinceWorld(World):
         "map_page_item_layouts_right": [
             {
                 "name": "ROOMS 001-012", "orientation": "lr", "cols": 4, 
-                "items": [THE_FOUNDATION, ENTRANCE_HALL, SPARE_ROOM, ROTUNDA, PARLOR, BILLIARD_ROOM, GALLERY, ROOM_8, CLOSET, WALK_IN_CLOSET, ATTIC, STOREROOM],
+                "items": [THE_FOUNDATION, ENTRANCE_HALL, SPARE_ROOM, ROTUNDA, PARLOR, BILLIARD_ROOM, GALLERY, ROOM_8, KEY_8, CLOSET, WALK_IN_CLOSET, ATTIC, STOREROOM],
                 "item_size": (64, 64)
             },
             {
@@ -109,7 +109,7 @@ class BluePrinceWorld(World):
             },
             {
                 "name": "GREEN ROOMS", "orientation": "lr", "cols": 4,
-                "items": [TERRACE, PATIO, COURTYARD, CLOISTER, VERANDA, GREENHOUSE, MORNING_ROOM, SECRET_GARDEN],
+                "items": [TERRACE, PATIO, COURTYARD, CLOISTER, VERANDA, GREENHOUSE, MORNING_ROOM, SECRET_GARDEN, SECRET_GARDEN_KEY],
                 "item_size": (64, 64)
             },
             {
@@ -145,16 +145,116 @@ class BluePrinceWorld(World):
                 "item_size": (64, 64)
             }
         ],
+        "map_page_item_layouts_left": [
+            {
+                "name": "Permanent Currency", "orientation": "lr", "cols": 6,
+                "items": ["Allowance"],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "Standard Items", "orientation": "lr", "cols": 6,
+                "items": [BATTERY_PACK, BROKEN_LEVER, COIN_PURSE, COMPASS, COUPON_BOOK, CROWN, CURSED_EFFIGY, GEAR_WRENCH, HALL_PASS, LOCK_PICK_KIT, 
+                          LUCKY_RABBITS_FOOT, LUNCH_BOX, MAGNIFYING_GLASS, METAL_DETECTOR, MICROCHIP_1, MICROCHIP_2, MICROCHIP_3, PAPER_CROWN,
+                          REPELLANT, ROYAL_SCEPTER, RUNNING_SHOES, SALT_SHAKER, SHOVEL, SLEDGE_HAMMER, SLEEPING_MASK, STOPWATCH, TELESCOPE, 
+                          TREASURE_MAP, WATERING_CAN],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Workshop Items", "orientation": "lr", "cols": 4,
+                "items": [BURNING_GLASS, DETECTOR_SHOVEL, DOWSING_ROD, JACK_HAMMER, LUCKY_PURSE, PICK_SOUND_AMPLIFIER, POWER_HAMMER, ELECTROMAGNET],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Showroom Items", "orientation": "lr", "cols": 5,
+                "items": [CHRONOGRAPH, EMERALD_BRACELET, MOON_PENDANT, ORNATE_COMPASS, SILVER_SPOON],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Armory Items", "orientation": "lr", "cols": 4,
+                "items": [KNIGHTS_SHIELD, MORNING_STAR, THE_AXE, TORCH],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Keys", "orientation": "lr", "cols": 6,
+                "items": [BASEMENT_KEY, CAR_KEYS, DIARY_KEY, KEY_8, KEY_OF_ARIES, KEYCARD, MASTER_KEY, PRISM_KEY_0, SECRET_GARDEN_KEY, SILVER_KEY, VAULT_KEY_149, VAULT_KEY_233, VAULT_KEY_304, VAULT_KEY_370, WIND_UP_KEY],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Cabinet Keys", "orientation": "lr", "cols": 3,
+                "items": [CABINET_KEY_1, CABINET_KEY_2, CABINET_KEY_3],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Sanctum Keys", "orientation": "lr", "cols": 4,
+                "items": [SANCTUM_KEY_ANTECHAMBER, SANCTUM_KEY_VAULT, SANCTUM_KEY_CLOCK_TOWER, SANCTUM_KEY_RESERVOIR, SANCTUM_KEY_THRONE_ROOM, SANCTUM_KEY_SAFEHOUSE, SANCTUM_KEY_MUSIC_ROOM, SANCTUM_KEY_MECHANARIUM],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Upgrade Disks", "orientation": "lr", "cols": 6,
+                "items": [UPGRADE_DISK_COMMISSARY, UPGRADE_DISK_OFFICE, UPGRADE_DISK_GARAGE, UPGRADE_DISK_FOUNDATION, UPGRADE_DISK_GREAT_HALL, 
+                          UPGRADE_DISK_MORNING_ROOM, UPGRADE_DISK_HER_LADYSHIPS_CHAMBER, UPGRADE_DISK_VAULT, UPGRADE_DISK_ARCHIVES, UPGRADE_DISK_FREEZER, 
+                          UPGRADE_DISK_TOMB, UPGRADE_DISK_LOST_AND_FOUND, UPGRADE_DISK_MECHANARIUM, UPGRADE_DISK_ABANDONED_MINE, UPGRADE_DISK_TRADING_POST_TRADE, 
+                          UPGRADE_DISK_TRADING_POST_DYNAMITE],
+                "item_size": (128, 128)
+            }
+        ],
         "item_page_items": [
             "items/Rooms.json",
             "items/Items.json"
         ],
-        "item_page_item_layouts": {
-            "name": "Rooms",
-            "items": "Rooms",
-            "cols": 5,
-            "orientation": "lr"
-        },
+        "item_page_item_layouts": [
+            {
+                "name": "Permanent Currency", "orientation": "lr", "cols": 4,
+                "items": ["Allowance"],
+                "item_size": (64, 64)
+            },
+            {
+                "name": "Standard Items", "orientation": "lr", "cols": 5,
+                "items": [BATTERY_PACK, BROKEN_LEVER, COIN_PURSE, COMPASS, COUPON_BOOK, CROWN, CURSED_EFFIGY, GEAR_WRENCH, HALL_PASS, LOCK_PICK_KIT, 
+                            LUCKY_RABBITS_FOOT, LUNCH_BOX, MAGNIFYING_GLASS, METAL_DETECTOR, MICROCHIP_1, MICROCHIP_2, MICROCHIP_3, PAPER_CROWN,
+                            REPELLANT, ROYAL_SCEPTER, RUNNING_SHOES, SALT_SHAKER, SHOVEL, SLEDGE_HAMMER, SLEEPING_MASK, STOPWATCH, TELESCOPE, 
+                            TREASURE_MAP, WATERING_CAN],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Workshop Items", "orientation": "lr", "cols": 5,
+                "items": [BURNING_GLASS, DETECTOR_SHOVEL, DOWSING_ROD, JACK_HAMMER, LUCKY_PURSE, PICK_SOUND_AMPLIFIER, POWER_HAMMER, ELECTROMAGNET],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Showroom Items", "orientation": "lr", "cols": 5,
+                "items": [CHRONOGRAPH, EMERALD_BRACELET, MOON_PENDANT, ORNATE_COMPASS, SILVER_SPOON],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Armory Items", "orientation": "lr", "cols": 5,
+                "items": [KNIGHTS_SHIELD, MORNING_STAR, THE_AXE, TORCH],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Keys", "orientation": "lr", "cols": 5,
+                "items": [BASEMENT_KEY, CAR_KEYS, DIARY_KEY, KEY_8, KEY_OF_ARIES, KEYCARD, MASTER_KEY, PRISM_KEY_0, SECRET_GARDEN_KEY, SILVER_KEY, VAULT_KEY_149, VAULT_KEY_233, VAULT_KEY_304, VAULT_KEY_370, WIND_UP_KEY],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Cabinet Keys", "orientation": "lr", "cols": 3,
+                "items": [CABINET_KEY_1, CABINET_KEY_2, CABINET_KEY_3],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Sanctum Keys", "orientation": "lr", "cols": 4,
+                "items": [SANCTUM_KEY_ANTECHAMBER, SANCTUM_KEY_VAULT, SANCTUM_KEY_CLOCK_TOWER, SANCTUM_KEY_RESERVOIR, SANCTUM_KEY_THRONE_ROOM, SANCTUM_KEY_SAFEHOUSE, SANCTUM_KEY_MUSIC_ROOM, SANCTUM_KEY_MECHANARIUM],
+                "item_size": (128, 128)
+            },
+            {
+                "name": "Upgrade Disks", "orientation": "lr", "cols": 5,
+                "items": [UPGRADE_DISK_COMMISSARY, UPGRADE_DISK_OFFICE, UPGRADE_DISK_GARAGE, UPGRADE_DISK_FOUNDATION, UPGRADE_DISK_GREAT_HALL, 
+                            UPGRADE_DISK_MORNING_ROOM, UPGRADE_DISK_HER_LADYSHIPS_CHAMBER, UPGRADE_DISK_VAULT, UPGRADE_DISK_ARCHIVES, UPGRADE_DISK_FREEZER, 
+                            UPGRADE_DISK_TOMB, UPGRADE_DISK_LOST_AND_FOUND, UPGRADE_DISK_MECHANARIUM, UPGRADE_DISK_ABANDONED_MINE, UPGRADE_DISK_TRADING_POST_TRADE, 
+                            UPGRADE_DISK_TRADING_POST_DYNAMITE],
+                "item_size": (128, 128)
+            }
+        ],
     }
 
     def __init__(self, multiworld: "MultiWorld", player: int):

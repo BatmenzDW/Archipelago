@@ -34,5 +34,539 @@
         "type": "toggle",
         "img": "images/items/permanent_additions/Addition Blueprince.png",
         "codes": "Blue Tents"
+    },
+    {
+        "name": "BASEMENT KEY",
+        "type": "toggle",
+        "img": "images/items/keys/Basement Key.png",
+        "codes": "BASEMENT KEY"
+    },
+    {
+        "name": "CAR KEYS",
+        "type": "toggle",
+        "img": "images/items/keys/Car Keys.png",
+        "codes": "CAR KEYS"
+    },
+    {
+        "name": "DIARY KEY",
+        "type": "toggle",
+        "img": "images/items/keys/Diary Key.png",
+        "codes": "DIARY KEY"
+    },
+    {
+        "name": "File Cabinet Key - Patio",
+        "type": "toggle",
+        "img": "images/items/keys/File Cabinet Key (Patio).png",
+        "codes": "CABINET KEY 1"
+    },
+    {
+        "name": "File Cabinet Key - Laundry Room",
+        "type": "toggle",
+        "img": "images/items/keys/File Cabinet Key (Laundry Room).png",
+        "codes": "CABINET KEY 2"
+    },
+    {
+        "name": "File Cabinet Key - Tunnel Area Past Crates",
+        "type": "toggle",
+        "img": "images/items/keys/File Cabinet Key (Tunnel Area).png",
+        "codes": "CABINET KEY 3"
+    },
+    {
+        "name": "KEY 8",
+        "type": "toggle",
+        "img": "images/items/keys/Key 8.png",
+        "codes": "KEY 8"
+    },
+    {
+        "name": "Key of Aries",
+        "type": "toggle",
+        "img": "images/items/keys/Key of Aries.png",
+        "codes": "Key of Aries"
+    },
+    {
+        "name": "KEYCARD",
+        "type": "toggle",
+        "img": "images/items/keys/Keycard.png",
+        "codes": "KEYCARD"
+    },
+    {
+        "name": "MASTER KEY",
+        "type": "toggle",
+        "img": "images/items/keys/Master Key.png",
+        "codes": "MASTER KEY"
+    },
+    {
+        "name": "PRISM KEY_0",
+        "type": "toggle",
+        "img": "images/items/keys/Prism Key.png",
+        "codes": "PRISM KEY_0"
+    },
+    {
+        "name": "SANCTUM KEY ANTECHAMBER",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Room 46).png",
+        "codes": "SANCTUM KEY ANTECHAMBER"
+    },
+    {
+        "name": "SANCTUM KEY VAULT",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Vault).png",
+        "codes": "SANCTUM KEY VAULT"
+    },
+    {
+        "name": "SANCTUM KEY CLOCK TOWER",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Clock Tower).png",
+        "codes": "SANCTUM KEY CLOCK TOWER"
+    },
+    {
+        "name": "SANCTUM KEY RESERVOIR",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Reservoir).png",
+        "codes": "SANCTUM KEY RESERVOIR"
+    },
+    {
+        "name": "SANCTUM KEY THRONE ROOM",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Throne Room).png",
+        "codes": "SANCTUM KEY THRONE ROOM"
+    },
+    {
+        "name": "SANCTUM KEY SAFEHOUSE",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Safehouse).png",
+        "codes": "SANCTUM KEY SAFEHOUSE"
+    },
+    {
+        "name": "SANCTUM KEY MUSIC ROOM",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Music Room).png",
+        "codes": "SANCTUM KEY MUSIC ROOM"
+    },
+    {
+        "name": "SANCTUM KEY MECHANARIUM",
+        "type": "toggle",
+        "img": "images/items/keys/Sanctum Key (Mechanarium).png",
+        "codes": "SANCTUM KEY MECHANARIUM"
+    },
+    {
+        "name": "SECRET GARDEN KEY",
+        "type": "toggle",
+        "img": "images/items/keys/Secret Garden Key.png",
+        "codes": "SECRET GARDEN KEY"
+    },
+    {
+        "name": "SILVER KEY",
+        "type": "toggle",
+        "img": "images/items/keys/Silver Key.png",
+        "codes": "SILVER KEY"
+    },
+    {
+        "name": "VAULT KEY 149",
+        "type": "toggle",
+        "img": "images/items/keys/Vault Key 149.png",
+        "codes": "VAULT KEY 149"
+    },
+    {
+        "name": "VAULT KEY 233",
+        "type": "toggle",
+        "img": "images/items/keys/Vault Key 233.png",
+        "codes": "VAULT KEY 233"
+    },
+    {
+        "name": "VAULT KEY 304",
+        "type": "toggle",
+        "img": "images/items/keys/Vault Key 304.png",
+        "codes": "VAULT KEY 304"
+    },
+    {
+        "name": "VAULT KEY 370",
+        "type": "toggle",
+        "img": "images/items/keys/Vault Key 370.png",
+        "codes": "VAULT KEY 370"
+    },
+    {
+        "name": "Wind-Up Key",
+        "type": "toggle",
+        "img": "images/items/keys/Wind-Up Key.png",
+        "codes": "WIND-UP KEY"
+    },
+    {
+        "name": "Allowance",
+        "type": "consumable",
+        "img": "images/items/Allowance Token.png",
+        "codes": "1 Allowance, 2 Allowance"
+    },
+    {
+        "name": "BATTERY PACK",
+        "type": "toggle",
+        "img": "images/items/Battery Pack.png",
+        "codes": "BATTERY PACK"
+    },
+    {
+        "name": "BROKEN LEVER",
+        "type": "toggle",
+        "img": "images/items/Broken Lever.png",
+        "codes": "BROKEN LEVER"
+    },
+    {
+        "name": "Burning Glass",
+        "type": "toggle",
+        "img": "images/items/Burning Glass.png",
+        "codes": "Burning Glass"
+    },
+    {
+        "name": "CHRONOGRAPH",
+        "type": "toggle",
+        "img": "images/items/Chronograph.png",
+        "codes": "CHRONOGRAPH"
+    },
+    {
+        "name": "COIN PURSE",
+        "type": "toggle",
+        "img": "images/items/Coin Purse.png",
+        "codes": "COIN PURSE"
+    },
+    {
+        "name": "COMPASS",
+        "type": "toggle",
+        "img": "images/items/Compass.png",
+        "codes": "COMPASS"
+    },
+    {
+        "name": "COUPON BOOK",
+        "type": "toggle",
+        "img": "images/items/Coupon Book.png",
+        "codes": "COUPON BOOK"
+    },
+    {
+        "name": "CROWN",
+        "type": "toggle",
+        "img": "images/items/Crown.png",
+        "codes": "CROWN"
+    },
+    {
+        "name": "CURSED EFFIGY",
+        "type": "toggle",
+        "img": "images/items/Cursed Effigy.png",
+        "codes": "CURSED EFFIGY"
+    },
+    {
+        "name": "Detector Shovel",
+        "type": "toggle",
+        "img": "images/items/Detector Shovel.png",
+        "codes": "Detector Shovel"
+    },
+    {
+        "name": "Dowsing Rod",
+        "type": "toggle",
+        "img": "images/items/Dowsing Rod.png",
+        "codes": "Dowsing Rod"
+    },
+    {
+        "name": "EMERALD BRACELET",
+        "type": "toggle",
+        "img": "images/items/Emerald Bracelet.png",
+        "codes": "EMERALD BRACELET"
+    },
+    {
+        "name": "GEAR WRENCH",
+        "type": "toggle",
+        "img": "images/items/Gear Wrench.png",
+        "codes": "GEAR WRENCH"
+    },
+    {
+        "name": "HALL PASS",
+        "type": "toggle",
+        "img": "images/items/Hall Pass.png",
+        "codes": "HALL PASS"
+    },
+    {
+        "name": "Jack Hammer",
+        "type": "toggle",
+        "img": "images/items/Jack Hammer.png",
+        "codes": "Jack Hammer"
+    },
+    {
+        "name": "KNIGHTS SHIELD",
+        "type": "toggle",
+        "img": "images/items/Knights Shield.png",
+        "codes": "KNIGHTS SHIELD"
+    },
+    {
+        "name": "LOCK PICK KIT",
+        "type": "toggle",
+        "img": "images/items/Lock Pick.png",
+        "codes": "LOCK PICK KIT"
+    },
+    {
+        "name": "Lucky Purse",
+        "type": "toggle",
+        "img": "images/items/Lucky Purse.png",
+        "codes": "Lucky Purse"
+    },
+    {
+        "name": "LUCKY RABBIT'S FOOT",
+        "type": "toggle",
+        "img": "images/items/Lucky Rabbit's Foot.png",
+        "codes": "LUCKY RABBIT'S FOOT"
+    },
+    {
+        "name": "LUNCH BOX",
+        "type": "toggle",
+        "img": "images/items/Lunch Box.png",
+        "codes": "LUNCH BOX"
+    },
+    {
+        "name": "MAGNIFYING GLASS",
+        "type": "toggle",
+        "img": "images/items/Magnifying Glass.png",
+        "codes": "MAGNIFYING GLASS"
+    },
+    {
+        "name": "METAL DETECTOR",
+        "type": "toggle",
+        "img": "images/items/Metal Detector.png",
+        "codes": "METAL DETECTOR"
+    },
+    {
+        "name": "MICROCHIP 1",
+        "type": "toggle",
+        "img": "images/items/Microchip 1.png",
+        "codes": "MICROCHIP 1"
+    },
+    {
+        "name": "MICROCHIP 2",
+        "type": "toggle",
+        "img": "images/items/Microchip 2.png",
+        "codes": "MICROCHIP 2"
+    },
+    {
+        "name": "MICROCHIP 3",
+        "type": "toggle",
+        "img": "images/items/Microchip 3.png",
+        "codes": "MICROCHIP 3"
+    },
+    {
+        "name": "MOON PENDANT",
+        "type": "toggle",
+        "img": "images/items/Moon Pendant.png",
+        "codes": "MOON PENDANT"
+    },
+    {
+        "name": "MORNING STAR",
+        "type": "toggle",
+        "img": "images/items/Morning Star.png",
+        "codes": "MORNING STAR"
+    },
+    {
+        "name": "ORNATE COMPASS",
+        "type": "toggle",
+        "img": "images/items/Ornate Compass.png",
+        "codes": "ORNATE COMPASS"
+    },
+    {
+        "name": "PAPER CROWN",
+        "type": "toggle",
+        "img": "images/items/Paper Crown.png",
+        "codes": "PAPER CROWN"
+    },
+    {
+        "name": "Pick Sound Amplifier",
+        "type": "toggle",
+        "img": "images/items/Pick Sound Amplifier.png",
+        "codes": "Pick Sound Amplifier"
+    },
+    {
+        "name": "Power Hammer",
+        "type": "toggle",
+        "img": "images/items/Power Hammer.png",
+        "codes": "Power Hammer"
+    },
+    {
+        "name": "Electromagnet",
+        "type": "toggle",
+        "img": "images/items/Powered Electro Magnet.png",
+        "codes": "Electromagnet"
+    },
+    {
+        "name": "REPELLANT",
+        "type": "toggle",
+        "img": "images/items/Repellant.png",
+        "codes": "REPELLANT"
+    },
+    {
+        "name": "ROYAL SCEPTER",
+        "type": "toggle",
+        "img": "images/items/Royal Scepter.png",
+        "codes": "ROYAL SCEPTER"
+    },
+    {
+        "name": "RUNNING SHOES",
+        "type": "toggle",
+        "img": "images/items/Running Shoes.png",
+        "codes": "RUNNING SHOES"
+    },
+    {
+        "name": "SALT SHAKER",
+        "type": "toggle",
+        "img": "images/items/Salt.png",
+        "codes": "SALT SHAKER"
+    },
+    {
+        "name": "SHOVEL",
+        "type": "toggle",
+        "img": "images/items/Shovel.png",
+        "codes": "SHOVEL"
+    },
+    {
+        "name": "SILVER SPOON",
+        "type": "toggle",
+        "img": "images/items/Silver Spoon.png",
+        "codes": "SILVER SPOON"
+    },
+    {
+        "name": "SLEDGE HAMMER",
+        "type": "toggle",
+        "img": "images/items/Sledge Hammer.png",
+        "codes": "SLEDGE HAMMER"
+    },
+    {
+        "name": "SLEEPING MASK",
+        "type": "toggle",
+        "img": "images/items/Sleeping Mask.png",
+        "codes": "SLEEPING MASK"
+    },
+    {
+        "name": "STOPWATCH",
+        "type": "toggle",
+        "img": "images/items/Stopwatch.png",
+        "codes": "STOPWATCH"
+    },
+    {
+        "name": "TELESCOPE",
+        "type": "toggle",
+        "img": "images/items/Telescope.png",
+        "codes": "TELESCOPE"
+    },
+    {
+        "name": "THE AXE",
+        "type": "toggle",
+        "img": "images/items/The Axe.png",
+        "codes": "THE AXE"
+    },
+    {
+        "name": "TORCH",
+        "type": "toggle",
+        "img": "images/items/Torch.png",
+        "codes": "TORCH"
+    },
+    {
+        "name": "TREASURE MAP",
+        "type": "toggle",
+        "img": "images/items/Treasure Map.png",
+        "codes": "TREASURE MAP"
+    },
+    {
+        "name": "WATERING CAN",
+        "type": "toggle",
+        "img": "images/items/Watering Can.png",
+        "codes": "WATERING CAN"
+    },
+    {
+        "name": "UPGRADE DISK COMMISSARY",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Commissary).png",
+        "codes": "UPGRADE DISK COMMISSARY"
+    },
+    {
+        "name": "UPGRADE DISK OFFICE",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Office, font).png",
+        "codes": "UPGRADE DISK OFFICE"
+    },
+    {
+        "name": "UPGRADE DISK GARAGE",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Garage).png",
+        "codes": "UPGRADE DISK GARAGE"
+    },
+    {
+        "name": "UPGRADE DISK FOUNDATION",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Foundation).png",
+        "codes": "UPGRADE DISK FOUNDATION"
+    },
+    {
+        "name": "UPGRADE DISK GREAT HALL",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Great Hall).png",
+        "codes": "UPGRADE DISK GREAT HALL"
+    },
+    {
+        "name": "UPGRADE DISK MORNING ROOM",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Morning Room).png",
+        "codes": "UPGRADE DISK MORNING ROOM"
+    },
+    {
+        "name": "UPGRADE DISK HER LADYSHIPS CHAMBER",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Her Ladyships Chamber).png",
+        "codes": "UPGRADE DISK HER LADYSHIPS CHAMBER"
+    },
+    {
+        "name": "UPGRADE DISK VAULT",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Vault).png",
+        "codes": "UPGRADE DISK VAULT"
+    },
+    {
+        "name": "UPGRADE DISK ARCHIVES",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Archives).png",
+        "codes": "UPGRADE DISK ARCHIVES"
+    },
+    {
+        "name": "UPGRADE DISK FREEZER",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Freezer).png",
+        "codes": "UPGRADE DISK FREEZER"
+    },
+    {
+        "name": "UPGRADE DISK TOMB",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Tomb).png",
+        "codes": "UPGRADE DISK TOMB"
+    },
+    {
+        "name": "UPGRADE DISK LOST AND FOUND",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Lost & Found).png",
+        "codes": "UPGRADE DISK LOST AND FOUND"
+    },
+    {
+        "name": "UPGRADE DISK MECHANARIUM",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Mechanarium).png",
+        "codes": "UPGRADE DISK MECHANARIUM"
+    },
+    {
+        "name": "UPGRADE DISK ABANDONED MINE",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Abandoned Mine).png",
+        "codes": "UPGRADE DISK ABANDONED MINE"
+    },
+    {
+        "name": "UPGRADE DISK TRADING POST TRADE",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Trading Post Trade).png",
+        "codes": "UPGRADE DISK TRADING POST TRADE"
+    },
+    {
+        "name": "UPGRADE DISK TRADING POST DYNAMITE",
+        "type": "toggle",
+        "img": "images/items/upgrade_disks/Upgrade Disk (Trading Post Dynamite).png",
+        "codes": "UPGRADE DISK TRADING POST DYNAMITE"
     }
 ]

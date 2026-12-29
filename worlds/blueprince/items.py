@@ -432,6 +432,13 @@ def create_item_with_correct_classification(world: BluePrinceWorld, name: str) -
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     return BluePrinceItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
+def create_static_tracker_items(world: BluePrinceWorld) -> list[BluePrinceItem]:
+    static_items: list[BluePrinceItem] = []
+    for name in ["Entrance Hall", "Antechamber", "Room 46", "Bookshop"]:
+        static_items.append(BluePrinceItem(name, ItemClassification.progression, None, world.player))
+    
+    return static_items
+
 # Create the items For the world
 def create_all_items(world: BluePrinceWorld) -> None:
 
@@ -441,6 +448,12 @@ def create_all_items(world: BluePrinceWorld) -> None:
     to_precollect: list[Item] = []
 
     exclude = list(world.multiworld.precollected_items[world.player])
+
+    static_items = create_static_tracker_items(world)
+    if is_fake:
+        itempool += static_items
+    else:
+        to_precollect += static_items
 
     standard_item_list = [world.create_item(k) for k in other_items]
     if world.options.standard_item_sanity:

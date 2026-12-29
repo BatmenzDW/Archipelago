@@ -7,7 +7,7 @@
     },
     {
         "name": "Entrance Hall",
-        "type": "static",
+        "type": "toggle",
         "img": "images/items/rooms/entrancehall-4_0.png",
         "codes": "Entrance Hall"
     },
@@ -42,7 +42,7 @@
         "codes": "Gallery"
     },
     {
-        "name": "Room 8",
+        "name": "KEY 8",
         "type": "toggle",
         "img": "images/items/rooms/room8-w_0.png",
         "codes": "KEY 8"
@@ -265,13 +265,13 @@
     },
     {
         "name": "Antechamber",
-        "type": "static",
+        "type": "toggle",
         "img": "images/items/rooms/antechamber_0.png",
         "codes": "Antechamber"
     },
     {
         "name": "Room 46",
-        "type": "static",
+        "type": "toggle",
         "img": "images/items/rooms/room46-n_0.png",
         "codes": "Room 46"
     },
@@ -543,10 +543,10 @@
         "codes": "Morning Room"
     },
     {
-        "name": "Secret Garden",
+        "name": "Secret Garden Key",
         "type": "toggle",
         "img": "images/items/rooms/secretgarden-n_0.png",
-        "codes": "Secret Garden"
+        "codes": "Secret Garden Key"
     },
     {
         "name": "Casino",
