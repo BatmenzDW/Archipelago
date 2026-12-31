@@ -195,7 +195,7 @@
         "name": "Allowance",
         "type": "consumable",
         "img": "images/items/Allowance Token.png",
-        "codes": "1 Allowance, 2 Allowance"
+        "codes": "1 Allowance"
     },
     {
         "name": "BATTERY PACK",

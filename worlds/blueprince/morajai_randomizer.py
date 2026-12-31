@@ -198,7 +198,7 @@ def bfs_is_solvable(board: list[str], expected: list[str], max_depth: int = -1) 
             if new_t in seen: continue
 
             if is_solved(new_t, expected): 
-                print()
+                # print()
                 return True, moves, "".join(str(h) for h in hist) + str(i) + color
             if is_unsolvable_state(new_t, expected): continue
 
@@ -257,13 +257,13 @@ def random_colorcode(colors: str, world: BluePrinceWorld, mono_color: bool = Tru
 
 # 2 3 1 0
 vanillaPuzzles : dict[str, str] = {
-    "Trading Post":     "4444799944944", #
-    "Tunnel":           "5555057555755", #
+    "Trading Post":     "4444799944944",
+    "Tunnel":           "5555057555755",
     "Throne Room":      "3333023333699",
-    "Lost & Found":     "7777777797999", #
-    "Closed Exhibit":   "1111505515505", #
+    "Lost & Found":     "7777777797999",
+    "Closed Exhibit":   "1111505515505",
     "Tomb":             "6666969979666",
-    "Solarium":         "2222294242492", #
+    "Solarium":         "2222294242492",
     "Master Bedroom":   "8888898899998",
     "Underpass":        "0000000909494",
 
