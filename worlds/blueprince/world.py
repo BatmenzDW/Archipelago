@@ -150,7 +150,7 @@ class BluePrinceWorld(World):
         "map_page_item_layouts_left": [
             {
                 "name": "Permanent Currency", "orientation": "lr", "cols": 6,
-                "items": ["Allowance"],
+                "items": ["1 Allowance"],
                 "item_size": (64, 64)
             },
             {
@@ -207,7 +207,7 @@ class BluePrinceWorld(World):
         "item_page_item_layouts": [
             {
                 "name": "Permanent Currency", "orientation": "lr", "cols": 4,
-                "items": ["Allowance"],
+                "items": ["1 Allowance"],
                 "item_size": (64, 64)
             },
             {
